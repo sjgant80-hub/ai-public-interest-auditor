@@ -1,0 +1,791 @@
+{
+ "v": "ai-public-interest-auditor-run/1",
+ "seed": 20261213,
+ "synthetic": true,
+ "note": "every body, system and figure in this run is invented; nothing is real government data",
+ "cohortHash": "34e0a0ca3482a841ec0698dac5beecc530d4444f31548fcbd8ec875f05545260",
+ "a1": {
+  "systems": 18,
+  "cleanValid": 18,
+  "problemsOnClean": 0,
+  "defects": 25,
+  "defectsInvalid": 25,
+  "defectsNamed": 25,
+  "missedDefects": [],
+  "gapTally": {
+   "errors-not-reported": 1,
+   "no-evaluation": 1,
+   "no-human-review": 1,
+   "no-independent-evaluation": 7,
+   "no-savings-promise": 1,
+   "savings-unmeasured": 4
+  },
+  "sectionsFilled": 138,
+  "sectionsTotal": 144
+ },
+ "a2": {
+  "systems": 18,
+  "statusRight": 18,
+  "ratioRight": 18,
+  "withheld": 7,
+  "invented": 0,
+  "selfMeasured": 5,
+  "costExceeds": [
+   "SYN-17"
+  ],
+  "unverifiable": 5,
+  "byStatus": {
+   "NO-PROMISE": 1,
+   "INVALID": 0,
+   "UNMEASURED": 4,
+   "COST-MISSING": 1,
+   "INCOMPARABLE": 1,
+   "MET": 7,
+   "SHORT": 4
+  },
+  "portfolio": {
+   "GBP": {
+    "promisedMeasuredMinor": 3460600000,
+    "netDeliveredMinor": 2787725000,
+    "measured": 11,
+    "promisedUnmeasuredMinor": 1662600000,
+    "unmeasured": 5,
+    "ratioBp": 8055
+   }
+  },
+  "rows": [
+   {
+    "id": "SYN-01",
+    "status": "SHORT",
+    "ratioBp": 4200,
+    "gapMinor": 215934000,
+    "promisedMinor": 372300000,
+    "flags": [
+     "self-measured"
+    ]
+   },
+   {
+    "id": "SYN-02",
+    "status": "MET",
+    "ratioBp": 11800,
+    "gapMinor": -55890000,
+    "promisedMinor": 310500000,
+    "flags": [
+     "self-measured"
+    ]
+   },
+   {
+    "id": "SYN-03",
+    "status": "SHORT",
+    "ratioBp": 3800,
+    "gapMinor": 240312000,
+    "promisedMinor": 387600000,
+    "flags": []
+   },
+   {
+    "id": "SYN-04",
+    "status": "UNMEASURED",
+    "ratioBp": null,
+    "gapMinor": null,
+    "promisedMinor": 510500000,
+    "flags": []
+   },
+   {
+    "id": "SYN-05",
+    "status": "UNMEASURED",
+    "ratioBp": null,
+    "gapMinor": null,
+    "promisedMinor": 492500000,
+    "flags": []
+   },
+   {
+    "id": "SYN-06",
+    "status": "MET",
+    "ratioBp": 12400,
+    "gapMinor": -139728000,
+    "promisedMinor": 582200000,
+    "flags": []
+   },
+   {
+    "id": "SYN-07",
+    "status": "MET",
+    "ratioBp": 10100,
+    "gapMinor": -1840000,
+    "promisedMinor": 184000000,
+    "flags": []
+   },
+   {
+    "id": "SYN-08",
+    "status": "COST-MISSING",
+    "ratioBp": null,
+    "gapMinor": null,
+    "promisedMinor": 153900000,
+    "flags": []
+   },
+   {
+    "id": "SYN-09",
+    "status": "MET",
+    "ratioBp": 10800,
+    "gapMinor": -26744000,
+    "promisedMinor": 334300000,
+    "flags": []
+   },
+   {
+    "id": "SYN-10",
+    "status": "SHORT",
+    "ratioBp": 6900,
+    "gapMinor": 148242000,
+    "promisedMinor": 478200000,
+    "flags": [
+     "self-measured"
+    ]
+   },
+   {
+    "id": "SYN-11",
+    "status": "UNMEASURED",
+    "ratioBp": null,
+    "gapMinor": null,
+    "promisedMinor": 282900000,
+    "flags": []
+   },
+   {
+    "id": "SYN-12",
+    "status": "INCOMPARABLE",
+    "ratioBp": null,
+    "gapMinor": null,
+    "promisedMinor": 520300000,
+    "flags": []
+   },
+   {
+    "id": "SYN-13",
+    "status": "MET",
+    "ratioBp": 11500,
+    "gapMinor": -18795000,
+    "promisedMinor": 125300000,
+    "flags": []
+   },
+   {
+    "id": "SYN-14",
+    "status": "NO-PROMISE",
+    "ratioBp": null,
+    "gapMinor": null,
+    "promisedMinor": null,
+    "flags": []
+   },
+   {
+    "id": "SYN-15",
+    "status": "SHORT",
+    "ratioBp": 3400,
+    "gapMinor": 344388000,
+    "promisedMinor": 521800000,
+    "flags": []
+   },
+   {
+    "id": "SYN-16",
+    "status": "UNMEASURED",
+    "ratioBp": null,
+    "gapMinor": null,
+    "promisedMinor": 222800000,
+    "flags": []
+   },
+   {
+    "id": "SYN-17",
+    "status": "MET",
+    "ratioBp": 11700,
+    "gapMinor": -17204000,
+    "promisedMinor": 101200000,
+    "flags": [
+     "self-measured",
+     "cost-exceeds-saving"
+    ]
+   },
+   {
+    "id": "SYN-18",
+    "status": "MET",
+    "ratioBp": 12500,
+    "gapMinor": -15800000,
+    "promisedMinor": 63200000,
+    "flags": [
+     "self-measured"
+    ]
+   }
+  ]
+ },
+ "a3": {
+  "systems": 18,
+  "rateRight": 18,
+  "belowUpheld": [
+   "SYN-02",
+   "SYN-09",
+   "SYN-18"
+  ],
+  "belowUpheldTruth": [
+   "SYN-02",
+   "SYN-09",
+   "SYN-18"
+  ],
+  "unreported": [
+   "SYN-12"
+  ],
+  "unreportedHaveRate": 0,
+  "operators": 6,
+  "operatorsRight": 6,
+  "naiveDiffers": 5,
+  "rows": [
+   {
+    "id": "SYN-01",
+    "decisions": 54246,
+    "errorPct": 7.13,
+    "appealPct": 4.8,
+    "upheldPct": 31.55,
+    "flags": []
+   },
+   {
+    "id": "SYN-02",
+    "decisions": 87198,
+    "errorPct": 1.04,
+    "appealPct": 4.99,
+    "upheldPct": 34.63,
+    "flags": [
+     "errors-below-upheld"
+    ]
+   },
+   {
+    "id": "SYN-03",
+    "decisions": 77712,
+    "errorPct": 5.99,
+    "appealPct": 7.35,
+    "upheldPct": 32.42,
+    "flags": []
+   },
+   {
+    "id": "SYN-04",
+    "decisions": 123092,
+    "errorPct": 4.8,
+    "appealPct": 5.39,
+    "upheldPct": 26.98,
+    "flags": []
+   },
+   {
+    "id": "SYN-05",
+    "decisions": 119324,
+    "errorPct": 7.68,
+    "appealPct": 6.5,
+    "upheldPct": 27.4,
+    "flags": []
+   },
+   {
+    "id": "SYN-06",
+    "decisions": 91694,
+    "errorPct": 5.77,
+    "appealPct": 5.34,
+    "upheldPct": 26.67,
+    "flags": []
+   },
+   {
+    "id": "SYN-07",
+    "decisions": 49821,
+    "errorPct": 3.69,
+    "appealPct": 6.96,
+    "upheldPct": 32.46,
+    "flags": []
+   },
+   {
+    "id": "SYN-08",
+    "decisions": 113582,
+    "errorPct": 7.12,
+    "appealPct": 5.91,
+    "upheldPct": 35.17,
+    "flags": []
+   },
+   {
+    "id": "SYN-09",
+    "decisions": 113296,
+    "errorPct": 0.96,
+    "appealPct": 4.68,
+    "upheldPct": 34.26,
+    "flags": [
+     "errors-below-upheld"
+    ]
+   },
+   {
+    "id": "SYN-10",
+    "decisions": 49077,
+    "errorPct": 6.31,
+    "appealPct": 5.9,
+    "upheldPct": 32,
+    "flags": []
+   },
+   {
+    "id": "SYN-11",
+    "decisions": 36291,
+    "errorPct": 4.12,
+    "appealPct": 5.02,
+    "upheldPct": 28.7,
+    "flags": []
+   },
+   {
+    "id": "SYN-12",
+    "decisions": 63496,
+    "errorPct": null,
+    "appealPct": 7.63,
+    "upheldPct": 26.37,
+    "flags": []
+   },
+   {
+    "id": "SYN-13",
+    "decisions": 84333,
+    "errorPct": 3.73,
+    "appealPct": 5.56,
+    "upheldPct": 32.72,
+    "flags": []
+   },
+   {
+    "id": "SYN-14",
+    "decisions": 93559,
+    "errorPct": 4.77,
+    "appealPct": 5.72,
+    "upheldPct": 31.12,
+    "flags": []
+   },
+   {
+    "id": "SYN-15",
+    "decisions": 91615,
+    "errorPct": 5.9,
+    "appealPct": 6.79,
+    "upheldPct": 34.6,
+    "flags": []
+   },
+   {
+    "id": "SYN-16",
+    "decisions": 138090,
+    "errorPct": 6.07,
+    "appealPct": 4.6,
+    "upheldPct": 25.83,
+    "flags": []
+   },
+   {
+    "id": "SYN-17",
+    "decisions": 75899,
+    "errorPct": 4,
+    "appealPct": 6.72,
+    "upheldPct": 33.25,
+    "flags": []
+   },
+   {
+    "id": "SYN-18",
+    "decisions": 95269,
+    "errorPct": 1.76,
+    "appealPct": 6.71,
+    "upheldPct": 43.86,
+    "flags": [
+     "errors-below-upheld"
+    ]
+   }
+  ],
+  "operatorRows": [
+   {
+    "operator": "Brindlemoor Council (synthetic)",
+    "systems": 3,
+    "decisions": 279534,
+    "errorPct": 4.7,
+    "naiveErrorPct": 4.75,
+    "appealPct": 4.76
+   },
+   {
+    "operator": "Halcombe Housing Authority (synthetic)",
+    "systems": 4,
+    "decisions": 345406,
+    "errorPct": 4.65,
+    "naiveErrorPct": 4.6,
+    "appealPct": 6.18
+   },
+   {
+    "operator": "Ostrelle Borough (synthetic)",
+    "systems": 2,
+    "decisions": 200804,
+    "errorPct": 5.26,
+    "naiveErrorPct": 5.4,
+    "appealPct": 6.15
+   },
+   {
+    "operator": "Quillmere Revenue Service (synthetic)",
+    "systems": 3,
+    "decisions": 276699,
+    "errorPct": 3.98,
+    "naiveErrorPct": 3.92,
+    "appealPct": 5.6
+   },
+   {
+    "operator": "Tarnfield Health Board (synthetic)",
+    "systems": 3,
+    "decisions": 306287,
+    "errorPct": 5.27,
+    "naiveErrorPct": 5.07,
+    "appealPct": 6.22
+   },
+   {
+    "operator": "Vantorre Border Agency (synthetic)",
+    "systems": 3,
+    "decisions": 148864,
+    "errorPct": null,
+    "naiveErrorPct": 5.22,
+    "appealPct": 6.42
+   }
+  ]
+ },
+ "a4": {
+  "chains": 4,
+  "untouchedVerify": 4,
+  "tamperings": 57,
+  "caughtWithAnchors": 57,
+  "caughtAlone": 22,
+  "relinkedTotal": 26,
+  "relinkedAlone": 0,
+  "byKind": {
+   "edit": {
+    "made": 9,
+    "caught": 9,
+    "caughtAlone": 9
+   },
+   "edit-relink": {
+    "made": 9,
+    "caught": 9,
+    "caughtAlone": 0
+   },
+   "delete": {
+    "made": 9,
+    "caught": 9,
+    "caughtAlone": 5
+   },
+   "delete-relink": {
+    "made": 9,
+    "caught": 9,
+    "caughtAlone": 0
+   },
+   "insert": {
+    "made": 5,
+    "caught": 5,
+    "caughtAlone": 5
+   },
+   "insert-relink": {
+    "made": 5,
+    "caught": 5,
+    "caughtAlone": 0
+   },
+   "truncate": {
+    "made": 5,
+    "caught": 5,
+    "caughtAlone": 0
+   },
+   "reorder": {
+    "made": 3,
+    "caught": 3,
+    "caughtAlone": 3
+   },
+   "reorder-relink": {
+    "made": 3,
+    "caught": 3,
+    "caughtAlone": 0
+   }
+  },
+  "findings": {
+   "SYN-01": [],
+   "SYN-03": [
+    "limitation-removed",
+    "population-grew-unevaluated"
+   ],
+   "SYN-05": [
+    "data-category-added"
+   ],
+   "SYN-07": [
+    "promise-restated",
+    "goalpost-moved"
+   ]
+  },
+  "findingsDetail": {
+   "SYN-01": [],
+   "SYN-03": [
+    {
+     "code": "limitation-removed",
+     "n": 2,
+     "at": "2026-02-10",
+     "detail": "not validated for people who moved in the last year (synthetic)"
+    },
+    {
+     "code": "population-grew-unevaluated",
+     "n": 2,
+     "at": "2026-02-10",
+     "detail": "67800 to 113000"
+    }
+   ],
+   "SYN-05": [
+    {
+     "code": "data-category-added",
+     "n": 2,
+     "at": "2026-03-03",
+     "detail": "health (special)"
+    }
+   ],
+   "SYN-07": [
+    {
+     "code": "promise-restated",
+     "n": 2,
+     "at": "2026-07-15",
+     "detail": "promised 557520000 on 2025-03-14, now 184000000 on 2025-03-14"
+    },
+    {
+     "code": "goalpost-moved",
+     "n": 2,
+     "at": "2026-07-15",
+     "detail": "the promise was short, the promise changed, and the same measurement now meets it"
+    }
+   ]
+  },
+  "changedFields": {
+   "SYN-01": 0,
+   "SYN-03": 2,
+   "SYN-05": 8,
+   "SYN-07": 1
+  },
+  "heads": {
+   "SYN-01": "a1bbb596520089a880260b1ef0850173ba546e5a71e7e963cfe7a717e2e7764a",
+   "SYN-03": "42b86d0aa973c4b5ca21395887fe3dceecd2580e97a884ac2302d4959854803e",
+   "SYN-05": "ebb705682f0a4b0a7b65d098ae21cd68f83be84351516ec89357443063bfaca8",
+   "SYN-07": "677ae47b98a42184eebd46ae6f36134b11ffe302c37986d41fe1eec2f07a9472"
+  }
+ },
+ "a5": {
+  "planted": 5,
+  "found": 5,
+  "exact": 5,
+  "falsePatterns": 0,
+  "nearPlanted": 4,
+  "nearExact": 4,
+  "nearFound": 4,
+  "orderInvariant": 20,
+  "orders": 20,
+  "duplicatesOnce": true,
+  "keptWhenUnrelatedAdded": true,
+  "demoted": 5,
+  "looserFinds": 8,
+  "patterns": [
+   {
+    "kind": "failure-mode",
+    "key": "missing-data-default-deny",
+    "systems": [
+     "SYN-01",
+     "SYN-03",
+     "SYN-05"
+    ],
+    "operators": [
+     "Brindlemoor Council (synthetic)",
+     "Ostrelle Borough (synthetic)",
+     "Tarnfield Health Board (synthetic)"
+    ],
+    "domains": [
+     "benefits",
+     "health-triage",
+     "housing"
+    ],
+    "suppliers": [
+     "Alder Systems (synthetic)",
+     "Cedarline Health Tech (synthetic)"
+    ],
+    "sharedSupplier": null,
+    "groupsInCommon": [
+     "recent-movers"
+    ],
+    "populationKnown": 210000,
+    "populationUnknown": 0,
+    "special": true
+   },
+   {
+    "kind": "failure-mode",
+    "key": "name-matching-error",
+    "systems": [
+     "SYN-07",
+     "SYN-10",
+     "SYN-11"
+    ],
+    "operators": [
+     "Quillmere Revenue Service (synthetic)",
+     "Vantorre Border Agency (synthetic)"
+    ],
+    "domains": [
+     "immigration",
+     "tax"
+    ],
+    "suppliers": [
+     "Dunemark Identity (synthetic)"
+    ],
+    "sharedSupplier": "Dunemark Identity (synthetic)",
+    "groupsInCommon": [
+     "non-native-speakers"
+    ],
+    "populationKnown": 207000,
+    "populationUnknown": 0,
+    "special": true
+   },
+   {
+    "kind": "promise-short",
+    "key": "savings-below-promise",
+    "systems": [
+     "SYN-01",
+     "SYN-03",
+     "SYN-10",
+     "SYN-15"
+    ],
+    "operators": [
+     "Brindlemoor Council (synthetic)",
+     "Halcombe Housing Authority (synthetic)",
+     "Ostrelle Borough (synthetic)",
+     "Vantorre Border Agency (synthetic)"
+    ],
+    "domains": [
+     "benefits",
+     "housing",
+     "immigration"
+    ],
+    "suppliers": [
+     "Alder Systems (synthetic)",
+     "Birchwell Analytics (synthetic)",
+     "Dunemark Identity (synthetic)"
+    ],
+    "sharedSupplier": null,
+    "groupsInCommon": [],
+    "populationKnown": 533000,
+    "populationUnknown": 0,
+    "special": true
+   },
+   {
+    "kind": "promise-unmeasured",
+    "key": "savings-never-measured",
+    "systems": [
+     "SYN-04",
+     "SYN-05",
+     "SYN-08",
+     "SYN-11",
+     "SYN-16"
+    ],
+    "operators": [
+     "Brindlemoor Council (synthetic)",
+     "Ostrelle Borough (synthetic)",
+     "Quillmere Revenue Service (synthetic)",
+     "Tarnfield Health Board (synthetic)",
+     "Vantorre Border Agency (synthetic)"
+    ],
+    "domains": [
+     "benefits",
+     "health-triage",
+     "immigration",
+     "tax"
+    ],
+    "suppliers": [
+     "Alder Systems (synthetic)",
+     "Birchwell Analytics (synthetic)",
+     "Cedarline Health Tech (synthetic)",
+     "Dunemark Identity (synthetic)"
+    ],
+    "sharedSupplier": null,
+    "groupsInCommon": [],
+    "populationKnown": 1102000,
+    "populationUnknown": 0,
+    "special": true
+   },
+   {
+    "kind": "errors-below-upheld",
+    "key": "errors-below-upheld",
+    "systems": [
+     "SYN-02",
+     "SYN-09",
+     "SYN-18"
+    ],
+    "operators": [
+     "Brindlemoor Council (synthetic)",
+     "Quillmere Revenue Service (synthetic)",
+     "Tarnfield Health Board (synthetic)"
+    ],
+    "domains": [
+     "benefits",
+     "health-triage",
+     "tax"
+    ],
+    "suppliers": [
+     "Alder Systems (synthetic)",
+     "Cedarline Health Tech (synthetic)"
+    ],
+    "sharedSupplier": null,
+    "groupsInCommon": [],
+    "populationKnown": 585000,
+    "populationUnknown": 0,
+    "special": true
+   }
+  ],
+  "near": [
+   {
+    "kind": "failure-mode",
+    "key": "address-mismatch",
+    "systems": [
+     "SYN-13",
+     "SYN-14",
+     "SYN-15",
+     "SYN-17"
+    ],
+    "operators": [
+     "Halcombe Housing Authority (synthetic)"
+    ],
+    "why": "all in 1 operator; a pattern needs 2"
+   },
+   {
+    "kind": "failure-mode",
+    "key": "language-barrier",
+    "systems": [
+     "SYN-05",
+     "SYN-10"
+    ],
+    "operators": [
+     "Tarnfield Health Board (synthetic)",
+     "Vantorre Border Agency (synthetic)"
+    ],
+    "why": "only 2 systems; a pattern needs 3"
+   },
+   {
+    "kind": "failure-mode",
+    "key": "stale-data",
+    "systems": [
+     "SYN-04",
+     "SYN-18"
+    ],
+    "operators": [
+     "Ostrelle Borough (synthetic)",
+     "Tarnfield Health Board (synthetic)"
+    ],
+    "why": "only 2 systems; a pattern needs 3"
+   },
+   {
+    "kind": "failure-mode",
+    "key": "threshold-cliff",
+    "systems": [
+     "SYN-06",
+     "SYN-08"
+    ],
+    "operators": [
+     "Quillmere Revenue Service (synthetic)",
+     "Tarnfield Health Board (synthetic)"
+    ],
+    "why": "only 2 systems; a pattern needs 3"
+   }
+  ]
+ },
+ "a6": {
+  "calls": 39000,
+  "threw": 0,
+  "records": 18,
+  "syntheticLabelled": 18,
+  "missingFigures": 7,
+  "missingAsZero": 0,
+  "fabricated": 0
+ },
+ "seal": "c3a8e0c2788bd75456aec5c8b51601f959078fb6b2d0521f71b2fb9e25257cec"
+}

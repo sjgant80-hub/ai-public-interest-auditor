@@ -1,1 +1,5 @@
-{ "v": "ai-public-interest-auditor-published/1", "run": false }
+{
+ "v": "ai-public-interest-auditor-published/1",
+ "run": true,
+ "seal": "c3a8e0c2788bd75456aec5c8b51601f959078fb6b2d0521f71b2fb9e25257cec"
+}

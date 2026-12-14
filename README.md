@@ -19,6 +19,8 @@ No real deployment has been audited. A run on real records waits for a public bo
 | **A5 the same thing in several places** | PASS: 5 of 5 planted patterns found exactly, 0 false; 4 near-misses listed and not claimed; order-proof; a looser bar finds more, so the bar mattered |
 | **A6 never throws, says what it is** | PASS: 0 throws in 39,000 hostile calls; 18 of 18 systems labelled synthetic; no blank put down as zero |
 
+**The first sealed run failed A6:** 102 throws, every one `append` given a symbol as a date, caused by a type check removed as "redundant" while closing the mutation gate. Fixed, tested (`record` gate 101 of 101), sealed again (commit 32bd5fc) and run again. The first run is kept in `data/run-first-seal.json` and described in `CLAIMS.md`.
+
 Every number is made again from the seed with no model (`node scripts/run.mjs --check`, run by CI and by the page).
 
 ```
