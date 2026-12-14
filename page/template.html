@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Public Interest Auditor</title>
+<meta name="description" content="An independent public register for every AI system that decides things about people in public services, a check that its promised savings were real, and a reader that finds the same failure across departments. Every number is a sealed receipt you can re-make in your browser. All data on this page is invented.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*HOUSE_CSS*/
+details.honest .in h3{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin:22px 0 8px}
+details.honest .in ol,details.honest .in ul{margin:0 0 10px;padding-left:20px}details.honest .in li{margin:0 0 6px}
+details.honest .in table,.glass table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 12px}
+details.honest .in th,details.honest .in td,.glass th,.glass td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line2);padding:8px 8px 8px 0}
+details.honest .in th,.glass th{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+details.honest .in code,.out code,.steps code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+.steps{counter-reset:s;list-style:none;margin:30px 0 0;padding:0;max-width:760px}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 54px;border-bottom:1px solid var(--line2);color:var(--soft);font-size:15px;line-height:1.55}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--cyan);color:var(--cyan);font:600 14px/32px var(--mono);text-align:center}
+.steps li b{color:var(--ink)}
+.diagram{display:block;width:100%;max-width:880px;height:auto;margin:30px auto 0}
+.glass .out{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.6;min-height:24px}
+.glass .row{flex-wrap:wrap;gap:10px}
+.glass select,.glass textarea,.calc input,.calc select{background:#02070c;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 10px;font:500 13px var(--mono);max-width:100%}
+.glass textarea{width:100%}
+.calc{display:grid;grid-template-columns:2fr 1fr;gap:8px 12px;font-size:13px;align-items:center;margin:8px 0 12px;max-width:520px}
+.muted{color:var(--muted)}
+.srow details.bar{margin-top:8px}.srow details.bar summary{cursor:pointer;color:var(--muted);font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}.srow details.bar span{display:block;margin-top:6px;color:var(--soft);font-size:13px;line-height:1.5}
+.tag.rd{color:var(--red)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.jump a{color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line)}.jump a:hover{color:var(--cyan);border-color:var(--cyan)}
+.invented{border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin:26px 0 0;max-width:760px;color:var(--soft);font-size:14px;line-height:1.5}
+.invented b{color:var(--gold)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:20px}
+.who .act p{font-size:14px}.who .act .num{color:var(--cyan)}
+details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--soft);margin:6px 0 12px}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is still being sealed. Point at a face to read its claim."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · AI Public Interest Auditor</p>
+    <h1>The public record for every AI that decides about the public, <em>and the check on it.</em></h1>
+    <p class="sub">What each AI system in a public service is for, who runs it, whom it affects, how often it is wrong, and whether the savings it was bought for ever happened. Then one reader across all of them.</p>
+    <div class="cta"><a class="btn primary" href="#result">See the result →</a><a class="btn ghost" href="#glass">Use it on invented data</a></div>
+    <nav class="jump" aria-label="Sections of this page"><a href="#what">What it is</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#blueprint">Blueprint</a><a href="#adoption">Adoption</a><a href="#whitepaper">White paper</a><a href="#brochure">Brochure</a><a href="#walk">Buyer walkthrough</a></nav>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
+</header>
+
+<section class="pad" id="what">
+  <div class="wrap">
+    <p class="kline reveal">What it is</p>
+    <h2 class="claim reveal">A council buys an AI to cut costs. Three years on, <b>did it? And is it failing anywhere else?</b></h2>
+    <p class="lede reveal">Public bodies now use AI to help decide who gets a benefit, a home, a tax inquiry, a visa or a hospital bed. Each purchase comes with a promise. Nobody independent checks the promise, or notices the same fault in three departments.</p>
+    <p class="lede reveal">The Auditor gives each system a public record. It works out, from the operator's own figures, whether the saving happened. Then it reads across every record for the same failure turning up in several places.</p>
+    <p class="lede reveal"><b>In plain words:</b> a register, and an auditor who reads the whole register at once. It reports. It never runs, stops or changes any system it reads about.</p>
+    <p class="invented reveal"><b>Everything on this page is invented.</b> The 18 systems, 6 public bodies, 5 suppliers and every figure come from a seeded generator. None is a real government, body, supplier or person, and no real data was used.</p>
+    <div class="acts" style="margin-top:44px">
+      <div class="act reveal"><span class="num">RECORD</span><h3>Nine things, in public.</h3><p>Purpose, operator, population, data, limits, tests, errors and appeals, promised savings, and changes.</p></div>
+      <div class="act reveal"><span class="num">CHECK</span><h3>Did the saving happen?</h3><p>From promised and measured figures only. A missing figure is said to be missing, never guessed.</p></div>
+      <div class="act reveal"><span class="num">CROSS-READ</span><h3>The same thing, elsewhere.</h3><p>The same failure in three systems of two bodies is a pattern. Less is listed, not claimed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The result</p>
+    <h2 class="claim reveal">One sealed run on an invented public sector. <b>Every number is made again in your tab.</b></h2>
+    <div class="stats" id="receipts">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The claims, written down first</p>
+    <h2 class="claim reveal">The pass marks were fixed <b>before the run.</b></h2>
+    <div class="stack reveal" id="claimStack">Sealing now.</div>
+    <p class="lede reveal">The right answers were planted first, so a wrong answer shows. A failed claim would stay here, in red.</p>
+  </div>
+</section>
+
+<section class="pad alt" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Six steps in this tab. <b>Nothing to install, nothing sent.</b></h2>
+    <ol class="steps reveal">
+      <li><b>Press "List all 18"</b> in the register below. Did each promise hold, how often is it wrong, how often appealed?</li>
+      <li><b>Pick a red one</b> and press "Open its record".</li>
+      <li><b>Press "Read across all 18".</b> See what recurs, and what was seen but not claimed.</li>
+      <li><b>Try to rewrite a past.</b> Pick a way to cheat and see what catches it.</li>
+      <li><b>Audit a record</b> of your own, or spoil the sample. Nothing leaves your device.</li>
+      <li><b>Press "Make every number again".</b> Your browser rebuilds the run from its seed.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Audit it yourself.</span></h2>
+    <p class="sub2 reveal">This runs the same code the sealed run used, on the invented sector.</p>
+    <div class="glass reveal" style="text-align:left"><h3>The register</h3>
+      <p class="muted">Eighteen invented systems at six invented bodies.</p>
+      <div class="row"><label for="sysPick" class="lab">A system</label><select id="sysPick" aria-label="Pick one of the 18 invented systems"><option>Sealing now</option></select><button id="showSys" class="btn primary" type="button">Open its record</button><button id="listAll" class="btn ghost" type="button">List all 18</button></div>
+      <div id="regTable"></div>
+      <p class="out" id="sysOut" aria-live="polite">Pick a system and press "Open its record".</p>
+    </div>
+    <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Read across all of them</h3>
+      <div class="row"><button id="findPatterns" class="btn primary" type="button">Read across all 18</button></div>
+      <p class="out" id="acrossOut" aria-live="polite">Press the button. A pattern is the same thing in at least 3 systems run by at least 2 bodies.</p>
+    </div>
+    <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Rewrite a record's past</h3>
+      <div class="row"><label for="chainPick" class="lab">A record</label><select id="chainPick" aria-label="Pick a record with a history"><option>Sealing now</option></select><label for="tamperKind" class="lab">A way to cheat</label><select id="tamperKind" aria-label="Pick a way to rewrite the history"><option>Sealing now</option></select><label for="tamperPos" class="lab">At version</label><select id="tamperPos" aria-label="Pick which version to attack"><option value="0">1</option><option value="1">2</option><option value="2">3</option></select><button id="doTamper" class="btn primary" type="button">Rewrite it</button></div>
+      <p class="out" id="tamperOut" aria-live="polite">Choose, then press the button.</p>
+    </div>
+    <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Audit a record of your own</h3>
+      <label for="ownRec" class="lab">A record (JSON). It stays in this tab.</label>
+      <textarea id="ownRec" rows="7" spellcheck="false" aria-label="Paste a record as JSON"></textarea>
+      <div class="row"><button id="loadOwn" class="btn ghost" type="button">Load a sample record</button><button id="auditOwn" class="btn primary" type="button">Audit this record</button></div>
+      <p class="out" id="ownOut" aria-live="polite">Paste a record, or load the sample and spoil it.</p>
+    </div>
+    <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Make every number again</h3>
+      <div class="row"><button id="remake" class="btn primary" type="button">Make every number again, with no model</button></div>
+      <p class="out" id="deriveOut" aria-live="polite">The seed is the only input. It takes a few seconds.</p>
+    </div>
+    <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Judge the run on file</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
+      <p><b>Invented data only.</b> Every system, body, supplier and figure is made up by a seeded generator. No real government data is used, and no real deployment has been audited. A real run waits for a public body to supply its own records.</p>
+      <p><b>The Auditor checks consistency, not truth.</b> It can show that a record contradicts itself, a promise was restated, or an error count is below the appeals overturned. It cannot know that a figure an operator supplies is honest.</p>
+      <p><b>A pattern is a recurrence, not a cause.</b> Three systems with the same failure is a lead worth a regulator's time. It does not say why, or who is to blame.</p>
+      <p><b>The planted answers are the generator's.</b> The claims show the code finds what was planted and nothing else on this world. They do not show it finds everything in a real one, where failures are described in many ways.</p>
+      <p><b>A chain alone is not enough.</b> A history rewritten and re-hashed passes on its own. The tamper figures hold only when someone other than the operator holds the published anchors.</p>
+      <p><b>Failure tags are a fixed list.</b> A failure written in free text is not read. The list has 11 entries and would grow with use.</p>
+      <p><b>Independence is institutional.</b> The code is open and anyone can re-run it, but this page cannot make the body that runs it independent. That comes from who runs it, who funds it and what power it has to demand records.</p>
+      <p><b>The code is the supplier's own.</b> The pass marks, the generator and the code that judges them were written by the same hands. No outside party has reviewed them yet, and no penetration test has been made.</p>
+      <p><b>Nothing you paste is sent anywhere.</b> The page makes no request with it. It reads its own data files once.</p>
+      <p><b>A failed claim stays.</b> It is kept on this page, in red.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">File it. Check it. <b>Read across it.</b></h2>
+    <svg class="diagram reveal" viewBox="0 0 880 250" role="img" aria-label="Five boxes in a row: operators file a record; the auditor checks the record, the promised saving and the error and appeal rates; every version goes on a hash chain whose hashes the auditor publishes; a reader looks across all records for the same failure or unkept promise; the findings are public. A dashed line shows a restated promise or a quiet edit failing at the chain.">
+      <g font-family="JetBrains Mono, monospace" font-size="12" fill="#c9d6e2">
+        <g stroke="#1a2c3f" fill="#06111b"><rect x="10" y="40" width="150" height="70" rx="10"/><rect x="186" y="40" width="150" height="70" rx="10"/><rect x="362" y="40" width="150" height="70" rx="10" stroke="#49e8c8"/><rect x="538" y="40" width="150" height="70" rx="10"/><rect x="714" y="40" width="150" height="70" rx="10" stroke="#49e8c8"/></g>
+        <g text-anchor="middle"><text x="85" y="68">operators</text><text x="85" y="88" fill="#7d93a8">file a record</text><text x="261" y="68">checks</text><text x="261" y="88" fill="#7d93a8">record · saving · rates</text><text x="437" y="68">history</text><text x="437" y="88" fill="#7d93a8">chained, anchored</text><text x="613" y="68">cross-read</text><text x="613" y="88" fill="#7d93a8">same fault, 3+ systems</text><text x="789" y="68">findings</text><text x="789" y="88" fill="#7d93a8">public, with reasons</text></g>
+        <g stroke="#49e8c8" fill="none" stroke-width="1.5"><path d="M160 75 H186"/><path d="M336 75 H362"/><path d="M512 75 H538"/><path d="M688 75 H714"/></g>
+        <path d="M437 114 C437 190 437 190 437 190" stroke="#ff6b6b" fill="none" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="451" y="170" fill="#ff6b6b">a restated promise, or an edited, deleted or reordered version,</text><text x="451" y="188" fill="#ff6b6b">is seen at the chain, and by the anchors the auditor published</text>
+        <text x="10" y="230" fill="#7d93a8">no record is changed by the auditor · it reads, checks and reports</text>
+      </g>
+    </svg>
+    <p class="lede reveal" style="margin-top:34px">Three invented systems at three bodies name the same failure. No one record shows it.</p>
+    <div id="traceDiagram" class="reveal">Sealing now.</div>
+    <details class="honest reveal"><summary>The sealed run, step by step (generated from the recorded run)</summary><div class="in"><div id="traceBox">Sealing now.</div></div></details>
+    <details class="honest reveal"><summary>Words used on this page</summary><div class="in">
+      <table><tr><th>Word</th><th>What it means here</th></tr>
+      <tr><td>Record</td><td>The public page for one AI system: nine headings the operator must fill.</td></tr>
+      <tr><td>Operator</td><td>The public body that runs the system. Not the supplier.</td></tr>
+      <tr><td>MET, SHORT</td><td>The measured saving reached the promise, or fell below it.</td></tr>
+      <tr><td>UNMEASURED</td><td>A saving was promised and no measured figure is on record.</td></tr>
+      <tr><td>COST-MISSING</td><td>The promise was net of running cost and the cost is not on record.</td></tr>
+      <tr><td>INCOMPARABLE</td><td>Promised in one unit, measured in another. The Auditor never converts.</td></tr>
+      <tr><td>Appeal upheld</td><td>A person challenged a decision and the challenge succeeded: the decision was overturned.</td></tr>
+      <tr><td>Anchor</td><td>The hash of one version of a record, published by the auditor when it is accepted. Whoever holds the anchors can detect any later rewrite.</td></tr>
+      <tr><td>Pattern</td><td>The same failure or unkept promise in at least 3 systems run by at least 2 bodies.</td></tr>
+      <tr><td>Invented / synthetic</td><td>Made up by a seeded generator for testing. Not real.</td></tr></table></div></details>
+    <details class="honest reveal"><summary>The same thing in plain steps</summary><div class="in">
+      <ol><li>A hospital trust, a council or a ministry files a record for each AI system it runs. A form with nine headings.</li>
+      <li>The Auditor checks the record is whole and its numbers are possible. A rate cannot have more appeals than decisions.</li>
+      <li>It sets the promised saving against the measured one, in the same units. If the measured figure is missing, it says so in red.</li>
+      <li>It works out error and appeal rates by adding up counts, never by averaging rates. A small system does not count as much as a large one.</li>
+      <li>Every change to a record is added to a chain. The Auditor publishes each version's fingerprint.</li>
+      <li>The reader goes across every record. Three systems, two bodies, the same failure: a pattern. Fewer: listed as "seen, not claimed".</li>
+      <li>Findings are public. The Auditor reports. The regulator, the department and the citizen decide.</li></ol></div></details>
+  </div>
+</section>
+
+<section class="pad" id="blueprint">
+  <div class="wrap">
+    <p class="kline reveal">Blueprint</p>
+    <h2 class="claim reveal">Reuse what is proven. <b>Build only the public record and the cross-reader.</b></h2>
+    <p class="lede reveal">Ten small pieces, each with its own tests and a planted-bug gate. <span data-bind="gateKilled">0</span> of <span data-bind="gateTotal">0</span> planted bugs in <span data-bind="gateFiles">0</span> files were caught, none excused.</p>
+    <details class="honest reveal"><summary>The blueprint, organ by organ</summary><div class="in">
+      <table><tr><th>Piece</th><th>What it does</th><th>Where it comes from</th></tr>
+      <tr><td><code>record</code></td><td>The shape of a public record, and the check that it is one. Names every problem and every silence.</td><td>New. The record fields follow the claim and verdict grammar of the estate's own attestation tool.</td></tr>
+      <tr><td><code>savings</code></td><td>Promised against measured, in whole minor units. Refuses to guess.</td><td>New. It recomputes from raw figures, never from a stored headline: the attestation rule.</td></tr>
+      <tr><td><code>rates</code></td><td>Error, appeal and overturn rates, pooled. Flags errors reported below appeals overturned.</td><td>New.</td></tr>
+      <tr><td><code>history</code></td><td>A version chain with published anchors, a diff, and findings on what changed.</td><td>The canonical-JSON hash and anchor idea from the estate's proof-of-play.</td></tr>
+      <tr><td><code>tamper</code></td><td>The adversary: nine ways to rewrite a past, used to test the chain.</td><td>New.</td></tr>
+      <tr><td><code>patterns</code></td><td>The cross-system reader. Order-proof, counts a system once, lists what it will not claim.</td><td>New.</td></tr>
+      <tr><td><code>synth</code></td><td>An invented public sector with the right answers planted, so a wrong answer is visible.</td><td>New. Every name ends "(synthetic)".</td></tr>
+      <tr><td><code>run</code>, <code>claims</code></td><td>The whole run as one pure function of a seed, and the six pass marks fixed before it.</td><td>The sealed-claims method of the house standard.</td></tr>
+      <tr><td>hash</td><td>SHA-256 and a canonical text for any value.</td><td>The estate's own LIGHT codec, vendored and pinned.</td></tr>
+      <tr><td>page kit</td><td>The crystal, the ship gate, the seal and the mutation gate.</td><td>The house standard, byte for byte.</td></tr></table>
+      <h3>What it deliberately does not do</h3>
+      <ul><li>It does not hold any decision about an individual. Only counts, categories and declared facts.</li>
+      <li>It does not judge whether a system is lawful or fair. It shows what the record says, what contradicts, and what recurs.</li>
+      <li>It does not contact an operator, a regulator or anyone else. It has no network code.</li></ul></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="adoption">
+  <div class="wrap">
+    <p class="kline reveal">Adoption</p>
+    <h2 class="claim reveal">What it does for <b>a regulator, a department, and the people affected</b>, and how it is rolled out.</h2>
+    <details class="honest reveal"><summary>What it does, role by role, and a roll-out in four steps</summary><div class="in">
+      <h3>For a regulator or national audit body</h3>
+      <p>One register of every system, read as a whole. The question changes from "audit this system" to "where is this failure recurring?" The cross-reader gives a ranked list with the systems, the bodies and the suppliers behind it.</p>
+      <h3>For a department or a council</h3>
+      <p>A public record that is the same shape as every other body's, so you are compared on like terms. It tells you early when a promise is unmeasured, or your reported errors sit below appeals you lost.</p>
+      <h3>For people affected, and those who help them</h3>
+      <p>A plain page that says what decides about you, what it admits it cannot do, how often it is wrong and how often appeals succeed, and whether the money saved ever showed up.</p>
+      <h3>Roll-out</h3>
+      <ol><li><b>Week 1 to 4. Pick one domain</b> (for example, benefits) and ask each body to file records for its live systems on the form.</li>
+      <li><b>Month 2. Run the checks</b> and publish the gaps. The first finding is usually silence: promises nobody measured.</li>
+      <li><b>Month 3. Turn on the anchors.</b> Name a custodian other than the operator to hold the published hashes.</li>
+      <li><b>Month 4 onward. Add a second domain,</b> and read across both. Recurrence needs several systems.</li></ol>
+      <p>Who runs the auditor, what powers it has to demand a record, and how its findings are used are decisions for the body that adopts it. Those are not decided here.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="whitepaper">
+  <div class="wrap">
+    <p class="kline reveal">White paper</p>
+    <h2 class="claim reveal">Why a register is not enough, <b>and what an auditor has to prove.</b></h2>
+    <details class="honest reveal"><summary>Read the white paper (about five minutes)</summary><div class="in">
+      <h3>The problem</h3>
+      <p>Public bodies buy AI systems on a business case. The case promises a saving or a faster service. The system goes live. Some years on, the case is rarely reopened. If someone does reopen it, the figures needed are scattered across a supplier, a finance team and a casework team, and nobody owns the question.</p>
+      <p>The same is true of faults. A system that refuses people whose data is incomplete will do so in a benefits office, a housing office and a clinic alike. Each office sees its own complaints. Nobody sees the three together.</p>
+      <h3>Why a register is not enough</h3>
+      <p>Several public registers of algorithmic systems exist or are proposed. A register lists. It does not say whether the entry is consistent, whether the promise held, whether the entry changed quietly last month, or whether three entries share a defect. Those four checks are what this builds.</p>
+      <h3>What the auditor has to prove</h3>
+      <ol><li><b>It does not invent.</b> A missing figure stays missing. Of the 18 invented systems, 7 had a figure missing or unusable, and the auditor produced no number for any of them.</li>
+      <li><b>It can be wrong visibly.</b> The generator plants the right answers, so a wrong answer would show. The claims are about that: all found, none false.</li>
+      <li><b>It cannot be quietly changed.</b> Every version is chained and its fingerprint published. Without the published fingerprints, a careful rewrite passes. With them, every rewrite tried was caught.</li>
+      <li><b>It says what it did not claim.</b> Four things were seen in two systems, or in only one body. They are listed, and not called patterns.</li></ol>
+      <h3>What it does not prove</h3>
+      <p>It cannot prove an operator's figures are true. It shows inconsistency, restatement and recurrence. A regulator with powers to demand evidence turns a flag into a finding. The tool narrows where to look.</p>
+      <p>It has been run only on an invented sector. A real run needs real records, supplied by a public body that has chosen to take part.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="brochure">
+  <div class="wrap">
+    <p class="kline reveal">Brochure</p>
+    <h2 class="claim reveal">What it does for <b>a minister, a department head, a citizen and a regulator.</b></h2>
+    <p class="lede reveal">On the invented sector: <span data-bind="promisedM">not measured</span> was promised across the <span data-bind="measuredN">not measured</span> systems that measured their saving, and <span data-bind="deliveredM">not measured</span> was delivered (<span data-bind="ratioPct">not measured</span>). A further <span data-bind="unmeasuredM">not measured</span> was promised by <span data-bind="unmeasuredN">not measured</span> systems that never measured it.</p>
+    <details class="honest reveal"><summary>The brochure: every role, data protection, independence, deployment, risks, what you do today, and the case for the board</summary><div class="in">
+      <h3>For the minister</h3>
+      <p>You can answer one question with evidence: did the AI savings we announced happen? You see it by department, with the unmeasured promises shown as unmeasured, not as successes. Nothing in the register is yours to edit, which is the point.</p>
+      <h3>For the department head</h3>
+      <p>You see your systems against everyone else's in the same shape. You learn before an inquiry does that a promise was never measured, or that your reported errors sit below the appeals you lost.</p>
+      <h3>For the citizen or the person appealing</h3>
+      <p>A plain page for each system that decides about you: what it is for, what it admits it cannot do, how often it is wrong, how often an appeal succeeds. If the decision-maker is software, you can see how it is checked.</p>
+      <h3>For the regulator</h3>
+      <p>The cross-reader. One list of the failures and unkept promises that recur across bodies, with the systems, bodies and suppliers behind each. A pattern is the start of an inquiry, not its end.</p>
+      <h3>Your own saving, worked out</h3>
+      <p>Type the figures for one of your systems. Nothing is sent anywhere.</p>
+      <div class="glass" style="text-align:left"><div class="calc">
+        <label for="cPromised">Promised saving a year (£)</label><input id="cPromised" type="number" min="0" value="1000000">
+        <label for="cMeasured">Measured saving a year (£), blank if never measured</label><input id="cMeasured" type="number" min="0" value="">
+        <label for="cCost">Running cost a year (£), blank if not known</label><input id="cCost" type="number" min="0" value="">
+        <label for="cBasis">The promise was</label><select id="cBasis" aria-label="Whether the promise was gross or net of running cost"><option value="gross">gross of running cost</option><option value="net">net of running cost</option></select></div>
+        <div class="row"><button id="calcGo" class="btn primary" type="button">Work it out</button></div><p class="out" id="calcOut" aria-live="polite">Press the button. A blank figure is never replaced by a guess.</p></div>
+      <h3>Data protection, answered straight</h3>
+      <ul><li><b>No personal data is held.</b> A record holds counts, categories of data the system reads, and declared facts. It holds no case, no name, no address.</li>
+      <li><b>Special-category data needs a stated basis.</b> A record that says the system reads health, biometric, criminal-record, immigration-status or protected-characteristic data and gives no basis is marked invalid.</li>
+      <li><b>Small numbers.</b> A system with fewer than 100 decisions is flagged "low volume". A public body must decide for itself whether publishing small counts could identify anyone. This build does not suppress them.</li>
+      <li><b>Where it runs.</b> In a browser tab or a plain Node program. It makes no network request with any record. A body can run it on its own machines, offline.</li>
+      <li><b>No outside party has certified this.</b> A legal review and a data protection impact assessment are for the adopting body to commission.</li></ul>
+      <h3>Independence, answered straight</h3>
+      <p>The code is open and anyone can make the numbers again. That shows the code does what it says. It does not make the body that runs it independent. That depends on who appoints it, who funds it, whether it can demand a record, and who holds the published anchors. Those must not all be the operators being audited.</p>
+      <h3>What it costs</h3>
+      <p>This page sets no price. A price, a service level and a data-processing agreement are for the supplier to agree with the buyer in writing. What you pay today to audit one system at a time is yours to enter above, and to set against reading all of them at once.</p>
+      <h3>Deployment and support</h3>
+      <p>One file for the page, plain Node for the checks, no database. A body can host it as a static site. The code is MIT-licensed, so a body can keep running it if the supplier stops. It is supplied by AI Native Solutions.</p>
+      <h3>Risks, answered straight</h3>
+      <ul><li><b>Operators may file false figures.</b> Yes. The Auditor shows contradictions and flags self-measured savings. It cannot see a consistent lie. Powers to demand evidence are the remedy.</li>
+      <li><b>A coincidence can look like a pattern.</b> Yes. The bar is three systems and two bodies, and the Auditor says "recurrence", never "cause".</li>
+      <li><b>A failure described in free words is missed.</b> Yes, until the list of tags grows. Eleven tags exist today.</li>
+      <li><b>A fully rewritten history passes the chain alone.</b> Yes. It is caught only against anchors held by someone else.</li>
+      <li><b>Never run on real records.</b> True. Every figure here is invented.</li></ul>
+      <h3>The case for the board</h3>
+      <p>A public body already pays for AI it cannot independently check. The Auditor costs little to try, on one domain, with records the body already holds. It either finds nothing, which is worth knowing, or it finds a promise nobody measured.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="walk">
+  <div class="wrap">
+    <p class="kline reveal">Buyer walkthrough</p>
+    <h2 class="claim reveal">Simulated buyers opened this page cold. <b>What they could not find, and what was fixed.</b></h2>
+    <p class="lede reveal">These readers are software personas, not real buyers. They read the page text and listed what stopped them. Every gap is dealt with below or left in the open.</p>
+    <div id="walkBox" class="reveal">Sealing now.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">AI Public Interest Auditor</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Verify or dissolve, shown.</div>
+  </div>
+</footer>
+<script type="module">
+/*KERNELS*/
+
+/*APP*/
+</script>
+</body>
+</html>

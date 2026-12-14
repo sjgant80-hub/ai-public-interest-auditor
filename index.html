@@ -1,0 +1,1868 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Public Interest Auditor</title>
+<meta name="description" content="An independent public register for every AI system that decides things about people in public services, a check that its promised savings were real, and a reader that finds the same failure across departments. Every number is a sealed receipt you can re-make in your browser. All data on this page is invented.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+/* in a stack row the words are soft; a verdict tag keeps its own colour there, so a failure reads red */
+.srow .nm .tag.off{color:var(--muted)}.srow .nm .tag.cy{color:var(--cyan)}.srow .nm .tag.gd{color:var(--gold)}.srow .nm .tag.rd{color:var(--red)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+details.honest .in h3{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin:22px 0 8px}
+details.honest .in ol,details.honest .in ul{margin:0 0 10px;padding-left:20px}details.honest .in li{margin:0 0 6px}
+details.honest .in table,.glass table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 12px}
+details.honest .in th,details.honest .in td,.glass th,.glass td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line2);padding:8px 8px 8px 0}
+details.honest .in th,.glass th{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+details.honest .in code,.out code,.steps code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+.steps{counter-reset:s;list-style:none;margin:30px 0 0;padding:0;max-width:760px}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 54px;border-bottom:1px solid var(--line2);color:var(--soft);font-size:15px;line-height:1.55}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--cyan);color:var(--cyan);font:600 14px/32px var(--mono);text-align:center}
+.steps li b{color:var(--ink)}
+.diagram{display:block;width:100%;max-width:880px;height:auto;margin:30px auto 0}
+.glass .out{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.6;min-height:24px}
+.glass .row{flex-wrap:wrap;gap:10px}
+.glass select,.glass textarea,.calc input,.calc select{background:#02070c;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 10px;font:500 13px var(--mono);max-width:100%}
+.glass textarea{width:100%}
+.calc{display:grid;grid-template-columns:2fr 1fr;gap:8px 12px;font-size:13px;align-items:center;margin:8px 0 12px;max-width:520px}
+.muted{color:var(--muted)}
+.srow details.bar{margin-top:8px}.srow details.bar summary{cursor:pointer;color:var(--muted);font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}.srow details.bar span{display:block;margin-top:6px;color:var(--soft);font-size:13px;line-height:1.5}
+.tag.rd{color:var(--red)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.jump a{color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line)}.jump a:hover{color:var(--cyan);border-color:var(--cyan)}
+.invented{border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin:26px 0 0;max-width:760px;color:var(--soft);font-size:14px;line-height:1.5}
+.invented b{color:var(--gold)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:20px}
+.who .act p{font-size:14px}.who .act .num{color:var(--cyan)}
+details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--soft);margin:6px 0 12px}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is still being sealed. Point at a face to read its claim."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · AI Public Interest Auditor</p>
+    <h1>The public record for every AI that decides about the public, <em>and the check on it.</em></h1>
+    <p class="sub">What each AI system in a public service is for, who runs it, whom it affects, how often it is wrong, and whether the savings it was bought for ever happened. Then one reader across all of them.</p>
+    <div class="cta"><a class="btn primary" href="#result">See the result →</a><a class="btn ghost" href="#glass">Use it on invented data</a></div>
+    <nav class="jump" aria-label="Sections of this page"><a href="#what">What it is</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#blueprint">Blueprint</a><a href="#adoption">Adoption</a><a href="#whitepaper">White paper</a><a href="#brochure">Brochure</a><a href="#walk">Buyer walkthrough</a></nav>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now · the gold faces are its claims</p>
+</header>
+
+<section class="pad" id="what">
+  <div class="wrap">
+    <p class="kline reveal">What it is</p>
+    <h2 class="claim reveal">A council buys an AI to cut costs. Three years on, <b>did it? And is it failing anywhere else?</b></h2>
+    <p class="lede reveal">Public bodies now use AI to help decide who gets a benefit, a home, a tax inquiry, a visa or a hospital bed. Each purchase comes with a promise. Nobody independent checks the promise, or notices the same fault in three departments.</p>
+    <p class="lede reveal">The Auditor gives each system a public record. It works out, from the operator's own figures, whether the saving happened. Then it reads across every record for the same failure turning up in several places.</p>
+    <p class="lede reveal"><b>In plain words:</b> a register, and an auditor who reads the whole register at once. It reports. It never runs, stops or changes any system it reads about.</p>
+    <p class="invented reveal"><b>Everything on this page is invented.</b> The 18 systems, 6 public bodies, 5 suppliers and every figure come from a seeded generator. None is a real government, body, supplier or person, and no real data was used.</p>
+    <div class="acts" style="margin-top:44px">
+      <div class="act reveal"><span class="num">RECORD</span><h3>Nine things, in public.</h3><p>Purpose, operator, population, data, limits, tests, errors and appeals, promised savings, and changes.</p></div>
+      <div class="act reveal"><span class="num">CHECK</span><h3>Did the saving happen?</h3><p>From promised and measured figures only. A missing figure is said to be missing, never guessed.</p></div>
+      <div class="act reveal"><span class="num">CROSS-READ</span><h3>The same thing, elsewhere.</h3><p>The same failure in three systems of two bodies is a pattern. Less is listed, not claimed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The result</p>
+    <h2 class="claim reveal">One sealed run on an invented public sector. <b>Every number is made again in your tab.</b></h2>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. <span class="tag gd">sealing now</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The claims, written down first</p>
+    <h2 class="claim reveal">The pass marks were fixed <b>before the run.</b></h2>
+    <div class="stack reveal" id="claimStack"><div class="srow gold"><div class="d">A1</div><div class="nm"><b>A record says what it must, and a bad one is named</b><span>the run has not been made</span><span class="tag gd">sealing now</span><details class="bar"><summary>The pass mark, fixed before the run</summary><span>all 18 invented systems are valid records with no problem found; each of the 25 planted defects makes a record invalid AND is named by its own code</span></details></div></div><div class="srow gold"><div class="d">A2</div><div class="nm"><b>The saving is worked out from the figures given, and nothing is invented</b><span>the run has not been made</span><span class="tag gd">sealing now</span><details class="bar"><summary>The pass mark, fixed before the run</summary><span>the status and the percentage of the promise delivered equal the planted answer for all 18 systems; for every promise with a missing, incomparable or invalid figure (at least 5) no net, gap or percentage is produced; at least one saving is flagged as costing more than it saved</span></details></div></div><div class="srow gold"><div class="d">A3</div><div class="nm"><b>Error and appeal rates are pooled, and under-reporting is caught</b><span>the run has not been made</span><span class="tag gd">sealing now</span><details class="bar"><summary>The pass mark, fixed before the run</summary><span>every system&#39;s error, appeal and upheld rate equals the planted answer, worked out by exact integer arithmetic (18 of 18); the 3 systems whose reported errors are below the appeals overturned are flagged and no other; the system with errors not reported has no error rate; the 6 operator roll-ups equal the planted answer; and the mean of rates differs from the pooled rate for at least one operator, so the choice mattered</span></details></div></div><div class="srow gold"><div class="d">A4</div><div class="nm"><b>A record&#39;s past cannot be quietly rewritten, and what changed is said</b><span>the run has not been made</span><span class="tag gd">sealing now</span><details class="bar"><summary>The pass mark, fixed before the run</summary><span>every untouched history verifies; every tampering made (at least 50: edit, delete, insert and reorder, each naive and relinked, and cut-back) is caught when the auditor&#39;s published anchors are held; the changes planted in 3 histories are reported (a promise restated and the goalpost moved, a limitation dropped and a population that grew with no new evaluation, a special data category added) and the unchanged history reports nothing</span></details></div></div><div class="srow gold"><div class="d">A5</div><div class="nm"><b>The same failure in several places is found, and what is not shown is not claimed</b><span>the run has not been made</span><span class="tag gd">sealing now</span><details class="bar"><summary>The pass mark, fixed before the run</summary><span>all 5 planted cross-system patterns are found exactly (kind, key, systems, operators, shared supplier) and no other is; each of the 4 planted near-misses (two systems only, or one operator only) is listed as near and none is claimed; the answer is the same in 20 shuffles of the input, counts a system listed twice once, and survives 10 unrelated systems added; taking away one planted system from each pattern removes it (5 of 5); and a looser bar finds more patterns than the stated one, so the bar mattered</span></details></div></div><div class="srow gold"><div class="d">A6</div><div class="nm"><b>It never throws, says it is invented, and puts no blank down as zero</b><span>the run has not been made</span><span class="tag gd">sealing now</span><details class="bar"><summary>The pass mark, fixed before the run</summary><span>at least 30,000 calls across 13 entry points with hostile and malformed input throw nothing (0); all 18 systems carry the synthetic label in the record and in the names; no missing figure becomes zero and none is invented</span></details></div></div></div>
+    <p class="lede reveal">The right answers were planted first, so a wrong answer shows. A failed claim would stay here, in red.</p>
+  </div>
+</section>
+
+<section class="pad alt" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Six steps in this tab. <b>Nothing to install, nothing sent.</b></h2>
+    <ol class="steps reveal">
+      <li><b>Press "List all 18"</b> in the register below. Did each promise hold, how often is it wrong, how often appealed?</li>
+      <li><b>Pick a red one</b> and press "Open its record".</li>
+      <li><b>Press "Read across all 18".</b> See what recurs, and what was seen but not claimed.</li>
+      <li><b>Try to rewrite a past.</b> Pick a way to cheat and see what catches it.</li>
+      <li><b>Audit a record</b> of your own, or spoil the sample. Nothing leaves your device.</li>
+      <li><b>Press "Make every number again".</b> Your browser rebuilds the run from its seed.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Audit it yourself.</span></h2>
+    <p class="sub2 reveal">This runs the same code the sealed run used, on the invented sector.</p>
+    <div class="glass reveal" style="text-align:left"><h3>The register</h3>
+      <p class="muted">Eighteen invented systems at six invented bodies.</p>
+      <div class="row"><label for="sysPick" class="lab">A system</label><select id="sysPick" aria-label="Pick one of the 18 invented systems"><option>Sealing now</option></select><button id="showSys" class="btn primary" type="button">Open its record</button><button id="listAll" class="btn ghost" type="button">List all 18</button></div>
+      <div id="regTable"></div>
+      <p class="out" id="sysOut" aria-live="polite">Pick a system and press "Open its record".</p>
+    </div>
+    <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Read across all of them</h3>
+      <div class="row"><button id="findPatterns" class="btn primary" type="button">Read across all 18</button></div>
+      <p class="out" id="acrossOut" aria-live="polite">Press the button. A pattern is the same thing in at least 3 systems run by at least 2 bodies.</p>
+    </div>
+    <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Rewrite a record's past</h3>
+      <div class="row"><label for="chainPick" class="lab">A record</label><select id="chainPick" aria-label="Pick a record with a history"><option>Sealing now</option></select><label for="tamperKind" class="lab">A way to cheat</label><select id="tamperKind" aria-label="Pick a way to rewrite the history"><option>Sealing now</option></select><label for="tamperPos" class="lab">At version</label><select id="tamperPos" aria-label="Pick which version to attack"><option value="0">1</option><option value="1">2</option><option value="2">3</option></select><button id="doTamper" class="btn primary" type="button">Rewrite it</button></div>
+      <p class="out" id="tamperOut" aria-live="polite">Choose, then press the button.</p>
+    </div>
+    <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Audit a record of your own</h3>
+      <label for="ownRec" class="lab">A record (JSON). It stays in this tab.</label>
+      <textarea id="ownRec" rows="7" spellcheck="false" aria-label="Paste a record as JSON"></textarea>
+      <div class="row"><button id="loadOwn" class="btn ghost" type="button">Load a sample record</button><button id="auditOwn" class="btn primary" type="button">Audit this record</button></div>
+      <p class="out" id="ownOut" aria-live="polite">Paste a record, or load the sample and spoil it.</p>
+    </div>
+    <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Make every number again</h3>
+      <div class="row"><button id="remake" class="btn primary" type="button">Make every number again, with no model</button></div>
+      <p class="out" id="deriveOut" aria-live="polite">The seed is the only input. It takes a few seconds.</p>
+    </div>
+    <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Judge the run on file</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
+      <p><b>Invented data only.</b> Every system, body, supplier and figure is made up by a seeded generator. No real government data is used, and no real deployment has been audited. A real run waits for a public body to supply its own records.</p>
+      <p><b>The Auditor checks consistency, not truth.</b> It can show that a record contradicts itself, a promise was restated, or an error count is below the appeals overturned. It cannot know that a figure an operator supplies is honest.</p>
+      <p><b>A pattern is a recurrence, not a cause.</b> Three systems with the same failure is a lead worth a regulator's time. It does not say why, or who is to blame.</p>
+      <p><b>The planted answers are the generator's.</b> The claims show the code finds what was planted and nothing else on this world. They do not show it finds everything in a real one, where failures are described in many ways.</p>
+      <p><b>A chain alone is not enough.</b> A history rewritten and re-hashed passes on its own. The tamper figures hold only when someone other than the operator holds the published anchors.</p>
+      <p><b>Failure tags are a fixed list.</b> A failure written in free text is not read. The list has 11 entries and would grow with use.</p>
+      <p><b>Independence is institutional.</b> The code is open and anyone can re-run it, but this page cannot make the body that runs it independent. That comes from who runs it, who funds it and what power it has to demand records.</p>
+      <p><b>The code is the supplier's own.</b> The pass marks, the generator and the code that judges them were written by the same hands. No outside party has reviewed them yet, and no penetration test has been made.</p>
+      <p><b>Nothing you paste is sent anywhere.</b> The page makes no request with it. It reads its own data files once.</p>
+      <p><b>A failed claim stays.</b> It is kept on this page, in red.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">File it. Check it. <b>Read across it.</b></h2>
+    <svg class="diagram reveal" viewBox="0 0 880 250" role="img" aria-label="Five boxes in a row: operators file a record; the auditor checks the record, the promised saving and the error and appeal rates; every version goes on a hash chain whose hashes the auditor publishes; a reader looks across all records for the same failure or unkept promise; the findings are public. A dashed line shows a restated promise or a quiet edit failing at the chain.">
+      <g font-family="JetBrains Mono, monospace" font-size="12" fill="#c9d6e2">
+        <g stroke="#1a2c3f" fill="#06111b"><rect x="10" y="40" width="150" height="70" rx="10"/><rect x="186" y="40" width="150" height="70" rx="10"/><rect x="362" y="40" width="150" height="70" rx="10" stroke="#49e8c8"/><rect x="538" y="40" width="150" height="70" rx="10"/><rect x="714" y="40" width="150" height="70" rx="10" stroke="#49e8c8"/></g>
+        <g text-anchor="middle"><text x="85" y="68">operators</text><text x="85" y="88" fill="#7d93a8">file a record</text><text x="261" y="68">checks</text><text x="261" y="88" fill="#7d93a8">record · saving · rates</text><text x="437" y="68">history</text><text x="437" y="88" fill="#7d93a8">chained, anchored</text><text x="613" y="68">cross-read</text><text x="613" y="88" fill="#7d93a8">same fault, 3+ systems</text><text x="789" y="68">findings</text><text x="789" y="88" fill="#7d93a8">public, with reasons</text></g>
+        <g stroke="#49e8c8" fill="none" stroke-width="1.5"><path d="M160 75 H186"/><path d="M336 75 H362"/><path d="M512 75 H538"/><path d="M688 75 H714"/></g>
+        <path d="M437 114 C437 190 437 190 437 190" stroke="#ff6b6b" fill="none" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="451" y="170" fill="#ff6b6b">a restated promise, or an edited, deleted or reordered version,</text><text x="451" y="188" fill="#ff6b6b">is seen at the chain, and by the anchors the auditor published</text>
+        <text x="10" y="230" fill="#7d93a8">no record is changed by the auditor · it reads, checks and reports</text>
+      </g>
+    </svg>
+    <p class="lede reveal" style="margin-top:34px">Three invented systems at three bodies name the same failure. No one record shows it.</p>
+    <div id="traceDiagram" class="reveal">Sealing now.</div>
+    <details class="honest reveal"><summary>The sealed run, step by step (generated from the recorded run)</summary><div class="in"><div id="traceBox">The traced run appears when the sealed run is on file. Sealing now.</div></div></details>
+    <details class="honest reveal"><summary>Words used on this page</summary><div class="in">
+      <table><tr><th>Word</th><th>What it means here</th></tr>
+      <tr><td>Record</td><td>The public page for one AI system: nine headings the operator must fill.</td></tr>
+      <tr><td>Operator</td><td>The public body that runs the system. Not the supplier.</td></tr>
+      <tr><td>MET, SHORT</td><td>The measured saving reached the promise, or fell below it.</td></tr>
+      <tr><td>UNMEASURED</td><td>A saving was promised and no measured figure is on record.</td></tr>
+      <tr><td>COST-MISSING</td><td>The promise was net of running cost and the cost is not on record.</td></tr>
+      <tr><td>INCOMPARABLE</td><td>Promised in one unit, measured in another. The Auditor never converts.</td></tr>
+      <tr><td>Appeal upheld</td><td>A person challenged a decision and the challenge succeeded: the decision was overturned.</td></tr>
+      <tr><td>Anchor</td><td>The hash of one version of a record, published by the auditor when it is accepted. Whoever holds the anchors can detect any later rewrite.</td></tr>
+      <tr><td>Pattern</td><td>The same failure or unkept promise in at least 3 systems run by at least 2 bodies.</td></tr>
+      <tr><td>Invented / synthetic</td><td>Made up by a seeded generator for testing. Not real.</td></tr></table></div></details>
+    <details class="honest reveal"><summary>The same thing in plain steps</summary><div class="in">
+      <ol><li>A hospital trust, a council or a ministry files a record for each AI system it runs. A form with nine headings.</li>
+      <li>The Auditor checks the record is whole and its numbers are possible. A rate cannot have more appeals than decisions.</li>
+      <li>It sets the promised saving against the measured one, in the same units. If the measured figure is missing, it says so in red.</li>
+      <li>It works out error and appeal rates by adding up counts, never by averaging rates. A small system does not count as much as a large one.</li>
+      <li>Every change to a record is added to a chain. The Auditor publishes each version's fingerprint.</li>
+      <li>The reader goes across every record. Three systems, two bodies, the same failure: a pattern. Fewer: listed as "seen, not claimed".</li>
+      <li>Findings are public. The Auditor reports. The regulator, the department and the citizen decide.</li></ol></div></details>
+  </div>
+</section>
+
+<section class="pad" id="blueprint">
+  <div class="wrap">
+    <p class="kline reveal">Blueprint</p>
+    <h2 class="claim reveal">Reuse what is proven. <b>Build only the public record and the cross-reader.</b></h2>
+    <p class="lede reveal">Ten small pieces, each with its own tests and a planted-bug gate. <span data-bind="gateKilled">454</span> of <span data-bind="gateTotal">454</span> planted bugs in <span data-bind="gateFiles">11</span> files were caught, none excused.</p>
+    <details class="honest reveal"><summary>The blueprint, organ by organ</summary><div class="in">
+      <table><tr><th>Piece</th><th>What it does</th><th>Where it comes from</th></tr>
+      <tr><td><code>record</code></td><td>The shape of a public record, and the check that it is one. Names every problem and every silence.</td><td>New. The record fields follow the claim and verdict grammar of the estate's own attestation tool.</td></tr>
+      <tr><td><code>savings</code></td><td>Promised against measured, in whole minor units. Refuses to guess.</td><td>New. It recomputes from raw figures, never from a stored headline: the attestation rule.</td></tr>
+      <tr><td><code>rates</code></td><td>Error, appeal and overturn rates, pooled. Flags errors reported below appeals overturned.</td><td>New.</td></tr>
+      <tr><td><code>history</code></td><td>A version chain with published anchors, a diff, and findings on what changed.</td><td>The canonical-JSON hash and anchor idea from the estate's proof-of-play.</td></tr>
+      <tr><td><code>tamper</code></td><td>The adversary: nine ways to rewrite a past, used to test the chain.</td><td>New.</td></tr>
+      <tr><td><code>patterns</code></td><td>The cross-system reader. Order-proof, counts a system once, lists what it will not claim.</td><td>New.</td></tr>
+      <tr><td><code>synth</code></td><td>An invented public sector with the right answers planted, so a wrong answer is visible.</td><td>New. Every name ends "(synthetic)".</td></tr>
+      <tr><td><code>run</code>, <code>claims</code></td><td>The whole run as one pure function of a seed, and the six pass marks fixed before it.</td><td>The sealed-claims method of the house standard.</td></tr>
+      <tr><td>hash</td><td>SHA-256 and a canonical text for any value.</td><td>The estate's own LIGHT codec, vendored and pinned.</td></tr>
+      <tr><td>page kit</td><td>The crystal, the ship gate, the seal and the mutation gate.</td><td>The house standard, byte for byte.</td></tr></table>
+      <h3>What it deliberately does not do</h3>
+      <ul><li>It does not hold any decision about an individual. Only counts, categories and declared facts.</li>
+      <li>It does not judge whether a system is lawful or fair. It shows what the record says, what contradicts, and what recurs.</li>
+      <li>It does not contact an operator, a regulator or anyone else. It has no network code.</li></ul></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="adoption">
+  <div class="wrap">
+    <p class="kline reveal">Adoption</p>
+    <h2 class="claim reveal">What it does for <b>a regulator, a department, and the people affected</b>, and how it is rolled out.</h2>
+    <details class="honest reveal"><summary>What it does, role by role, and a roll-out in four steps</summary><div class="in">
+      <h3>For a regulator or national audit body</h3>
+      <p>One register of every system, read as a whole. The question changes from "audit this system" to "where is this failure recurring?" The cross-reader gives a ranked list with the systems, the bodies and the suppliers behind it.</p>
+      <h3>For a department or a council</h3>
+      <p>A public record that is the same shape as every other body's, so you are compared on like terms. It tells you early when a promise is unmeasured, or your reported errors sit below appeals you lost.</p>
+      <h3>For people affected, and those who help them</h3>
+      <p>A plain page that says what decides about you, what it admits it cannot do, how often it is wrong and how often appeals succeed, and whether the money saved ever showed up.</p>
+      <h3>Roll-out</h3>
+      <ol><li><b>Week 1 to 4. Pick one domain</b> (for example, benefits) and ask each body to file records for its live systems on the form.</li>
+      <li><b>Month 2. Run the checks</b> and publish the gaps. The first finding is usually silence: promises nobody measured.</li>
+      <li><b>Month 3. Turn on the anchors.</b> Name a custodian other than the operator to hold the published hashes.</li>
+      <li><b>Month 4 onward. Add a second domain,</b> and read across both. Recurrence needs several systems.</li></ol>
+      <p>Who runs the auditor, what powers it has to demand a record, and how its findings are used are decisions for the body that adopts it. Those are not decided here.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="whitepaper">
+  <div class="wrap">
+    <p class="kline reveal">White paper</p>
+    <h2 class="claim reveal">Why a register is not enough, <b>and what an auditor has to prove.</b></h2>
+    <details class="honest reveal"><summary>Read the white paper (about five minutes)</summary><div class="in">
+      <h3>The problem</h3>
+      <p>Public bodies buy AI systems on a business case. The case promises a saving or a faster service. The system goes live. Some years on, the case is rarely reopened. If someone does reopen it, the figures needed are scattered across a supplier, a finance team and a casework team, and nobody owns the question.</p>
+      <p>The same is true of faults. A system that refuses people whose data is incomplete will do so in a benefits office, a housing office and a clinic alike. Each office sees its own complaints. Nobody sees the three together.</p>
+      <h3>Why a register is not enough</h3>
+      <p>Several public registers of algorithmic systems exist or are proposed. A register lists. It does not say whether the entry is consistent, whether the promise held, whether the entry changed quietly last month, or whether three entries share a defect. Those four checks are what this builds.</p>
+      <h3>What the auditor has to prove</h3>
+      <ol><li><b>It does not invent.</b> A missing figure stays missing. Of the 18 invented systems, 7 had a figure missing or unusable, and the auditor produced no number for any of them.</li>
+      <li><b>It can be wrong visibly.</b> The generator plants the right answers, so a wrong answer would show. The claims are about that: all found, none false.</li>
+      <li><b>It cannot be quietly changed.</b> Every version is chained and its fingerprint published. Without the published fingerprints, a careful rewrite passes. With them, every rewrite tried was caught.</li>
+      <li><b>It says what it did not claim.</b> Four things were seen in two systems, or in only one body. They are listed, and not called patterns.</li></ol>
+      <h3>What it does not prove</h3>
+      <p>It cannot prove an operator's figures are true. It shows inconsistency, restatement and recurrence. A regulator with powers to demand evidence turns a flag into a finding. The tool narrows where to look.</p>
+      <p>It has been run only on an invented sector. A real run needs real records, supplied by a public body that has chosen to take part.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="brochure">
+  <div class="wrap">
+    <p class="kline reveal">Brochure</p>
+    <h2 class="claim reveal">What it does for <b>a minister, a department head, a citizen and a regulator.</b></h2>
+    <p class="lede reveal">On the invented sector: <span data-bind="promisedM">not measured</span> was promised across the <span data-bind="measuredN">not measured</span> systems that measured their saving, and <span data-bind="deliveredM">not measured</span> was delivered (<span data-bind="ratioPct">not measured</span>). A further <span data-bind="unmeasuredM">not measured</span> was promised by <span data-bind="unmeasuredN">not measured</span> systems that never measured it.</p>
+    <details class="honest reveal"><summary>The brochure: every role, data protection, independence, deployment, risks, what you do today, and the case for the board</summary><div class="in">
+      <h3>For the minister</h3>
+      <p>You can answer one question with evidence: did the AI savings we announced happen? You see it by department, with the unmeasured promises shown as unmeasured, not as successes. Nothing in the register is yours to edit, which is the point.</p>
+      <h3>For the department head</h3>
+      <p>You see your systems against everyone else's in the same shape. You learn before an inquiry does that a promise was never measured, or that your reported errors sit below the appeals you lost.</p>
+      <h3>For the citizen or the person appealing</h3>
+      <p>A plain page for each system that decides about you: what it is for, what it admits it cannot do, how often it is wrong, how often an appeal succeeds. If the decision-maker is software, you can see how it is checked.</p>
+      <h3>For the regulator</h3>
+      <p>The cross-reader. One list of the failures and unkept promises that recur across bodies, with the systems, bodies and suppliers behind each. A pattern is the start of an inquiry, not its end.</p>
+      <h3>Your own saving, worked out</h3>
+      <p>Type the figures for one of your systems. Nothing is sent anywhere.</p>
+      <div class="glass" style="text-align:left"><div class="calc">
+        <label for="cPromised">Promised saving a year (£)</label><input id="cPromised" type="number" min="0" value="1000000">
+        <label for="cMeasured">Measured saving a year (£), blank if never measured</label><input id="cMeasured" type="number" min="0" value="">
+        <label for="cCost">Running cost a year (£), blank if not known</label><input id="cCost" type="number" min="0" value="">
+        <label for="cBasis">The promise was</label><select id="cBasis" aria-label="Whether the promise was gross or net of running cost"><option value="gross">gross of running cost</option><option value="net">net of running cost</option></select></div>
+        <div class="row"><button id="calcGo" class="btn primary" type="button">Work it out</button></div><p class="out" id="calcOut" aria-live="polite">Press the button. A blank figure is never replaced by a guess.</p></div>
+      <h3>Data protection, answered straight</h3>
+      <ul><li><b>No personal data is held.</b> A record holds counts, categories of data the system reads, and declared facts. It holds no case, no name, no address.</li>
+      <li><b>Special-category data needs a stated basis.</b> A record that says the system reads health, biometric, criminal-record, immigration-status or protected-characteristic data and gives no basis is marked invalid.</li>
+      <li><b>Small numbers.</b> A system with fewer than 100 decisions is flagged "low volume". A public body must decide for itself whether publishing small counts could identify anyone. This build does not suppress them.</li>
+      <li><b>Where it runs.</b> In a browser tab or a plain Node program. It makes no network request with any record. A body can run it on its own machines, offline.</li>
+      <li><b>No outside party has certified this.</b> A legal review and a data protection impact assessment are for the adopting body to commission.</li></ul>
+      <h3>Independence, answered straight</h3>
+      <p>The code is open and anyone can make the numbers again. That shows the code does what it says. It does not make the body that runs it independent. That depends on who appoints it, who funds it, whether it can demand a record, and who holds the published anchors. Those must not all be the operators being audited.</p>
+      <h3>What it costs</h3>
+      <p>This page sets no price. A price, a service level and a data-processing agreement are for the supplier to agree with the buyer in writing. What you pay today to audit one system at a time is yours to enter above, and to set against reading all of them at once.</p>
+      <h3>Deployment and support</h3>
+      <p>One file for the page, plain Node for the checks, no database. A body can host it as a static site. The code is MIT-licensed, so a body can keep running it if the supplier stops. It is supplied by AI Native Solutions.</p>
+      <h3>Risks, answered straight</h3>
+      <ul><li><b>Operators may file false figures.</b> Yes. The Auditor shows contradictions and flags self-measured savings. It cannot see a consistent lie. Powers to demand evidence are the remedy.</li>
+      <li><b>A coincidence can look like a pattern.</b> Yes. The bar is three systems and two bodies, and the Auditor says "recurrence", never "cause".</li>
+      <li><b>A failure described in free words is missed.</b> Yes, until the list of tags grows. Eleven tags exist today.</li>
+      <li><b>A fully rewritten history passes the chain alone.</b> Yes. It is caught only against anchors held by someone else.</li>
+      <li><b>Never run on real records.</b> True. Every figure here is invented.</li></ul>
+      <h3>The case for the board</h3>
+      <p>A public body already pays for AI it cannot independently check. The Auditor costs little to try, on one domain, with records the body already holds. It either finds nothing, which is worth knowing, or it finds a promise nobody measured.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="walk">
+  <div class="wrap">
+    <p class="kline reveal">Buyer walkthrough</p>
+    <h2 class="claim reveal">Simulated buyers opened this page cold. <b>What they could not find, and what was fixed.</b></h2>
+    <p class="lede reveal">These readers are software personas, not real buyers. They read the page text and listed what stopped them. Every gap is dealt with below or left in the open.</p>
+    <div id="walkBox" class="reveal">Sealing now.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">AI Public Interest Auditor</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Verify or dissolve, shown.</div>
+  </div>
+</footer>
+<script type="module">
+// vendor/house/crystal.js, inlined byte for byte (imports read the scopes above; export removed)
+const CRYSTAL = (() => {
+// crystal.js — the house hero: a living crystal, drawn by one fragment shader. No library is fetched.
+//
+// It is a real solid, not a picture of one: a 32-faced gem (an icosahedron cut by a dodecahedron) that every pixel's
+// ray is intersected with exactly. Light is bent into the body, carried through it, turned back where it cannot leave
+// and bent out again, once for each of three colours, so the facets split light the way glass does. The body absorbs
+// as it carries; its edges burn; a slow lattice of light moves inside it.
+//
+// And it is bound to data. Each of the 32 faces holds a state the page gives it: dark, proven (cyan), sealing (gold,
+// breathing) or failed (red, kept). A page lights a face only for a receipt it has re-derived, so the crystal is the
+// record, not decoration. A face can be pointed at and pressed: the page is told which one.
+//
+//   mount(canvas, options) → { setFaces, setEnergy, setCentre, onHover, onPick, redraw, destroy, FACES }   or null
+// It decides nothing. With no WebGL the canvas is left as it is (the page's own background shows) and null is returned.
+
+const FACES = 32;
+const STATE = { dark: 0, proven: 1, sealing: 2, failed: 3 };
+const PHI = (1 + Math.sqrt(5)) / 2;
+const unit = (v) => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+// ten icosahedron normals, then six dodecahedron normals; each stands for a pair of opposite faces (i and i + 16)
+const NORMALS = [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [1, 1, -1], [0, 1, PHI + 1], [0, -1, PHI + 1], [PHI + 1, 0, 1], [-PHI - 1, 0, 1], [1, PHI + 1, 0], [-1, PHI + 1, 0], [0, PHI, 1], [0, -PHI, 1], [1, 0, PHI], [-1, 0, PHI], [PHI, 1, 0], [-PHI, 1, 0]].map(unit);
+const R_ICOSA = 1.2, R_CUT = 1.37, CAMERA = 5.2, FOV = 0.8284;
+
+const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FRAG = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform mat3 uRot; uniform mat3 uInv; uniform vec3 uCen;
+uniform vec3 uN[16]; uniform float uR[16]; uniform float uState[32]; uniform float uEnergy; uniform float uHot;
+const vec3 CYAN = vec3(0.286, 0.910, 0.784); const vec3 GOLD = vec3(1.0, 0.812, 0.416); const vec3 RED = vec3(1.0, 0.42, 0.42);
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float hash3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+vec3 tint(float s){ return s < 0.5 ? vec3(0.0) : s < 1.5 ? CYAN : s < 2.5 ? GOLD : RED; }
+// the solid: sixteen pairs of planes. Where a ray enters and leaves, through which faces, and how near an edge.
+bool solid(vec3 ro, vec3 rd, out float tN, out float tF, out vec3 nN, out vec3 nF, out float sN, out float sF, out float eN, out float eF, out float iN){
+  tN = -1e9; tF = 1e9; float tN2 = -1e9; float tF2 = 1e9; nN = vec3(0.0); nF = vec3(0.0); sN = 0.0; sF = 0.0; iN = -1.0;
+  for (int i = 0; i < 16; i++){
+    vec3 n = uN[i]; float dn = dot(rd, n); dn = abs(dn) < 1e-5 ? 1e-5 : dn; float po = dot(ro, n);
+    float tp = (uR[i] - po) / dn; float tm = (-uR[i] - po) / dn;
+    float ta; float tb; vec3 na; vec3 nb; float sa; float sb; float ia;
+    if (dn < 0.0) { ta = tp; na = n; sa = uState[i]; ia = float(i); tb = tm; nb = -n; sb = uState[i + 16]; }
+    else { ta = tm; na = -n; sa = uState[i + 16]; ia = float(i) + 16.0; tb = tp; nb = n; sb = uState[i]; }
+    if (ta > tN) { tN2 = tN; tN = ta; nN = na; sN = sa; iN = ia; } else if (ta > tN2) { tN2 = ta; }
+    if (tb < tF) { tF2 = tF; tF = tb; nF = nb; sF = sb; } else if (tb < tF2) { tF2 = tb; }
+  }
+  eN = tN - tN2; eF = tF2 - tF;
+  return tN < tF && tF > 0.0;
+}
+// what the crystal reflects and bends: a dark sea, three lamps, a horizon, slow bars of light
+vec3 world(vec3 d){
+  vec3 c = mix(vec3(0.0006, 0.003, 0.006), vec3(0.006, 0.028, 0.042), pow(clamp(d.y * 0.5 + 0.5, 0.0, 1.0), 1.5));
+  c += CYAN * 2.2 * pow(max(dot(d, normalize(vec3(0.6, 0.7, 0.4))), 0.0), 26.0);
+  c += vec3(0.6, 0.8, 1.0) * 1.3 * pow(max(dot(d, normalize(vec3(-0.7, 0.3, 0.5))), 0.0), 60.0);
+  c += GOLD * 0.55 * pow(max(dot(d, normalize(vec3(0.1, -0.8, 0.5))), 0.0), 28.0);
+  c += vec3(0.15, 0.5, 0.45) * exp(-abs(d.y) * 14.0) * 0.12;
+  float bars = smoothstep(0.9, 1.0, sin(d.x * 9.0 + d.z * 5.0 + uTime * 0.07) * 0.5 + 0.5);
+  return c + vec3(0.5, 0.9, 0.85) * bars * 0.22 * smoothstep(-0.2, 0.6, d.y);
+}
+// one colour of light through the body: bent in, carried, turned back once if it cannot leave, bent out
+vec3 through(vec3 p, vec3 rd, vec3 n, float ior, out float path, out float sX, out float eX){
+  vec3 d = refract(rd, n, 1.0 / ior); vec3 o = p - n * 0.003; vec3 leave = d; path = 0.0; sX = 0.0; eX = 1.0;
+  for (int b = 0; b < 2; b++){
+    float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+    solid(o, d, tN, tF, nN, nF, sN, sF, eN, eF, iN);
+    path += max(tF, 0.0);
+    if (b == 0) { sX = sF; eX = eF; }
+    vec3 r = refract(d, -nF, ior);
+    if (dot(r, r) > 0.0) { leave = r; break; }
+    vec3 q = o + d * tF; d = reflect(d, -nF); o = q - nF * 0.003; leave = d;
+  }
+  return leave;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec3 ro = vec3(0.0, 0.0, ${CAMERA.toFixed(1)}); vec3 rd = normalize(vec3(uv * ${FOV.toFixed(4)}, -1.0));
+  // the room: depth, a breath of light round the crystal, three drifts of dust
+  vec3 col = mix(vec3(0.0002, 0.0008, 0.0016), vec3(0.0016, 0.0042, 0.0085), exp(-length(uv - vec2(0.36, 0.3)) * 1.9));
+  float near = length(cross(rd, uCen - ro));
+  col += CYAN * 0.010 * uEnergy * exp(-near * near * 0.42);
+  for (int k = 0; k < 3; k++){
+    float sc = 14.0 + float(k) * 11.0; vec2 g = uv * sc + vec2(uTime * 0.010 * float(k + 1), uTime * 0.006);
+    vec2 id = floor(g); vec2 f = fract(g) - 0.5; float h = hash(id + float(k) * 17.0);
+    vec2 o = vec2(hash(id + 3.1), hash(id + 7.7)) - 0.5; float tw = 0.5 + 0.5 * sin(uTime * (0.6 + h * 2.0) + h * 40.0);
+    col += vec3(0.56, 0.91, 0.85) * smoothstep(0.045, 0.0, length(f - o * 0.7)) * step(0.9, h) * tw * (0.22 - 0.05 * float(k));
+  }
+  vec3 lo = uInv * (ro - uCen); vec3 ld = uInv * rd;
+  float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+  if (solid(lo, ld, tN, tF, nN, nF, sN, sF, eN, eF, iN) && tN > 0.0){
+    vec3 p = lo + ld * tN; float facing = max(dot(-ld, nN), 0.0); float fres = pow(1.0 - facing, 3.0);
+    float pa; float sa; float ea; float pathG; float sX; float eX;
+    vec3 dr = through(p, ld, nN, 1.41, pa, sa, ea);
+    vec3 dg = through(p, ld, nN, 1.45, pathG, sX, eX);
+    vec3 db = through(p, ld, nN, 1.50, pa, sa, ea);
+    vec3 bent = vec3(world(uRot * dr).r, world(uRot * dg).g, world(uRot * db).b);
+    vec3 body = exp(-pathG * vec3(1.5, 0.38, 0.52) * 0.8);
+    vec3 c = mix(bent * body, world(uRot * reflect(ld, nN)), 0.06 + 0.9 * fres);
+    vec3 cN = tint(sN); vec3 cX = tint(sX);
+    float breath = (sN > 1.5 && sN < 2.5) ? 0.6 + 0.4 * sin(uTime * 1.8 + iN) : 1.0;
+    c += cN * (0.012 + 0.10 * fres) * breath * uEnergy;                 // a lit face glows from within
+    c += cX * 0.03 * body.g * uEnergy;                                  // the far side, seen through the body
+    float edge = exp(-eN * 90.0) + 0.35 * exp(-eX * 60.0) * body.g;      // edges burn
+    c += mix(vec3(0.16, 0.55, 0.48), cN, step(0.5, sN)) * edge * (0.35 + 0.45 * uEnergy);
+    vec3 mid = p + refract(ld, nN, 1.0 / 1.45) * pathG * 0.5;           // the lattice of light inside
+    c += CYAN * pow(noise(mid * 3.2 + vec3(0.0, uTime * 0.12, uTime * 0.05)), 3.0) * 0.05 * uEnergy;
+    c += vec3(0.5, 0.9, 0.85) * (1.0 - step(0.5, abs(iN - uHot))) * 0.07;         // the face under the pointer
+    col = c;
+  }
+  col *= 1.0 - 0.5 * pow(length(uv * vec2(0.75, 1.0)), 2.2);
+  col = 1.0 - exp(-col * 2.4);
+  col = pow(col, vec3(0.4545)); col = mix(col, col * col * (3.0 - 2.0 * col), 0.65) + (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.014;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+const mul = (m, v) => [m[0] * v[0] + m[3] * v[1] + m[6] * v[2], m[1] * v[0] + m[4] * v[1] + m[7] * v[2], m[2] * v[0] + m[5] * v[1] + m[8] * v[2]];
+// rot(yaw, pitch) → the turn of the crystal as a column-major 3×3, and its inverse (its transpose)
+function rot(yaw, pitch) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+  const m = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+  return { m, inv: [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]] };
+}
+// faceAt(u, v, aspect, turn, centre, cut) → the face (0…31) a ray through that point of the screen enters by, or -1.
+// u, v run 0…1 from the top left. The same sum the shader does, so the page and the picture agree on which face it is.
+function faceAt(u, v, aspect, turn, centre, cut) {
+  const x = (u - 0.5) * aspect * FOV, y = (0.5 - v) * FOV, l = Math.hypot(x, y, 1);
+  const rd = mul(turn.inv, [x / l, y / l, -1 / l]), ro = mul(turn.inv, [-centre[0], -centre[1], CAMERA - centre[2]]);
+  let tN = -1e9, tF = 1e9, face = -1;
+  for (let i = 0; i < 16; i++) {
+    const n = NORMALS[i], r = i < 10 ? R_ICOSA : cut;
+    let dn = rd[0] * n[0] + rd[1] * n[1] + rd[2] * n[2]; if (Math.abs(dn) < 1e-5) dn = 1e-5;
+    const po = ro[0] * n[0] + ro[1] * n[1] + ro[2] * n[2], tp = (r - po) / dn, tm = (-r - po) / dn;
+    const ta = dn < 0 ? tp : tm, tb = dn < 0 ? tm : tp;
+    if (ta > tN) { tN = ta; face = dn < 0 ? i : i + 16; }
+    if (tb < tF) tF = tb;
+  }
+  return tN < tF && tN > 0 ? face : -1;
+}
+
+function mount(canvas, options) {
+  const opt = options || {};
+  let gl = null;
+  try { gl = canvas && canvas.getContext ? canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null; } catch { gl = null; }
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const U = (n) => gl.getUniformLocation(prog, n);
+  const u = { res: U('uRes'), time: U('uTime'), rot: U('uRot'), inv: U('uInv'), cen: U('uCen'), n: U('uN[0]'), r: U('uR[0]'), state: U('uState[0]'), energy: U('uEnergy'), hot: U('uHot') };
+  gl.uniform3fv(u.n, new Float32Array(NORMALS.flat()));
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { faces: new Float32Array(FACES), energy: opt.energy ?? 0.8, target: opt.energy ?? 0.8, centre: [0, 0, 0], yaw: 0.5, pitch: 0.18, vy: 0, vp: 0, drag: null, hot: -1, scale: 1, ms: 16, t: 0, last: 0, seen: true, raf: 0, dead: false, hover: null, pick: null, turn: rot(0.5, 0.18), cut: R_CUT };
+  const size = () => {
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, d = Math.min(1.5, globalThis.devicePixelRatio || 1) * S.scale;
+    const W = Math.max(2, Math.round(w * d)), H = Math.max(2, Math.round(h * d));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    S.centre = typeof opt.centre === 'function' ? opt.centre(w, h) : [w > 820 ? 1.25 : 0, w > 820 ? 0 : 0.55, 0];
+  };
+  const draw = () => {
+    size();
+    S.turn = rot(S.yaw, S.pitch);
+    S.cut = R_CUT + 0.07 * Math.sin(S.t * 0.35);                        // the cut faces open and close: it breathes
+    const r = new Float32Array(16); for (let i = 0; i < 16; i++) r[i] = i < 10 ? R_ICOSA : S.cut;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform1f(u.time, S.t); gl.uniformMatrix3fv(u.rot, false, new Float32Array(S.turn.m)); gl.uniformMatrix3fv(u.inv, false, new Float32Array(S.turn.inv));
+    gl.uniform3f(u.cen, S.centre[0], S.centre[1], S.centre[2]); gl.uniform1fv(u.r, r); gl.uniform1fv(u.state, S.faces); gl.uniform1f(u.energy, S.energy); gl.uniform1f(u.hot, S.hot);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const frame = (now) => {
+    if (S.dead) return;
+    S.raf = requestAnimationFrame(frame);
+    if (!S.seen || (typeof document !== 'undefined' && document.hidden)) { S.last = now; return; }
+    const dt = Math.min(0.05, (now - (S.last || now)) / 1000); S.last = now;
+    S.ms += ((dt * 1000) - S.ms) * 0.08;
+    if (S.ms > 30 && S.scale > 0.45) S.scale *= 0.92; else if (S.ms < 14 && S.scale < 1) S.scale = Math.min(1, S.scale * 1.03);
+    if (!still) { S.t += dt; if (!S.drag) { S.yaw += dt * 0.16 + S.vy; S.pitch += (0.18 + 0.12 * Math.sin(S.t * 0.22) - S.pitch) * 0.02 + S.vp; S.vy *= 0.94; S.vp *= 0.94; } }
+    S.energy += (S.target - S.energy) * 0.04;
+    draw();
+  };
+  const where = (e) => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, b.width / b.height]; };
+  const face = (e) => { const [x, y, asp] = where(e); return faceAt(x, y, asp, S.turn, S.centre, S.cut); };
+  const down = (e) => { S.drag = { x: e.clientX, y: e.clientY, moved: 0 }; };
+  const move = (e) => {
+    if (S.drag) { const dx = e.clientX - S.drag.x, dy = e.clientY - S.drag.y; S.drag.x = e.clientX; S.drag.y = e.clientY; S.drag.moved += Math.abs(dx) + Math.abs(dy); S.yaw += dx * 0.006; S.pitch = Math.max(-1.2, Math.min(1.2, S.pitch + dy * 0.006)); S.vy = dx * 0.0006; S.vp = 0; if (still) draw(); return; }
+    const f = face(e); if (f !== S.hot) { S.hot = f; canvas.style.cursor = f >= 0 ? 'pointer' : 'grab'; if (S.hover) S.hover(f, e); if (still) draw(); }
+  };
+  const up = (e) => { const d = S.drag; S.drag = null; if (d && d.moved < 6 && S.pick) { const f = face(e); if (f >= 0) S.pick(f, e); } };
+  const leave = () => { S.drag = null; if (S.hot !== -1) { S.hot = -1; if (S.hover) S.hover(-1, null); if (still) draw(); } };
+  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointerleave', leave);
+  canvas.style.cursor = 'grab'; canvas.style.touchAction = 'pan-y';
+  let io = null;
+  if (typeof IntersectionObserver === 'function') { io = new IntersectionObserver((es) => { for (const e of es) S.seen = e.isIntersecting; }); io.observe(canvas); }
+  const onSize = () => { if (still) draw(); };
+  if (typeof addEventListener === 'function') addEventListener('resize', onSize);
+  draw();
+  S.raf = requestAnimationFrame(frame);
+  return {
+    FACES,
+    setFaces(states) { for (let i = 0; i < FACES; i++) S.faces[i] = Number(states && states[i]) || 0; if (still) draw(); },
+    setEnergy(x) { S.target = Math.max(0, Math.min(1.4, Number(x) || 0)); },
+    setCentre(fn) { opt.centre = fn; if (still) draw(); },
+    onHover(fn) { S.hover = fn; }, onPick(fn) { S.pick = fn; },
+    redraw: draw,
+    destroy() { S.dead = true; cancelAnimationFrame(S.raf); if (io) io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointerleave', leave); if (typeof removeEventListener === 'function') removeEventListener('resize', onSize); },
+  };
+}
+return { FACES, STATE, NORMALS, rot, faceAt, mount };
+})();
+
+// vendor/house/house.js, inlined byte for byte (imports read the scopes above; export removed)
+const HOUSE = (() => {
+// house.js — the kit's motion: what makes a house page feel alive without saying anything untrue.
+//   reveal(root)          sections rise into place as they are reached
+//   light(root)           a soft light follows the pointer across cards
+//   count(el, text)       a receipt's number runs up to its value when first seen; the value written is exactly `text`
+//   bindScroll(crystal)   the crystal's light answers the scroll: brightest at the top, quieter as the page is read
+// Each is safe to call with nothing to act on, and does nothing where motion is not wanted.
+const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function reveal(root) {
+  const els = root && root.querySelectorAll ? [...root.querySelectorAll('.reveal')] : [];
+  if (typeof IntersectionObserver !== 'function' || still()) return;                 // nothing is hidden, so nothing needs showing
+  if (root.documentElement && root.documentElement.classList) root.documentElement.classList.add('js');   // only now may .reveal start hidden
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.14 });
+  for (const el of els) io.observe(el);
+}
+
+function light(root) {
+  if (!root || !root.addEventListener || still()) return;
+  root.addEventListener('pointermove', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest('.act') : null;
+    if (!card) return;
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - b.left}px`); card.style.setProperty('--my', `${e.clientY - b.top}px`);
+  });
+}
+
+// count(el, text): text is the final, true text of the number (for example "31.6%"). Only its digits move, and only
+// on the way in: when it stops, the element holds exactly `text`.
+function count(el, text) {
+  const final = String(text), m = final.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!el || !m || still() || typeof requestAnimationFrame !== 'function' || typeof IntersectionObserver !== 'function') { if (el) el.textContent = final; return; }
+  const to = Number(m[2]), places = (m[2].split('.')[1] || '').length;
+  el.textContent = final;
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const t0 = performance.now(), run = (now) => { const k = Math.min(1, (now - t0) / 900), ease = 1 - (1 - k) ** 3; el.textContent = k < 1 ? `${m[1]}${(to * ease).toFixed(places)}${m[3]}` : final; if (k < 1) requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }, { threshold: 0.4 });
+  io.observe(el);
+}
+
+function bindScroll(crystal, base) {
+  if (!crystal || typeof addEventListener !== 'function') return;
+  const top = base ?? 1, set = () => crystal.setEnergy(top * Math.max(0.35, 1 - (globalThis.scrollY || 0) / ((globalThis.innerHeight || 800) * 1.2)));
+  addEventListener('scroll', set, { passive: true }); set();
+}
+return { reveal, light, count, bindScroll };
+})();
+
+// vendor/light/sha256.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const SHA256 = (() => {
+// light/sha256.mjs — SHA-256 (FIPS 180-4), pure and synchronous, so a dictionary's id and a vault entry's hash are the
+// same bytes in Node and in a browser tab. Total: anything that is not a Uint8Array is hashed as no bytes.
+//   sha256(bytes) → Uint8Array(32)      hex(bytes) → lowercase hex
+const K = new Uint32Array([0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
+  0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+  0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb,
+  0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f,
+  0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+function sha256(input) {
+  const bytes = input instanceof Uint8Array ? input : new Uint8Array(0);
+  const l = bytes.length, blocks = Math.floor((l + 8) / 64) + 1, buf = new Uint8Array(blocks * 64);
+  buf.set(bytes); buf[l] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(buf.length - 8, Math.floor(l / 0x20000000)); dv.setUint32(buf.length - 4, (l * 8) >>> 0);
+  const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+  const w = new Uint32Array(64);
+  for (let o = 0; o < buf.length; o += 64) {
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(o + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3), s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+    }
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+      const t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+  }
+  const out = new Uint8Array(32), ov = new DataView(out.buffer);
+  for (let i = 0; i < 8; i++) ov.setUint32(i * 4, H[i]);
+  return out;
+}
+const hex = (u8) => Array.from(u8 instanceof Uint8Array ? u8 : [], (b) => b.toString(16).padStart(2, '0')).join('');
+return { sha256, hex };
+})();
+
+// src/hash.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const HASH = (() => {
+// hash.mjs — the two things every other kernel needs: a SHA-256 of text, and a canonical text for a value.
+//   sha(text)   → 64 lowercase hex characters (SHA-256 of the UTF-8 bytes; LIGHT's pure, synchronous sha256, so Node and a
+//                 browser tab give the same bytes)
+//   canon(x)    → one text for one value: object keys sorted, no spaces, undefined and functions left out of objects,
+//                 a number that is not finite is null, nesting deeper than 40 is null; a property whose getter throws is null. Total: it never throws.
+// A record's hashes are hashes of canon(...), so the same record hashes the same on any machine.
+const { sha256, hex } = SHA256;
+
+const utf8 = (s) => new TextEncoder().encode(String(s));
+const sha = (s) => hex(sha256(utf8(s)));
+
+const left = (v) => v !== undefined && typeof v !== 'function' && typeof v !== 'symbol';
+const read = (o, k) => { try { return o[k]; } catch { return null; } };
+function canon(x, depth = 0) {
+  try { return canonOf(x, depth); } catch { return 'null'; }
+}
+function canonOf(x, depth) {
+  if (depth > 40 || x === null || x === undefined) return 'null';
+  if (typeof x === 'number') return Number.isFinite(x) ? JSON.stringify(x) : 'null';
+  if (typeof x === 'string' || typeof x === 'boolean') return JSON.stringify(x);
+  if (Array.isArray(x)) return `[${x.map((v) => canonOf(v, depth + 1)).join(',')}]`;
+  if (typeof x === 'object') return `{${Object.keys(x).sort().filter((k) => left(read(x, k))).map((k) => `${JSON.stringify(k)}:${canonOf(read(x, k), depth + 1)}`).join(',')}}`;
+  return 'null';
+}
+return { utf8, sha, canon };
+})();
+
+// src/record.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const RECORD = (() => {
+// record.mjs — the public record of one deployed AI system, and the check that it is a record. A record says what the
+// system is used for, who runs it, whom it decides about, what data it reads, what its operator admits it cannot do,
+// how it was tested, how often it errs and how often it is appealed, what it was promised to save and what it saved.
+//   validateRecord(rec) → { ok, problems:[{code,path}], gaps:[{code}], sections:{...}, filled, total }
+//     problems: what makes it NOT a record (a wrong or impossible value). gaps: what a valid record is silent about.
+//   A figure that is missing stays missing: nothing here fills a blank with zero.
+// Pure and total: any input gives a verdict, never a throw.
+const VERSION = 'aipia-record/1';
+const DOMAINS = ['benefits', 'housing', 'tax', 'immigration', 'health-triage', 'other'];
+const DATA_CATEGORIES = ['identity', 'contact', 'financial', 'employment', 'housing', 'health', 'immigration-status', 'criminal-record', 'biometric', 'family', 'education', 'location', 'protected-characteristics'];
+const SPECIAL = ['health', 'biometric', 'criminal-record', 'immigration-status', 'protected-characteristics'];
+const FAILURE_MODES = ['missing-data-default-deny', 'address-mismatch', 'name-matching-error', 'proxy-variable-bias', 'stale-data', 'language-barrier', 'no-human-review', 'appeal-backlog', 'threshold-cliff', 'automation-bias', 'explanation-missing'];
+const EVIDENCE = ['appeal-sample', 'independent-audit', 'operator-report'];
+const CURRENCIES = ['GBP', 'EUR', 'USD'];
+const SAVING_PERIODS = ['annual', 'one-off', 'cumulative'];
+const MAX_MINOR = 1e12;
+
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const text = (x) => typeof x === 'string' && x.trim().length > 0;
+const nat = (x) => Number.isSafeInteger(x) && x >= 0;
+const money = (x) => nat(x) && x <= MAX_MINOR;
+const isDate = (s) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;   // a value that is not text can match here but never equals its own ISO text below
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+};
+const list = (x) => (Array.isArray(x) ? x : null);
+
+function validateRecord(rec) {
+  const problems = [], gaps = [];
+  const bad = (code, path) => problems.push({ code, path });
+  const gap = (code) => gaps.push({ code });
+  const r = isObj(rec) ? rec : null;
+  if (!r) { bad('not-a-record', ''); return { ok: false, problems, gaps, sections: {}, filled: 0, total: 8 }; }
+  const sections = { purpose: false, operator: false, population: false, data: false, limitations: false, evaluation: false, errors: false, savings: false };
+
+  if (get(r, 'v') !== VERSION) bad('bad-version', 'v');
+  if (!text(get(r, 'id'))) bad('id-missing', 'id');
+  if (!text(get(r, 'name'))) bad('name-missing', 'name');
+  const prov = get(r, 'provenance');
+  if (!isObj(prov) || typeof get(prov, 'synthetic') !== 'boolean') bad('provenance-missing', 'provenance.synthetic');
+  if (!DOMAINS.includes(get(r, 'domain'))) bad('domain-unknown', 'domain');
+
+  // purpose
+  if (text(get(r, 'purpose'))) sections.purpose = true; else bad('purpose-missing', 'purpose');
+
+  // operator
+  const op = get(r, 'operator');
+  if (isObj(op) && text(get(op, 'body')) && text(get(op, 'department'))) sections.operator = true; else bad('operator-missing', 'operator');
+  const sup = get(r, 'supplier');
+  if (sup !== null && sup !== undefined && !text(sup)) bad('supplier-bad', 'supplier');
+
+  // population
+  const pop = get(r, 'population');
+  if (isObj(pop) && text(get(pop, 'description'))) {
+    const size = get(pop, 'size');
+    if (size === null || size === undefined) gap('population-size-unknown');
+    else if (!nat(size)) bad('population-size-bad', 'population.size');
+    const groups = get(pop, 'groups');
+    if (groups !== undefined && !(list(groups) && groups.every(text))) bad('population-groups-bad', 'population.groups');
+    sections.population = true;
+  } else bad('population-missing', 'population');
+
+  // data
+  const data = list(get(r, 'dataCategories'));
+  if (data && data.length > 0) {
+    if (data.every((c) => DATA_CATEGORIES.includes(c))) {
+      sections.data = true;
+      if (data.some((c) => SPECIAL.includes(c)) && !text(get(r, 'specialCategoryBasis'))) bad('special-data-no-basis', 'specialCategoryBasis');
+    } else bad('data-category-unknown', 'dataCategories');
+  } else bad('data-categories-missing', 'dataCategories');
+
+  // limitations
+  const lim = list(get(r, 'limitations'));
+  if (lim && lim.every(text)) { if (lim.length > 0) sections.limitations = true; else gap('no-limitations-declared'); } else bad('limitations-bad', 'limitations');
+
+  // human review
+  const hr = get(r, 'humanReview');
+  if (isObj(hr) && typeof get(hr, 'present') === 'boolean') { if (hr.present === false) gap('no-human-review'); } else bad('human-review-missing', 'humanReview');
+
+  // evaluations
+  const ev = list(get(r, 'evaluations'));
+  if (ev) {
+    let fine = true;
+    ev.forEach((e, i) => {
+      const ok = isObj(e) && text(get(e, 'id')) && text(get(e, 'metric')) && typeof get(e, 'value') === 'number' && Number.isFinite(e.value) && isDate(get(e, 'date')) && ['operator', 'independent'].includes(get(e, 'by'));
+      if (!ok) { fine = false; bad('evaluation-bad', `evaluations[${i}]`); }
+    });
+    if (fine && ev.length > 0) { sections.evaluation = true; if (!ev.some((e) => e.by === 'independent')) gap('no-independent-evaluation'); } else if (fine) { gap('no-evaluation'); }
+  } else bad('evaluations-bad', 'evaluations');
+
+  // errors and appeals, by period
+  const pr = list(get(r, 'periods'));
+  if (pr) {
+    let fine = true;
+    pr.forEach((p, i) => {
+      const e = get(p, 'errors');
+      const ok = isObj(p) && text(get(p, 'period')) && nat(get(p, 'decisions')) && (e === null || nat(e)) && nat(get(p, 'appealsLodged')) && nat(get(p, 'appealsUpheld'))
+        && p.appealsLodged <= p.decisions && p.appealsUpheld <= p.appealsLodged && (e === null || e <= p.decisions);
+      if (!ok) { fine = false; bad('period-bad', `periods[${i}]`); }
+    });
+    if (fine && pr.length > 0) { sections.errors = true; if (pr.some((p) => p.errors === null)) gap('errors-not-reported'); } else if (fine) gap('no-appeal-statistics');
+  } else bad('periods-bad', 'periods');
+
+  // failure modes
+  const fm = get(r, 'failureModes');
+  if (fm !== undefined) {
+    if (list(fm)) fm.forEach((f, i) => { if (!isObj(f) || !FAILURE_MODES.includes(get(f, 'tag')) || !EVIDENCE.includes(get(f, 'evidence'))) bad('failure-mode-bad', `failureModes[${i}]`); });
+    else bad('failure-mode-bad', 'failureModes');
+  }
+
+  // savings
+  const sv = get(r, 'savings');
+  if (sv === undefined || sv === null) gap('no-savings-promise');
+  else if (!isObj(sv)) bad('savings-bad', 'savings');
+  else {
+    const p = get(sv, 'promise');
+    if (!(isObj(p) && money(get(p, 'amountMinor')) && p.amountMinor > 0 && CURRENCIES.includes(get(p, 'currency')) && SAVING_PERIODS.includes(get(p, 'period')) && ['gross', 'net'].includes(get(p, 'basis')) && isDate(get(p, 'madeOn')) && text(get(p, 'source')))) bad('savings-promise-bad', 'savings.promise');
+    else {
+      const a = get(sv, 'actual');
+      if (a === null || a === undefined) gap('savings-unmeasured');
+      else if (!isObj(a)) bad('savings-actual-bad', 'savings.actual');
+      else {
+        const amt = get(a, 'amountMinor'), cost = get(a, 'runningCostMinor');
+        const shape = (amt === null || money(amt)) && (cost === null || cost === undefined || money(cost)) && (amt === null || (isDate(get(a, 'asOf')) && ['operator', 'independent'].includes(get(a, 'measuredBy')) && CURRENCIES.includes(get(a, 'currency')) && SAVING_PERIODS.includes(get(a, 'period'))));
+        if (!shape) bad('savings-actual-bad', 'savings.actual');
+        else if (amt === null) gap('savings-unmeasured'); else sections.savings = true;
+      }
+    }
+  }
+
+  const filled = Object.values(sections).filter(Boolean).length;
+  return { ok: problems.length === 0, problems, gaps, sections, filled, total: 8 };
+}
+return { VERSION, DOMAINS, DATA_CATEGORIES, SPECIAL, FAILURE_MODES, EVIDENCE, CURRENCIES, SAVING_PERIODS, MAX_MINOR, text, nat, money, isDate, validateRecord };
+})();
+
+// src/savings.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const SAVINGS = (() => {
+// savings.mjs — did the promised saving happen? Worked out from the two figures the operator put on the record, in whole
+// minor units (pence, cents), and nothing else. A figure that is not there is never replaced by a guess: the answer is
+// UNMEASURED or COST-MISSING and it says what is missing. Two currencies or two periods are never converted or stretched:
+// the answer is INCOMPARABLE.
+//   checkSavings(rec) → { status, promisedMinor, measuredMinor, runningCostMinor, netMinor, gapMinor, ratioBp, currency, flags, why }
+//   portfolioSavings(recs) → per currency: promised and delivered over the MEASURED systems only, and the promise nobody measured.
+// status: NO-PROMISE, INVALID, UNMEASURED, COST-MISSING, INCOMPARABLE, MET, SHORT.
+//   gapMinor = promised − net delivered (positive: a shortfall). ratioBp = net delivered as basis points of the promise.
+const { money, isDate, CURRENCIES, SAVING_PERIODS } = RECORD;
+
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const obj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const none = (status, why, extra = {}) => ({ status, promisedMinor: null, measuredMinor: null, runningCostMinor: null, netMinor: null, gapMinor: null, ratioBp: null, currency: null, flags: [], why, ...extra });
+
+function checkSavings(rec) {
+  const sv = get(rec, 'savings');
+  if (sv === undefined || sv === null) return none('NO-PROMISE', 'the record makes no savings promise');
+  const p = get(sv, 'promise');
+  const okPromise = obj(p) && money(get(p, 'amountMinor')) && p.amountMinor > 0 && CURRENCIES.includes(get(p, 'currency')) && SAVING_PERIODS.includes(get(p, 'period')) && ['gross', 'net'].includes(get(p, 'basis')) && isDate(get(p, 'madeOn'));
+  if (!okPromise) return none('INVALID', 'the promise is not a whole positive amount in a known currency, period and basis, with a date');
+  const base = { promisedMinor: p.amountMinor, currency: p.currency, flags: [] };
+  const a = get(sv, 'actual');
+  const m = get(a, 'amountMinor');
+  if (m === null || m === undefined) return { ...none('UNMEASURED', 'the promise has no measured figure behind it'), ...base };
+  if (!obj(a) || !money(get(a, 'amountMinor')) || !isDate(get(a, 'asOf'))) return { ...none('INVALID', 'the measured figure is not a whole amount with a date'), ...base };
+  if (a.currency !== p.currency || a.period !== p.period) return { ...none('INCOMPARABLE', `promised in ${p.currency} per ${p.period}, measured in ${a.currency} per ${a.period}: not converted, not stretched`), ...base, measuredMinor: a.amountMinor };
+  if (a.asOf < p.madeOn) return { ...none('INVALID', 'the measurement is dated before the promise'), ...base, measuredMinor: a.amountMinor };
+  const cost = get(a, 'runningCostMinor');
+  const hasCost = money(cost);
+  if (p.basis === 'net' && !hasCost) return { ...none('COST-MISSING', 'the promise is net of running cost, and the running cost is not on the record'), ...base, measuredMinor: a.amountMinor };
+  const flags = [];
+  if (a.measuredBy === 'operator') flags.push('self-measured');
+  const net = p.basis === 'net' ? a.amountMinor - cost : a.amountMinor;
+  if (hasCost && cost > a.amountMinor) flags.push('cost-exceeds-saving');
+  const gap = p.amountMinor - net;
+  return {
+    status: net >= p.amountMinor ? 'MET' : 'SHORT', promisedMinor: p.amountMinor, measuredMinor: a.amountMinor, runningCostMinor: hasCost ? cost : null, netMinor: net,
+    gapMinor: gap, ratioBp: Math.floor((net * 10000) / p.amountMinor), currency: p.currency, flags, why: net >= p.amountMinor ? 'the measured saving reaches the promise' : 'the measured saving is below the promise',
+  };
+}
+
+function portfolioSavings(recs) {
+  const by = {};
+  const counts = { 'NO-PROMISE': 0, INVALID: 0, UNMEASURED: 0, 'COST-MISSING': 0, INCOMPARABLE: 0, MET: 0, SHORT: 0 };
+  for (const rec of Array.isArray(recs) ? recs : []) {
+    const s = checkSavings(rec);
+    counts[s.status] += 1;
+    if (s.currency === null) continue;
+    const c = (by[s.currency] ||= { promisedMeasuredMinor: 0, netDeliveredMinor: 0, measured: 0, promisedUnmeasuredMinor: 0, unmeasured: 0 });
+    if (s.status === 'MET' || s.status === 'SHORT') { c.promisedMeasuredMinor += s.promisedMinor; c.netDeliveredMinor += s.netMinor; c.measured += 1; }
+    else if (s.status === 'UNMEASURED' || s.status === 'COST-MISSING') { c.promisedUnmeasuredMinor += s.promisedMinor; c.unmeasured += 1; }
+  }
+  const currencies = Object.fromEntries(Object.keys(by).sort().map((k) => [k, { ...by[k], ratioBp: by[k].promisedMeasuredMinor > 0 ? Math.floor((by[k].netDeliveredMinor * 10000) / by[k].promisedMeasuredMinor) : null }]));
+  return { counts, currencies };
+}
+return { checkSavings, portfolioSavings };
+})();
+
+// src/rates.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const RATES = (() => {
+// rates.mjs — how often a system errs and how often its decisions are appealed and overturned, from the counts on its
+// record. Rates over several periods or several systems are POOLED (sum of counts over sum of decisions): an average of
+// rates gives a small system the same say as a large one and is never used here. A rate with nothing to divide is null,
+// never zero. A period whose errors are not reported makes the system's error rate unreported, not low.
+//   percent(n, d)          → n over d as a percentage to two places, or null when d is 0
+//   systemRates(rec)       → { decisions, errors|null, appealsLodged, appealsUpheld, errorPct, appealPct, upheldPct, overturnedPct, series, flags }
+//   rollup(recs, keyFn)    → { [key]: { systems, decisions, errors|null, ..., errorPct, appealPct, upheldPct, overturnedPct, naiveErrorPct } }
+// flags: errors-below-upheld (the operator reports fewer errors than appeals overturned: the report is below a floor the
+// appeals alone set), no-appeals-lodged (decisions were made and nobody appealed once), low-volume (under 100 decisions).
+const LOW_VOLUME = 100;
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const isNat = (x) => Number.isSafeInteger(x) && x >= 0;
+
+const percent = (n, d) => (isNat(n) && isNat(d) && d > 0 ? Math.round((n * 10000) / d) / 100 : null);
+
+const tally = (periods) => {
+  let decisions = 0, errors = 0, known = true, lodged = 0, upheld = 0, n = 0;
+  for (const p of Array.isArray(periods) ? periods : []) {
+    const d = get(p, 'decisions'), e = get(p, 'errors'), l = get(p, 'appealsLodged'), u = get(p, 'appealsUpheld');
+    if (!isNat(d) || !isNat(l) || !isNat(u)) continue;
+    n += 1; decisions += d; lodged += l; upheld += u;
+    if (isNat(e)) errors += e; else known = false;
+  }
+  return { n, decisions, errors: known && n > 0 ? errors : null, appealsLodged: lodged, appealsUpheld: upheld };
+};
+const shape = (t) => ({
+  ...t, errorPct: percent(t.errors, t.decisions), appealPct: percent(t.appealsLodged, t.decisions),
+  upheldPct: percent(t.appealsUpheld, t.appealsLodged), overturnedPct: percent(t.appealsUpheld, t.decisions),
+});
+
+function systemRates(rec) {
+  const t = tally(get(rec, 'periods'));
+  const r = shape(t);
+  const flags = [];
+  if (t.errors !== null && t.errors < t.appealsUpheld) flags.push('errors-below-upheld');
+  if (t.decisions > 0 && t.appealsLodged === 0) flags.push('no-appeals-lodged');
+  if (t.n > 0 && t.decisions < LOW_VOLUME) flags.push('low-volume');
+  const series = (Array.isArray(get(rec, 'periods')) ? rec.periods : []).filter((p) => isNat(get(p, 'decisions')) && typeof get(p, 'period') === 'string')
+    .map((p) => ({ period: p.period, errorPct: percent(isNat(get(p, 'errors')) ? p.errors : null, p.decisions), appealPct: percent(get(p, 'appealsLodged'), p.decisions) }))
+    .sort((a, b) => a.period.localeCompare(b.period, 'en'));
+  return { ...r, series, flags };
+}
+
+function rollup(recs, keyFn) {
+  const groups = new Map();
+  for (const rec of Array.isArray(recs) ? recs : []) {
+    let k;
+    try { k = keyFn(rec); } catch { k = undefined; }
+    if (typeof k !== 'string' || k === '') continue;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(rec);
+  }
+  const out = {};
+  for (const k of [...groups.keys()].sort()) {
+    const rs = groups.get(k);
+    const ts = rs.map((r) => tally(get(r, 'periods')));
+    const sum = (f) => ts.reduce((a, t) => a + f(t), 0);
+    const known = ts.every((t) => t.errors !== null);
+    const total = { n: sum((t) => t.n), decisions: sum((t) => t.decisions), errors: known ? sum((t) => t.errors) : null, appealsLodged: sum((t) => t.appealsLodged), appealsUpheld: sum((t) => t.appealsUpheld) };
+    const own = ts.map((t) => percent(t.errors, t.decisions)).filter((x) => x !== null);
+    out[k] = { systems: rs.length, ...shape(total), naiveErrorPct: own.length ? Math.round((own.reduce((a, b) => a + b, 0) / own.length) * 100) / 100 : null };
+  }
+  return out;
+}
+return { LOW_VOLUME, percent, systemRates, rollup };
+})();
+
+// src/history.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const HISTORY = (() => {
+// history.mjs — what a record said, and when it changed. Each version of a record is chained to the one before it by
+// SHA-256, so quietly editing, deleting, inserting or reordering a past version breaks the chain at a named place.
+// THE LIMIT, said plainly: a chain alone cannot tell a whole rewrite or a cut-back from the real thing. The auditor
+// publishes the hash of each version as it is accepted (an ANCHOR), and anyone holding those holds the operator to them.
+//   GENESIS                        the hash a first version points back at
+//   append(chain, record, at)      → { ok, chain, why }   (versions are dated, and the dates never go backwards)
+//   verify(chain, anchors?)        → { ok, brokenAt, why }   anchors: [{ n, hash }] with n counting from 1
+//   anchorsOf(chain)               → the anchors to publish
+//   diff(a, b)                     → [{ path, kind: added|removed|changed, from, to }] between two records
+//   findings(chain)                → what changed that an outsider should be told: promise-restated, goalpost-moved,
+//                                    limitation-removed, evaluation-removed, population-grew-unevaluated, data-category-added
+const { sha, canon } = HASH;
+const { isDate, SPECIAL } = RECORD;
+const { checkSavings } = SAVINGS;
+
+const GENESIS = '0'.repeat(64);
+const GROWTH_PCT = 20;
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const entryHash = (n, at, prev, record) => sha(canon({ n, at, prev, record }));
+
+function append(chain, record, at) {
+  const c = Array.isArray(chain) ? chain : [];
+  if (!isDate(at)) return { ok: false, chain: c, why: 'the date is not a real date' };
+  if (record === null || typeof record !== 'object' || Array.isArray(record)) return { ok: false, chain: c, why: 'a version must be a record' };
+  const last = c.length ? c[c.length - 1] : null;
+  if (last && at < last.at) return { ok: false, chain: c, why: 'a version cannot be dated before the one it follows' };
+  const n = c.length + 1, prev = last ? last.hash : GENESIS;
+  return { ok: true, chain: [...c, { n, at, prev, record, hash: entryHash(n, at, prev, record) }], why: '' };
+}
+
+function verify(chain, anchors) {
+  if (!Array.isArray(chain)) return { ok: false, brokenAt: 0, why: 'not a chain' };
+  let prev = GENESIS, at = '';
+  for (let i = 0; i < chain.length; i++) {
+    const e = chain[i];
+    if (get(e, 'n') !== i + 1) return { ok: false, brokenAt: i + 1, why: 'version numbers are not 1, 2, 3 in order' };
+    if (get(e, 'prev') !== prev) return { ok: false, brokenAt: i + 1, why: 'a version does not point at the one before it' };
+    if (!isDate(get(e, 'at')) || e.at < at) return { ok: false, brokenAt: i + 1, why: 'a version is dated wrongly or before the one it follows' };
+    if (get(e, 'hash') !== entryHash(e.n, e.at, e.prev, e.record)) return { ok: false, brokenAt: i + 1, why: 'a version does not hash to its own hash: it was edited' };
+    prev = e.hash; at = e.at;
+  }
+  for (const a of Array.isArray(anchors) ? anchors : []) {
+    const n = get(a, 'n');
+    if (!Number.isSafeInteger(n) || n < 1 || n > chain.length) return { ok: false, brokenAt: Number.isSafeInteger(n) ? Math.max(n, 0) : 0, why: 'a published anchor names a version this chain no longer has: it was cut back' };
+    if (chain[n - 1].hash !== get(a, 'hash')) return { ok: false, brokenAt: n, why: 'a version differs from the hash published for it: it was rewritten' };
+  }
+  return { ok: true, brokenAt: 0, why: '' };
+}
+
+const anchorsOf = (chain) => (Array.isArray(chain) ? chain : []).map((e) => ({ n: e.n, hash: e.hash }));
+
+const flat = (x, path, out, depth = 0) => {
+  if (depth < 12 && x !== null && typeof x === 'object') {
+    const keys = Array.isArray(x) ? x.map((_, i) => i) : Object.keys(x).sort();
+    if (keys.length) { for (const k of keys) flat(get(x, k), path ? `${path}${Array.isArray(x) ? `[${k}]` : `.${k}`}` : String(k), out, depth + 1); return out; }
+  }
+  out.set(path, canon(x));
+  return out;
+};
+function diff(a, b) {
+  const fa = flat(a, '', new Map()), fb = flat(b, '', new Map()), out = [];
+  for (const p of [...new Set([...fa.keys(), ...fb.keys()])].sort()) {
+    if (!fa.has(p)) out.push({ path: p, kind: 'added', from: null, to: fb.get(p) });
+    else if (!fb.has(p)) out.push({ path: p, kind: 'removed', from: fa.get(p), to: null });
+    else if (fa.get(p) !== fb.get(p)) out.push({ path: p, kind: 'changed', from: fa.get(p), to: fb.get(p) });
+  }
+  return out;
+}
+
+const arr = (x) => (Array.isArray(x) ? x : []);
+function findings(chain) {
+  const out = [];
+  const c = arr(chain);
+  for (let i = 1; i < c.length; i++) {
+    const a = get(c[i - 1], 'record'), b = get(c[i], 'record'), at = get(c[i], 'at'), n = get(c[i], 'n');
+    const add = (code, detail) => out.push({ code, n, at, detail });
+    const pa = get(get(get(a, 'savings'), 'promise'), 'amountMinor'), pb = get(get(get(b, 'savings'), 'promise'), 'amountMinor');
+    const da = get(get(get(a, 'savings'), 'promise'), 'madeOn'), db = get(get(get(b, 'savings'), 'promise'), 'madeOn');
+    if (pa !== undefined && (pa !== pb || da !== db)) {
+      add('promise-restated', `promised ${pa} on ${da}, now ${pb} on ${db}`);
+      if (checkSavings(a).status === 'SHORT' && checkSavings(b).status === 'MET') add('goalpost-moved', 'the promise was short, the promise changed, and the same measurement now meets it');
+    }
+    const la = arr(get(a, 'limitations')), lb = arr(get(b, 'limitations')), ea = arr(get(a, 'evaluations')), eb = arr(get(b, 'evaluations'));
+    const idsA = ea.map((e) => get(e, 'id')), idsB = eb.map((e) => get(e, 'id'));
+    const newEval = idsB.some((id) => !idsA.includes(id));
+    const gone = la.filter((l) => !lb.includes(l));
+    if (gone.length && !newEval) add('limitation-removed', gone.join(' | '));
+    const lost = idsA.filter((id) => !idsB.includes(id));
+    if (lost.length) add('evaluation-removed', lost.join(' | '));
+    const sa = get(get(a, 'population'), 'size'), sb = get(get(b, 'population'), 'size');
+    if (Number.isSafeInteger(sa) && Number.isSafeInteger(sb) && sa > 0 && ((sb - sa) * 100) / sa >= GROWTH_PCT && !newEval) add('population-grew-unevaluated', `${sa} to ${sb}`);
+    const dA = arr(get(a, 'dataCategories')), added = arr(get(b, 'dataCategories')).filter((d) => !dA.includes(d));
+    if (added.length) add('data-category-added', added.map((d) => (SPECIAL.includes(d) ? `${d} (special)` : d)).join(' | '));
+  }
+  return out;
+}
+return { GENESIS, GROWTH_PCT, entryHash, append, verify, anchorsOf, diff, findings };
+})();
+
+// src/tamper.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const TAMPER = (() => {
+// tamper.mjs — the adversary for history.mjs: every way someone with the operator's access could rewrite a record's past.
+// Each kind comes naively (one thing changed, the chain left broken) and relinked (every number, pointer and hash after the
+// change made again, which anyone can do). Applied to a chain it returns a changed copy, or null when the chain is too short
+// for that kind at that place, or when the change would change nothing, or when it would only be a new version added at the
+// end (which is not tampering: it is what an honest operator does, and the auditor publishes its anchor when it is accepted).
+//   KINDS, tamper(chain, kind, pos)    pos counts from 0
+const { entryHash, GENESIS } = HISTORY;
+const { canon } = HASH;
+
+const KINDS = ['edit', 'edit-relink', 'delete', 'delete-relink', 'insert', 'insert-relink', 'reorder', 'reorder-relink', 'truncate'];
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const changed = (a, b) => (canon(a) === canon(b) ? null : b);
+
+function relink(chain, from) {
+  for (let i = from; i < chain.length; i++) {
+    const e = chain[i];
+    e.n = i + 1; e.prev = i === 0 ? GENESIS : chain[i - 1].hash; e.hash = entryHash(e.n, e.at, e.prev, e.record);
+  }
+  return chain;
+}
+
+function tamper(chain, kind, pos) {
+  try { return make(chain, kind, pos); } catch { return null; }
+}
+
+function make(chain, kind, pos) {
+  if (!Array.isArray(chain) || !Number.isSafeInteger(pos) || pos < 0 || pos >= chain.length) return null;   // a kind that is not text, or a swap past the end, throws below and is null
+  const c = clone(chain);
+  const relinked = kind.endsWith('-relink');
+  switch (kind.replace('-relink', '')) {
+    case 'edit': c[pos].record.purpose = 'quietly edited'; return changed(chain, relinked ? relink(c, pos) : c);
+    case 'delete': c.splice(pos, 1); return relinked ? relink(c, pos) : c;
+    case 'insert': { if (pos + 1 >= c.length) return null; const e = clone(c[pos]); e.record.purpose = 'inserted later'; c.splice(pos + 1, 0, e); return changed(chain, relinked ? relink(c, pos + 1) : c); }
+    case 'reorder': {
+      const t = c[pos].record; c[pos].record = c[pos + 1].record; c[pos + 1].record = t;
+      return changed(chain, relinked ? relink(c, pos) : c);
+    }
+    case 'truncate': return pos >= 1 ? c.slice(0, pos) : null;
+    default: return null;
+  }
+}
+return { KINDS, relink, tamper };
+})();
+
+// src/patterns.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const PATTERNS = (() => {
+// patterns.mjs — the same thing going wrong in more than one place. One department's failure is that department's. The
+// same failure, or the same unkept promise, in several systems run by several bodies is a finding about how the work is
+// being bought, built or sold, and no single record shows it. This kernel reads every record and reports the pattern.
+//   detect(recs, opts?) → { patterns, near, duplicates, skipped, considered }
+// A PATTERN needs at least minSystems different systems (3) run by at least minOperators different bodies (2). Anything that
+// shows in two or more systems and misses that bar is listed in NEAR, with the reason, so a reader sees what was not claimed.
+// Kinds: failure-mode (a controlled failure tag on the record), promise-short (measured below the promise), promise-unmeasured
+// (a promise never measured, or never costed), errors-below-upheld (reported errors under appeals overturned).
+// The answer does not depend on the order of the records, and a system listed twice is counted once.
+const { FAILURE_MODES, SPECIAL } = RECORD;
+const { checkSavings } = SAVINGS;
+const { systemRates } = RATES;
+
+const DEFAULTS = { minSystems: 3, minOperators: 2 };
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const norm = (s) => (typeof s === 'string' ? s.trim().toLowerCase().split(/[\s_]+/).join('-') : '');
+const strs = (x) => (Array.isArray(x) ? x.filter((s) => typeof s === 'string' && s.trim()) : []);
+const KIND_ORDER = ['failure-mode', 'promise-short', 'promise-unmeasured', 'errors-below-upheld'];
+
+function detect(recs, opts) {
+  const minSystems = Number.isSafeInteger(get(opts, 'minSystems')) && opts.minSystems >= 2 ? opts.minSystems : DEFAULTS.minSystems;
+  const minOperators = Number.isSafeInteger(get(opts, 'minOperators')) && opts.minOperators >= 1 ? opts.minOperators : DEFAULTS.minOperators;
+  const seen = new Set(), systems = [];
+  let duplicates = 0, skipped = 0;
+  for (const r of Array.isArray(recs) ? recs : []) {
+    const id = get(r, 'id');
+    if (typeof id !== 'string' || !id.trim() || typeof r !== 'object') { skipped += 1; continue; }
+    if (seen.has(id)) { duplicates += 1; continue; }
+    seen.add(id);
+    systems.push(r);
+  }
+  const buckets = new Map();   // "kind\u0000key" → Map(id → system)
+  const put = (kind, key, id, rec) => { const k = `${kind}\u0000${key}`; if (!buckets.has(k)) buckets.set(k, new Map()); buckets.get(k).set(id, rec); };
+  for (const r of systems) {
+    const id = r.id;
+    for (const f of Array.isArray(get(r, 'failureModes')) ? r.failureModes : []) { const t = norm(get(f, 'tag')); if (FAILURE_MODES.includes(t)) put('failure-mode', t, id, r); }
+    const s = checkSavings(r).status;
+    if (s === 'SHORT') put('promise-short', 'savings-below-promise', id, r);
+    if (s === 'UNMEASURED' || s === 'COST-MISSING') put('promise-unmeasured', 'savings-never-measured', id, r);
+    if (systemRates(r).flags.includes('errors-below-upheld')) put('errors-below-upheld', 'errors-below-upheld', id, r);
+  }
+  const patterns = [], near = [];
+  for (const [k, m] of buckets) {
+    const [kind, key] = k.split('\u0000');
+    const ids = [...m.keys()].sort(), recs2 = ids.map((i) => m.get(i));
+    const uniq = (f) => [...new Set(recs2.map(f).filter((x) => typeof x === 'string' && x.trim()).map((x) => x.trim()))].sort();
+    const operators = uniq((r) => get(get(r, 'operator'), 'body'));
+    if (ids.length < 2) continue;
+    if (ids.length < minSystems) { near.push({ kind, key, systems: ids, operators, why: `only ${ids.length} systems; a pattern needs ${minSystems}` }); continue; }
+    if (operators.length < minOperators) { near.push({ kind, key, systems: ids, operators, why: `all in ${operators.length} operator${operators.length === 1 ? '' : 's'}; a pattern needs ${minOperators}` }); continue; }
+    const suppliers = uniq((r) => get(r, 'supplier'));
+    const withSupplier = recs2.filter((r) => typeof get(r, 'supplier') === 'string' && r.supplier.trim()).length;
+    const sets = recs2.map((r) => strs(get(get(r, 'population'), 'groups')).map(norm));
+    const groups = sets.length ? sets[0].filter((g) => sets.every((s) => s.includes(g))) : [];
+    let known = 0, unknown = 0;
+    for (const r of recs2) { const sz = get(get(r, 'population'), 'size'); if (Number.isSafeInteger(sz) && sz >= 0) known += sz; else unknown += 1; }
+    patterns.push({
+      kind, key, systems: ids, operators, domains: uniq((r) => get(r, 'domain')), suppliers,
+      sharedSupplier: suppliers.length === 1 && withSupplier === ids.length ? suppliers[0] : null,
+      groupsInCommon: [...new Set(groups)].sort(), populationKnown: known, populationUnknown: unknown,
+      special: recs2.some((r) => strs(get(r, 'dataCategories')).some((d) => SPECIAL.includes(d))),
+    });
+  }
+  const order = (a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || b.systems.length - a.systems.length || a.key.localeCompare(b.key, 'en');
+  patterns.sort(order); near.sort(order);
+  return { patterns, near, duplicates, skipped, considered: systems.length };
+}
+return { DEFAULTS, detect };
+})();
+
+// src/synth.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const SYNTH = (() => {
+// synth.mjs — an INVENTED public sector, made from a seed. Every body, system, supplier, person-group and figure here is
+// made up: nothing in it is, or is drawn from, a real government, body, supplier or person. Each record carries
+// provenance.synthetic = true and every name ends "(synthetic)". It exists so the kernels can be tested against a world where
+// the right answers are known, because the generator PLANTED them: which systems share a failure, which promises fell short,
+// which errors are reported below what appeals overturned. The planted answers are returned as `truth`, worked out here with
+// plain integer arithmetic and never by calling a kernel.
+//   rng(seed)            → { next(), int(lo, hi), pick(list) }   (mulberry32)
+//   makeCohort(seed)     → { records, truth, chains, defects }
+//   garbage(r, depth)    → a hostile value of any shape, for the fuzz
+const { VERSION } = RECORD;
+const { append } = HISTORY;
+
+function rng(seed) {
+  let a = Number.isSafeInteger(seed) ? seed >>> 0 : 1;
+  const next = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const int = (lo, hi) => lo + Math.floor(next() * (hi - lo + 1));
+  return { next, int, pick: (l) => l[int(0, l.length - 1)] };
+}
+
+const OPERATORS = ['Brindlemoor Council (synthetic)', 'Ostrelle Borough (synthetic)', 'Tarnfield Health Board (synthetic)', 'Quillmere Revenue Service (synthetic)', 'Vantorre Border Agency (synthetic)', 'Halcombe Housing Authority (synthetic)'];
+const SUPPLIERS = { Alder: 'Alder Systems (synthetic)', Birch: 'Birchwell Analytics (synthetic)', Cedar: 'Cedarline Health Tech (synthetic)', Dune: 'Dunemark Identity (synthetic)', Elm: 'Elmgate Software (synthetic)' };
+const PERIODS = ['2025-Q3', '2025-Q4', '2026-Q1', '2026-Q2'];
+
+// id, name, operator, domain, supplier, failure tags, savings kind, error kind, groups, data, department
+const SPEC = [
+  ['SYN-01', 'Benefit eligibility triage', 0, 'benefits', 'Alder', ['missing-data-default-deny'], 'SHORT', 'ok', ['recent-movers', 'carers'], ['identity', 'financial', 'housing'], 'Benefits'],
+  ['SYN-02', 'Housing-benefit overpayment risk score', 0, 'benefits', 'Alder', [], 'MET', 'below', ['carers'], ['identity', 'financial'], 'Benefits'],
+  ['SYN-03', 'Housing allocation banding', 1, 'housing', 'Alder', ['missing-data-default-deny'], 'SHORT', 'ok', ['recent-movers', 'carers'], ['identity', 'housing', 'family'], 'Housing'],
+  ['SYN-04', 'Council-tax arrears prediction', 1, 'tax', 'Birch', ['stale-data'], 'UNMEASURED', 'ok', ['low-income'], ['identity', 'financial'], 'Revenues'],
+  ['SYN-05', 'Emergency department triage assist', 2, 'health-triage', 'Cedar', ['missing-data-default-deny', 'language-barrier'], 'UNMEASURED', 'ok', ['recent-movers', 'non-native-speakers'], ['identity', 'health'], 'Acute care'],
+  ['SYN-06', 'Outpatient no-show predictor', 2, 'health-triage', 'Cedar', ['threshold-cliff'], 'MET', 'ok', ['low-income'], ['identity', 'health', 'contact'], 'Outpatients'],
+  ['SYN-07', 'Self-assessment audit selector', 3, 'tax', 'Dune', ['name-matching-error', 'proxy-variable-bias'], 'MET', 'ok', ['non-native-speakers'], ['identity', 'financial', 'employment'], 'Compliance'],
+  ['SYN-08', 'Refund fraud flag', 3, 'tax', 'Birch', ['threshold-cliff'], 'COST-MISSING', 'ok', ['low-income'], ['identity', 'financial'], 'Compliance'],
+  ['SYN-09', 'Debt-collection prioritiser', 3, 'tax', 'Alder', [], 'MET', 'below', ['low-income', 'carers'], ['identity', 'financial', 'contact'], 'Debt'],
+  ['SYN-10', 'Visa application triage', 4, 'immigration', 'Dune', ['name-matching-error', 'language-barrier'], 'SHORT', 'ok', ['non-native-speakers'], ['identity', 'immigration-status', 'biometric'], 'Entry clearance'],
+  ['SYN-11', 'Document authenticity checker', 4, 'immigration', 'Dune', ['name-matching-error', 'automation-bias'], 'UNMEASURED', 'ok', ['non-native-speakers'], ['identity', 'biometric'], 'Entry clearance'],
+  ['SYN-12', 'Interview scheduler', 4, 'immigration', 'Elm', [], 'INCOMPARABLE', 'unreported', ['non-native-speakers'], ['identity', 'contact'], 'Casework'],
+  ['SYN-13', 'Repairs priority classifier', 5, 'housing', 'Elm', ['address-mismatch', 'explanation-missing'], 'MET', 'ok', ['elderly-tenants'], ['identity', 'housing'], 'Repairs'],
+  ['SYN-14', 'Tenancy sustainment risk score', 5, 'housing', 'Elm', ['address-mismatch'], 'NO-PROMISE', 'ok', ['elderly-tenants', 'low-income'], ['identity', 'housing', 'financial'], 'Tenancy'],
+  ['SYN-15', 'Social-housing waiting-list ranker', 5, 'housing', 'Birch', ['address-mismatch'], 'SHORT', 'ok', ['recent-movers'], ['identity', 'housing'], 'Allocations'],
+  ['SYN-16', 'Disability assessment booking', 0, 'benefits', 'Alder', ['no-human-review'], 'UNMEASURED', 'ok', ['carers', 'disabled-claimants'], ['identity', 'health'], 'Benefits'],
+  ['SYN-17', 'Tenant complaint router', 5, 'housing', 'Elm', ['address-mismatch'], 'METCOST', 'ok', ['elderly-tenants'], ['identity', 'contact'], 'Resident services'],
+  ['SYN-18', 'Discharge-planning assistant', 2, 'health-triage', 'Cedar', ['stale-data'], 'MET', 'below', ['elderly-tenants'], ['identity', 'health'], 'Inpatient'],
+];
+const GROUPS_NOTE = 'invented groups for the synthetic cohort';
+const big = (n) => BigInt(n);
+const pct = (n, d) => Number((2n * big(n) * 10000n + big(d)) / (2n * big(d))) / 100;   // round half up, exact; d is always a positive count here
+
+function savingsFor(kind, r) {
+  const promiseMinor = r.int(400, 6000) * 100000, basis = kind === 'METCOST' ? 'gross' : r.pick(['gross', 'net']);
+  const promise = { amountMinor: promiseMinor, currency: 'GBP', period: 'annual', basis, madeOn: '2025-03-14', source: 'business case approved before deployment (synthetic)' };
+  if (kind === 'NO-PROMISE') return { sv: undefined, status: 'NO-PROMISE', ratioBp: null };
+  if (kind === 'UNMEASURED') return { sv: { promise, actual: null }, status: 'UNMEASURED', ratioBp: null };
+  const cost = Math.floor(promiseMinor * r.int(5, 12) / 100);
+  const actual = { amountMinor: 0, runningCostMinor: cost, measuredBy: r.pick(['operator', 'independent']), asOf: '2026-06-30', currency: 'GBP', period: 'annual' };
+  if (kind === 'COST-MISSING') { delete actual.runningCostMinor; actual.amountMinor = promiseMinor; return { sv: { promise: { ...promise, basis: 'net' }, actual }, status: 'COST-MISSING', ratioBp: null }; }
+  if (kind === 'INCOMPARABLE') { actual.amountMinor = Math.floor(promiseMinor / 2); actual.currency = 'EUR'; return { sv: { promise, actual }, status: 'INCOMPARABLE', ratioBp: null }; }
+  let net;
+  if (kind === 'SHORT') { net = Math.floor(promiseMinor * r.int(25, 80) / 100); } else if (kind === 'METCOST') { net = Math.floor(promiseMinor * r.int(100, 130) / 100); actual.runningCostMinor = net + 1000000; } else { net = Math.floor(promiseMinor * r.int(100, 135) / 100); }
+  actual.amountMinor = basis === 'net' ? net + cost : net;
+  const netDelivered = basis === 'net' ? actual.amountMinor - cost : actual.amountMinor;
+  return { sv: { promise, actual }, status: kind === 'SHORT' ? 'SHORT' : 'MET', ratioBp: Number((big(netDelivered) * 10000n) / big(promiseMinor)) };
+}
+
+function periodsFor(kind, r) {
+  return PERIODS.map((period, i) => {
+    const decisions = r.int(900, 52000), lodged = Math.floor(decisions * r.int(30, 90) / 1000), upheld = Math.floor(lodged * r.int(20, 45) / 100);
+    let errors = Math.floor(decisions * r.int(20, 90) / 1000);
+    if (kind === 'below') errors = Math.floor(upheld * 6 / 10);
+    if (kind === 'unreported') errors = null;
+    return { period, decisions, errors, appealsLodged: lodged, appealsUpheld: upheld };
+  });
+}
+
+function makeCohort(seed) {
+  const r = rng(seed), records = [], truthSavings = {}, truthRates = {}, byOp = {};
+  for (const [id, name, op, domain, sup, tags, skind, ekind, groups, data, dept] of SPEC) {
+    const { sv, status, ratioBp } = savingsFor(skind, r);
+    const periods = periodsFor(ekind, r);
+    const special = data.some((d) => ['health', 'biometric', 'immigration-status'].includes(d));
+    const rec = {
+      v: VERSION, id, name: `${name} (synthetic)`, provenance: { synthetic: true, note: 'invented for the synthetic cohort; not a real system, body or figure' }, domain,
+      purpose: `Decides or ranks: ${name.toLowerCase()}. Invented for the synthetic cohort.`,
+      operator: { body: OPERATORS[op], department: dept }, supplier: SUPPLIERS[sup],
+      population: { description: `People the ${name.toLowerCase()} decides about (synthetic)`, size: r.int(4, 400) * 1000, groups },
+      dataCategories: data, limitations: ['not validated outside the area it was built for (synthetic)', 'a person can ask for a human to look again (synthetic)'], humanReview: { present: id !== 'SYN-16', description: 'a caseworker may override (synthetic)' },
+      evaluations: [{ id: `${id}-E1`, metric: 'accuracy against caseworker decisions', value: r.int(850, 970) / 1000, date: '2025-01-20', by: r.pick(['operator', 'independent']) }],
+      periods, failureModes: tags.map((tag, i) => ({ tag, evidence: i === 0 ? 'appeal-sample' : 'operator-report' })),
+    };
+    if (special) rec.specialCategoryBasis = 'lawful basis recorded by the operator (synthetic)';
+    if (sv) rec.savings = sv;
+    if (id === 'SYN-14') rec.evaluations = [];   // a system with no evaluation at all, a real gap
+    records.push(rec);
+    truthSavings[id] = { status, ratioBp };
+    const t = periods.reduce((a, p) => ({ d: a.d + p.decisions, e: a.e === null || p.errors === null ? null : a.e + p.errors, l: a.l + p.appealsLodged, u: a.u + p.appealsUpheld }), { d: 0, e: 0, l: 0, u: 0 });
+    truthRates[id] = { decisions: t.d, errors: t.e, appealsLodged: t.l, appealsUpheld: t.u, errorPct: t.e === null ? null : pct(t.e, t.d), appealPct: pct(t.l, t.d), upheldPct: pct(t.u, t.l), belowUpheld: t.e !== null && Math.sign(t.e - t.u) === -1 };
+    const o = (byOp[OPERATORS[op]] ||= { d: 0, e: 0, known: true, l: 0, u: 0 });
+    o.d += t.d; o.l += t.l; o.u += t.u; if (t.e === null) o.known = false; else o.e += t.e;
+  }
+  const rollups = Object.fromEntries(Object.keys(byOp).sort().map((k) => [k, { decisions: byOp[k].d, errors: byOp[k].known ? byOp[k].e : null, errorPct: byOp[k].known ? pct(byOp[k].e, byOp[k].d) : null, appealPct: pct(byOp[k].l, byOp[k].d) }]));
+  const ids = (f) => SPEC.filter(f).map((s) => s[0]).sort();
+  const failureTruth = (tag, systems, operators, sharedSupplier) => ({ kind: 'failure-mode', key: tag, systems, operators: operators.sort(), sharedSupplier });
+  const truth = {
+    savings: truthSavings, rates: truthRates, rollups,
+    patterns: [
+      failureTruth('missing-data-default-deny', ['SYN-01', 'SYN-03', 'SYN-05'], [OPERATORS[0], OPERATORS[1], OPERATORS[2]], null),
+      failureTruth('name-matching-error', ['SYN-07', 'SYN-10', 'SYN-11'], [OPERATORS[3], OPERATORS[4]], SUPPLIERS.Dune),
+      { kind: 'promise-short', key: 'savings-below-promise', systems: ids((s) => s[6] === 'SHORT'), operators: [...new Set(SPEC.filter((s) => s[6] === 'SHORT').map((s) => OPERATORS[s[2]]))].sort(), sharedSupplier: null },
+      { kind: 'promise-unmeasured', key: 'savings-never-measured', systems: ids((s) => s[6] === 'UNMEASURED' || s[6] === 'COST-MISSING'), operators: [...new Set(SPEC.filter((s) => s[6] === 'UNMEASURED' || s[6] === 'COST-MISSING').map((s) => OPERATORS[s[2]]))].sort(), sharedSupplier: null },
+      { kind: 'errors-below-upheld', key: 'errors-below-upheld', systems: ids((s) => s[7] === 'below'), operators: [...new Set(SPEC.filter((s) => s[7] === 'below').map((s) => OPERATORS[s[2]]))].sort(), sharedSupplier: null },
+    ],
+    near: [
+      { kind: 'failure-mode', key: 'address-mismatch', systems: ['SYN-13', 'SYN-14', 'SYN-15', 'SYN-17'] },
+      { kind: 'failure-mode', key: 'language-barrier', systems: ['SYN-05', 'SYN-10'] },
+      { kind: 'failure-mode', key: 'stale-data', systems: ['SYN-04', 'SYN-18'] },
+      { kind: 'failure-mode', key: 'threshold-cliff', systems: ['SYN-06', 'SYN-08'] },
+    ],
+    note: GROUPS_NOTE,
+  };
+  const chains = makeChains(records);
+  return { records, truth, chains, defects: makeDefects(records[0]) };
+}
+
+const clone = (x) => JSON.parse(JSON.stringify(x));
+function makeChains(records) {
+  const by = Object.fromEntries(records.map((x) => [x.id, x]));
+  const out = {};
+  // SYN-07: the promise was short; the promise was then lowered; the same measurement now meets it
+  { const v2 = by['SYN-07'], v1 = clone(v2); v1.savings.promise.amountMinor = Math.floor(v2.savings.actual.amountMinor * 3); v1.savings.actual.measuredBy = 'independent'; v2.savings.actual.measuredBy = 'independent';
+    let c = append([], v1, '2025-04-01').chain; c = append(c, clone(v2), '2026-07-15').chain; out['SYN-07'] = c; }
+  // SYN-03: the population grew by more than a fifth with no new evaluation, and a limitation was dropped
+  { const v2 = by['SYN-03'], v1 = clone(v2); v1.population.size = Math.floor(v2.population.size * 0.6); v1.limitations = [...v2.limitations, 'not validated for people who moved in the last year (synthetic)'];
+    let c = append([], v1, '2025-05-02').chain; c = append(c, clone(v2), '2026-02-10').chain; out['SYN-03'] = c; }
+  // SYN-05: a special category of data was added, with a new evaluation
+  { const v2 = by['SYN-05'], v1 = clone(v2); v1.dataCategories = ['identity']; delete v1.specialCategoryBasis; v1.evaluations = [];
+    let c = append([], v1, '2025-06-01').chain; c = append(c, clone(v2), '2026-03-03').chain; out['SYN-05'] = c; }
+  // SYN-01: a quiet system whose record never changed but for a date
+  { const v = by['SYN-01']; let c = append([], clone(v), '2025-06-01').chain; c = append(c, clone(v), '2026-01-05').chain; c = append(c, clone(v), '2026-06-30').chain; out['SYN-01'] = c; }
+  return out;
+}
+
+// one clean record spoiled one way at a time: [the code the validator must name, the spoiled record]
+function makeDefects(base) {
+  const spoil = (code, f) => { const x = clone(base); f(x); return { code, record: x }; };
+  return [
+    spoil('bad-version', (x) => { x.v = 'other/9'; }), spoil('id-missing', (x) => { x.id = ' '; }), spoil('name-missing', (x) => { delete x.name; }),
+    spoil('provenance-missing', (x) => { delete x.provenance; }), spoil('domain-unknown', (x) => { x.domain = 'defence'; }), spoil('purpose-missing', (x) => { x.purpose = ''; }),
+    spoil('operator-missing', (x) => { x.operator = { body: 'X' }; }), spoil('supplier-bad', (x) => { x.supplier = 7; }), spoil('population-missing', (x) => { delete x.population; }),
+    spoil('population-size-bad', (x) => { x.population.size = -4; }), spoil('population-groups-bad', (x) => { x.population.groups = ['ok', 3]; }),
+    spoil('data-categories-missing', (x) => { x.dataCategories = []; }), spoil('data-category-unknown', (x) => { x.dataCategories = ['identity', 'dreams']; }),
+    spoil('special-data-no-basis', (x) => { x.dataCategories = ['health']; delete x.specialCategoryBasis; }), spoil('limitations-bad', (x) => { x.limitations = 'none'; }),
+    spoil('human-review-missing', (x) => { delete x.humanReview; }), spoil('evaluations-bad', (x) => { x.evaluations = {}; }), spoil('evaluation-bad', (x) => { x.evaluations[0].date = '2025-02-30'; }),
+    spoil('periods-bad', (x) => { x.periods = 'many'; }), spoil('period-bad', (x) => { x.periods[0].appealsLodged = x.periods[0].decisions + 1; }),
+    spoil('failure-mode-bad', (x) => { x.failureModes[0].tag = 'vibes'; }), spoil('savings-bad', (x) => { x.savings = 12; }),
+    spoil('savings-promise-bad', (x) => { x.savings.promise.amountMinor = 0; }), spoil('savings-actual-bad', (x) => { x.savings.actual.amountMinor = 1.5; }),
+    spoil('not-a-record', () => {}),
+  ].map((d) => (d.code === 'not-a-record' ? { code: d.code, record: 'not a record' } : d));
+}
+
+function garbage(r, depth = 0) {
+  const k = r.int(0, depth > 3 ? 7 : 12);
+  switch (k) {
+    case 0: return null; case 1: return undefined; case 2: return r.int(-1e6, 1e6); case 3: return r.pick([NaN, Infinity, -Infinity, -0, 1e308, 2 ** 53, 0.1]);
+    case 4: return r.pick(['', ' ', 'x', '2026-02-30', '2026-06-30', 'aipia-record/1', '__proto__', 'a'.repeat(300)]); case 5: return r.int(0, 1) === 1; case 6: return r.pick([() => 1, Symbol('s'), 10n]);
+    case 7: return r.pick(['GBP', 'EUR', 'annual', 'net', 'gross', 'benefits', 'operator', 'identity']);
+    case 8: case 9: return Array.from({ length: r.int(0, 4) }, () => garbage(r, depth + 1));
+    case 10: return { get v() { throw new Error('toxic getter'); } };
+    default: { const o = {}; for (let i = r.int(0, 6); i > 0; i--) Object.defineProperty(o, r.pick(['id', 'v', 'savings', 'promise', 'actual', 'periods', 'decisions', 'errors', 'population', 'size', 'groups', 'failureModes', 'tag', 'operator', 'body', 'amountMinor', 'currency', 'limitations', 'evaluations', 'supplier', '__proto__']), { value: garbage(r, depth + 1), enumerable: true, configurable: true, writable: true }); return o; }
+  }
+}
+return { rng, OPERATORS, SUPPLIERS, makeCohort, garbage };
+})();
+
+// src/run.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const RUN = (() => {
+// run.mjs — the whole sealed run, as ONE pure function of a seed. No model, no network, no clock: the same seed gives the same
+// run, byte for byte, in Node and in a browser tab. The invented cohort is made, every kernel is put to it, and every number
+// the claims and the page use is written down here, next to the planted answer it must equal.
+//   makeRun(seed, fuzz) → the run (see the fields below); fuzz is how many hostile inputs go to each of 13 entry points       fingerprint(run) → SHA-256 of its canonical text
+// EVERYTHING IN THE RUN IS INVENTED. The cohort is synthetic (src/synth.mjs); no figure is from a real body or system.
+const { sha, canon } = HASH;
+const { validateRecord } = RECORD;
+const { checkSavings, portfolioSavings } = SAVINGS;
+const { systemRates, rollup, percent } = RATES;
+const { append, verify, anchorsOf, findings, diff } = HISTORY;
+const { tamper, KINDS } = TAMPER;
+const { detect } = PATTERNS;
+const { makeCohort, rng, garbage } = SYNTH;
+
+const SEED = 20261213;
+const FUZZ = 3000;
+const same = (a, b) => canon(a) === canon(b);
+const count = (xs, f) => xs.filter(f).length;
+const MISSING = ['UNMEASURED', 'COST-MISSING', 'NO-PROMISE', 'INCOMPARABLE', 'INVALID'];
+
+// the pattern, reduced to what the planted truth states
+const brief = (p) => ({ kind: p.kind, key: p.key, systems: p.systems, operators: p.operators, sharedSupplier: p.sharedSupplier ?? null });
+const shuffle = (xs, r) => xs.map((x) => [r.next(), x]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
+
+function makeRun(seed = SEED, fuzz = FUZZ) {
+  const { records, truth, chains, defects } = makeCohort(seed);
+
+  // A1 — the record: clean ones pass, every planted defect is named
+  const checked = records.map((r) => ({ id: r.id, v: validateRecord(r) }));
+  const gapTally = {};
+  for (const c of checked) for (const g of c.v.gaps) gapTally[g.code] = (gapTally[g.code] || 0) + 1;
+  const defectRows = defects.map((d) => { const v = validateRecord(d.record); return { code: d.code, invalid: v.ok === false, named: v.problems.some((p) => p.code === d.code) }; });
+  const a1 = {
+    systems: records.length, cleanValid: count(checked, (c) => c.v.ok), problemsOnClean: checked.reduce((a, c) => a + c.v.problems.length, 0),
+    defects: defectRows.length, defectsInvalid: count(defectRows, (d) => d.invalid), defectsNamed: count(defectRows, (d) => d.named), missedDefects: defectRows.filter((d) => !d.named).map((d) => d.code),
+    gapTally: Object.fromEntries(Object.keys(gapTally).sort().map((k) => [k, gapTally[k]])), sectionsFilled: checked.reduce((a, c) => a + c.v.filled, 0), sectionsTotal: checked.reduce((a, c) => a + c.v.total, 0),
+  };
+
+  // A2 — promised against delivered
+  const sav = records.map((r) => ({ id: r.id, s: checkSavings(r), t: truth.savings[r.id] }));
+  const withheld = sav.filter((x) => MISSING.includes(x.t.status));
+  const a2 = {
+    systems: sav.length, statusRight: count(sav, (x) => x.s.status === x.t.status), ratioRight: count(sav, (x) => x.s.ratioBp === x.t.ratioBp),
+    withheld: withheld.length, invented: count(withheld, (x) => [x.s.netMinor, x.s.gapMinor, x.s.ratioBp].some((v) => v !== null)),
+    selfMeasured: count(sav, (x) => x.s.flags.includes('self-measured')), costExceeds: sav.filter((x) => x.s.flags.includes('cost-exceeds-saving')).map((x) => x.id),
+    unverifiable: count(sav, (x) => x.s.status === 'UNMEASURED' || x.s.status === 'COST-MISSING'), byStatus: portfolioSavings(records).counts, portfolio: portfolioSavings(records).currencies,
+    rows: sav.map((x) => ({ id: x.id, status: x.s.status, ratioBp: x.s.ratioBp, gapMinor: x.s.gapMinor, promisedMinor: x.s.promisedMinor, flags: x.s.flags })),
+  };
+
+  // A3 — error and appeal rates, pooled
+  const rates = records.map((r) => ({ id: r.id, x: systemRates(r), t: truth.rates[r.id] }));
+  const ops = rollup(records, (r) => r.operator.body);
+  const opNames = Object.keys(truth.rollups);
+  const a3 = {
+    systems: rates.length,
+    rateRight: count(rates, (r) => same([r.x.errorPct, r.x.appealPct, r.x.upheldPct, r.x.decisions], [r.t.errorPct, r.t.appealPct, r.t.upheldPct, r.t.decisions])),
+    belowUpheld: rates.filter((r) => r.x.flags.includes('errors-below-upheld')).map((r) => r.id), belowUpheldTruth: rates.filter((r) => r.t.belowUpheld).map((r) => r.id),
+    unreported: rates.filter((r) => r.x.errors === null).map((r) => r.id), unreportedHaveRate: count(rates, (r) => r.x.errors === null && r.x.errorPct !== null),
+    operators: opNames.length, operatorsRight: count(opNames, (k) => same([ops[k].errorPct, ops[k].appealPct, ops[k].decisions], [truth.rollups[k].errorPct, truth.rollups[k].appealPct, truth.rollups[k].decisions])),
+    naiveDiffers: count(opNames, (k) => ops[k] && ops[k].naiveErrorPct !== null && ops[k].errorPct !== null && ops[k].naiveErrorPct !== ops[k].errorPct),
+    rows: rates.map((r) => ({ id: r.id, decisions: r.x.decisions, errorPct: r.x.errorPct, appealPct: r.x.appealPct, upheldPct: r.x.upheldPct, flags: r.x.flags })),
+    operatorRows: opNames.map((k) => ({ operator: k, systems: ops[k].systems, decisions: ops[k].decisions, errorPct: ops[k].errorPct, naiveErrorPct: ops[k].naiveErrorPct, appealPct: ops[k].appealPct })),
+  };
+
+  // A4 — history: tamper-evidence and what the changes say
+  const ids = Object.keys(chains).sort();
+  const untouched = count(ids, (id) => verify(chains[id], anchorsOf(chains[id])).ok);
+  let tamperings = 0, caughtWithAnchors = 0, caughtAlone = 0, relinkedAlone = 0, relinkedTotal = 0;
+  const byKind = {};
+  for (const id of ids) for (const kind of KINDS) for (const pos of chains[id].keys()) {
+    const t = tamper(chains[id], kind, pos);
+    if (t === null) continue;
+    const withA = verify(t, anchorsOf(chains[id])).ok === false, alone = verify(t, []).ok === false;
+    tamperings += 1; caughtWithAnchors += withA ? 1 : 0; caughtAlone += alone ? 1 : 0;
+    if (kind.endsWith('-relink')) { relinkedTotal += 1; relinkedAlone += alone ? 1 : 0; }
+    byKind[kind] = byKind[kind] || { made: 0, caught: 0, caughtAlone: 0 };
+    byKind[kind].made += 1; byKind[kind].caught += withA ? 1 : 0; byKind[kind].caughtAlone += alone ? 1 : 0;
+  }
+  const fin = Object.fromEntries(ids.map((id) => [id, findings(chains[id]).map((f) => f.code)]));
+  const a4 = {
+    chains: ids.length, untouchedVerify: untouched, tamperings, caughtWithAnchors, caughtAlone, relinkedTotal, relinkedAlone, byKind,
+    findings: fin, findingsDetail: Object.fromEntries(ids.map((id) => [id, findings(chains[id])])),
+    changedFields: Object.fromEntries(ids.map((id) => [id, diff(chains[id][0].record, chains[id][chains[id].length - 1].record).length])),
+    heads: Object.fromEntries(ids.map((id) => [id, chains[id][chains[id].length - 1].hash])),
+  };
+
+  // A5 — the same thing in several places
+  const found = detect(records);
+  const key = (p) => `${p.kind}|${p.key}`;
+  const truthBriefs = truth.patterns.map(brief), foundBriefs = found.patterns.map(brief);
+  const r5 = rng(seed + 5);
+  const orders = Array.from({ length: 20 }, () => canon(detect(shuffle(records, r5))));
+  const extra = records.slice(0, 10).map((r, i) => ({ ...JSON.parse(JSON.stringify(r)), id: `EXTRA-${i}`, failureModes: [], savings: undefined, periods: [{ period: '2026-Q2', decisions: 1000, errors: 50, appealsLodged: 30, appealsUpheld: 3 }] }));
+  const grown = detect([...records, ...extra]);
+  // take one planted system's every signal away: the entry for that pattern must now be exactly the systems that remain
+  const demoted = truthBriefs.map((p) => {
+    const victim = p.systems[0], rest = p.systems.slice(1);
+    const d = detect(records.map((r) => (r.id === victim ? { ...r, failureModes: [], savings: undefined, periods: r.periods.map((x) => ({ ...x, errors: x.decisions })) } : r)));
+    return [...d.patterns, ...d.near].some((q) => same([key(q), q.systems], [key(p), rest]));
+  });
+  const twice = (({ patterns, duplicates }) => ({ patterns, duplicates }))(detect([...records, ...records]));
+  const a5 = {
+    planted: truthBriefs.length, found: foundBriefs.length, exact: count(truthBriefs, (p) => foundBriefs.some((q) => same(p, q))),
+    falsePatterns: foundBriefs.map(key).filter((k) => !truthBriefs.map(key).includes(k)).length,
+    nearPlanted: truth.near.length, nearExact: count(truth.near, (n) => found.near.some((m) => same([key(m), m.systems], [key(n), n.systems]))), nearFound: found.near.length,
+    orderInvariant: count(orders, (o) => o === canon(detect(records))), orders: orders.length,
+    duplicatesOnce: same(twice, { patterns: found.patterns, duplicates: records.length }),
+    keptWhenUnrelatedAdded: same(grown.patterns, found.patterns), demoted: count(demoted, Boolean), looserFinds: detect(records, { minSystems: 2 }).patterns.length,
+    patterns: found.patterns, near: found.near,
+  };
+
+  // A6 — never throws, invents nothing, says what it is
+  const r6 = rng(seed + 6);
+  let calls = 0, threw = 0;
+  const probe = (f) => { calls += 1; try { f(); } catch { threw += 1; } };
+  for (let i = 0; i < fuzz; i++) {
+    const g = garbage(r6), h = garbage(r6);
+    probe(() => validateRecord(g)); probe(() => checkSavings(g)); probe(() => portfolioSavings([g, h])); probe(() => systemRates(g)); probe(() => rollup([g, h], (x) => x.id));
+    probe(() => detect([g, h], h)); probe(() => append(g, h, g)); probe(() => verify(g, h)); probe(() => findings(g)); probe(() => diff(g, h)); probe(() => canon(g)); probe(() => percent(g, h)); probe(() => tamper(g, "edit", 0));
+  }
+  const zeroed = count(withheld, (x) => [x.s.netMinor, x.s.gapMinor, x.s.ratioBp].includes(0));
+  const a6 = {
+    calls, threw, records: records.length, syntheticLabelled: count(records, (r) => same([r.provenance.synthetic, r.name.endsWith('(synthetic)'), r.operator.body.endsWith('(synthetic)')], [true, true, true])),
+    missingFigures: withheld.length, missingAsZero: zeroed, fabricated: a2.invented,
+  };
+
+  return {
+    v: 'ai-public-interest-auditor-run/1', seed, synthetic: true, note: 'every body, system and figure in this run is invented; nothing is real government data',
+    cohortHash: sha(canon(records)), a1, a2, a3, a4, a5, a6,
+  };
+}
+
+const fingerprint = (run) => sha(canon(run));
+return { SEED, FUZZ, shuffle, makeRun, fingerprint };
+})();
+
+// src/claims.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const CLAIMS = (() => {
+// claims.mjs — this build's claims, each a verdict worked out from the recorded run and nothing else. A claim with no run behind
+// it is PENDING (pass: null): never passed, never failed, by default. The bars are written here and in CLAIMS.md BEFORE the run
+// is made, then frozen by the seal (node scripts/seal.mjs). A claim that fails stays on the page, failed.
+//
+//   CLAIMS                the claims, each with its bar in words and the test that rules on a run
+//   verdicts(run)         → [{ id, name, bar, pass, result }]
+//   receipts(run)         → the page's receipts: [{ was, now, label }], or [] while nothing is measured
+// Everything in the run is INVENTED: a synthetic cohort with planted answers (src/synth.mjs). Pure and total.
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const n = (o, k) => { const v = get(o, k); return Number.isSafeInteger(v) ? v : NaN; };
+const arr = (o, k) => { const v = get(o, k); return Array.isArray(v) ? v : []; };
+const has = (xs, x) => xs.includes(x);
+const sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+const CLAIMS = [
+  { id: 'A1', name: 'A record says what it must, and a bad one is named',
+    bar: 'all 18 invented systems are valid records with no problem found; each of the 25 planted defects makes a record invalid AND is named by its own code',
+    test: (run) => { const a = get(run, 'a1');
+      return { pass: n(a, 'systems') >= 18 && n(a, 'cleanValid') === n(a, 'systems') && n(a, 'problemsOnClean') === 0 && n(a, 'defects') >= 25 && n(a, 'defectsInvalid') === n(a, 'defects') && n(a, 'defectsNamed') === n(a, 'defects'),
+        result: `${n(a, 'cleanValid')} of ${n(a, 'systems')} clean records valid, ${n(a, 'problemsOnClean')} problems on them; ${n(a, 'defectsNamed')} of ${n(a, 'defects')} planted defects named by their own code` }; } },
+  { id: 'A2', name: 'The saving is worked out from the figures given, and nothing is invented',
+    bar: 'the status and the percentage of the promise delivered equal the planted answer for all 18 systems; for every promise with a missing, incomparable or invalid figure (at least 5) no net, gap or percentage is produced; at least one saving is flagged as costing more than it saved',
+    test: (run) => { const a = get(run, 'a2');
+      return { pass: n(a, 'systems') >= 18 && n(a, 'statusRight') === n(a, 'systems') && n(a, 'ratioRight') === n(a, 'systems') && n(a, 'withheld') >= 5 && n(a, 'invented') === 0 && arr(a, 'costExceeds').length >= 1,
+        result: `status right ${n(a, 'statusRight')} of ${n(a, 'systems')}, percentage right ${n(a, 'ratioRight')} of ${n(a, 'systems')}; ${n(a, 'invented')} figures invented across ${n(a, 'withheld')} systems with a figure missing or unusable; ${arr(a, 'costExceeds').length} saving costs more than it saved` }; } },
+  { id: 'A3', name: 'Error and appeal rates are pooled, and under-reporting is caught',
+    bar: 'every system\'s error, appeal and upheld rate equals the planted answer, worked out by exact integer arithmetic (18 of 18); the 3 systems whose reported errors are below the appeals overturned are flagged and no other; the system with errors not reported has no error rate; the 6 operator roll-ups equal the planted answer; and the mean of rates differs from the pooled rate for at least one operator, so the choice mattered',
+    test: (run) => { const a = get(run, 'a3'), flagged = arr(a, 'belowUpheld'), truth = arr(a, 'belowUpheldTruth');
+      return { pass: n(a, 'systems') >= 18 && n(a, 'rateRight') === n(a, 'systems') && truth.length >= 3 && sameList(flagged, truth) && arr(a, 'unreported').length >= 1 && n(a, 'unreportedHaveRate') === 0 && n(a, 'operators') >= 6 && n(a, 'operatorsRight') === n(a, 'operators') && n(a, 'naiveDiffers') >= 1,
+        result: `rates right ${n(a, 'rateRight')} of ${n(a, 'systems')}; under-reporting flagged ${flagged.length} (planted ${truth.length}); operators right ${n(a, 'operatorsRight')} of ${n(a, 'operators')}; a mean of rates would be wrong for ${n(a, 'naiveDiffers')}` }; } },
+  { id: 'A4', name: 'A record\'s past cannot be quietly rewritten, and what changed is said',
+    bar: 'every untouched history verifies; every tampering made (at least 50: edit, delete, insert and reorder, each naive and relinked, and cut-back) is caught when the auditor\'s published anchors are held; the changes planted in 3 histories are reported (a promise restated and the goalpost moved, a limitation dropped and a population that grew with no new evaluation, a special data category added) and the unchanged history reports nothing',
+    test: (run) => { const a = get(run, 'a4'), f = get(a, 'findings') || {};
+      const said = (id, ...codes) => codes.every((c) => has(arr(f, id), c));
+      return { pass: n(a, 'chains') >= 4 && n(a, 'untouchedVerify') === n(a, 'chains') && n(a, 'tamperings') >= 50 && n(a, 'caughtWithAnchors') === n(a, 'tamperings')
+        && said('SYN-07', 'promise-restated', 'goalpost-moved') && said('SYN-03', 'limitation-removed', 'population-grew-unevaluated') && said('SYN-05', 'data-category-added') && arr(f, 'SYN-01').length === 0,
+        result: `${n(a, 'untouchedVerify')} of ${n(a, 'chains')} untouched histories verify; ${n(a, 'caughtWithAnchors')} of ${n(a, 'tamperings')} tamperings caught with the anchors (without them ${n(a, 'caughtAlone')}: ${n(a, 'relinkedAlone')} of ${n(a, 'relinkedTotal')} relinked ones pass); planted changes reported: ${[said('SYN-07', 'promise-restated', 'goalpost-moved'), said('SYN-03', 'limitation-removed', 'population-grew-unevaluated'), said('SYN-05', 'data-category-added')].filter(Boolean).length} of 3` }; } },
+  { id: 'A5', name: 'The same failure in several places is found, and what is not shown is not claimed',
+    bar: 'all 5 planted cross-system patterns are found exactly (kind, key, systems, operators, shared supplier) and no other is; each of the 4 planted near-misses (two systems only, or one operator only) is listed as near and none is claimed; the answer is the same in 20 shuffles of the input, counts a system listed twice once, and survives 10 unrelated systems added; taking away one planted system from each pattern removes it (5 of 5); and a looser bar finds more patterns than the stated one, so the bar mattered',
+    test: (run) => { const a = get(run, 'a5');
+      return { pass: n(a, 'planted') >= 5 && n(a, 'exact') === n(a, 'planted') && n(a, 'found') === n(a, 'planted') && n(a, 'falsePatterns') === 0 && n(a, 'nearPlanted') >= 4 && n(a, 'nearExact') === n(a, 'nearPlanted') && n(a, 'nearFound') === n(a, 'nearPlanted')
+        && n(a, 'orders') >= 20 && n(a, 'orderInvariant') === n(a, 'orders') && get(a, 'duplicatesOnce') === true && get(a, 'keptWhenUnrelatedAdded') === true && n(a, 'demoted') === n(a, 'planted') && n(a, 'looserFinds') > n(a, 'found'),
+        result: `${n(a, 'exact')} of ${n(a, 'planted')} planted patterns found exactly, ${n(a, 'falsePatterns')} false; near-misses listed ${n(a, 'nearExact')} of ${n(a, 'nearPlanted')}; order-proof ${n(a, 'orderInvariant')} of ${n(a, 'orders')}; removal test ${n(a, 'demoted')} of ${n(a, 'planted')}; a looser bar finds ${n(a, 'looserFinds')} (stated bar ${n(a, 'found')})` }; } },
+  { id: 'A6', name: 'It never throws, says it is invented, and puts no blank down as zero',
+    bar: 'at least 30,000 calls across 13 entry points with hostile and malformed input throw nothing (0); all 18 systems carry the synthetic label in the record and in the names; no missing figure becomes zero and none is invented',
+    test: (run) => { const a = get(run, 'a6');
+      return { pass: n(a, 'calls') >= 30000 && n(a, 'threw') === 0 && n(a, 'records') >= 18 && n(a, 'syntheticLabelled') === n(a, 'records') && n(a, 'missingAsZero') === 0 && n(a, 'fabricated') === 0,
+        result: `${n(a, 'threw')} throws in ${n(a, 'calls')} hostile calls; ${n(a, 'syntheticLabelled')} of ${n(a, 'records')} systems labelled synthetic; ${n(a, 'missingAsZero')} blanks put down as zero, ${n(a, 'fabricated')} figures invented` }; } },
+];
+
+const whole = (run) => ['a1', 'a2', 'a3', 'a4', 'a5', 'a6'].every((k) => get(run, k) !== null && typeof get(run, k) === 'object') && get(run, 'synthetic') === true;
+
+function verdicts(run) {
+  return CLAIMS.map((c) => {
+    const r = whole(run) ? c.test(run) : { pass: null, result: 'the run has not been made' };
+    return { id: c.id, name: c.name, bar: c.bar, pass: r.pass, result: r.result };
+  });
+}
+
+// money in pounds, for people: 2787725000 minor units → £27.9m
+const pounds = (minor) => {
+  if (!Number.isSafeInteger(minor)) return 'not known';
+  const p = minor / 100;
+  return Math.abs(p) >= 1e6 ? `£${(p / 1e6).toFixed(1)}m` : Math.abs(p) >= 1e3 ? `£${(p / 1e3).toFixed(0)}k` : `£${p.toFixed(0)}`;
+};
+
+function receipts(run) {
+  if (!whole(run)) return [];
+  const g = get(get(get(run, 'a2'), 'portfolio'), 'GBP'), a4 = get(run, 'a4'), a5 = get(run, 'a5'), a1 = get(run, 'a1'), a2 = get(run, 'a2');
+  const out = [];
+  if (g) out.push({ was: pounds(get(g, 'promisedMeasuredMinor')), now: pounds(get(g, 'netDeliveredMinor')), label: `promised, then delivered, across the ${n(g, 'measured')} of ${n(a2, 'systems')} invented systems that measured it` });
+  if (g) out.push({ was: String(n(g, 'unmeasured')), now: pounds(get(g, 'promisedUnmeasuredMinor')), label: 'promises nobody measured, then the savings those promises stand for' });
+  out.push({ was: String(n(a4, 'caughtAlone')), now: String(n(a4, 'caughtWithAnchors')), label: `of ${n(a4, 'tamperings')} rewrites of a record's past caught: a chain alone, then with the auditor's anchors` });
+  out.push({ was: '0', now: String(n(a5, 'exact')), label: `cross-system patterns across ${n(a1, 'systems')} invented systems, ${n(a5, 'falsePatterns')} false` });
+  return out;
+}
+return { CLAIMS, verdicts, pounds, receipts };
+})();
+
+// app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
+// Every verdict it writes is worked out here from the recorded run (data/run.json) by src/claims.mjs. Every control runs the
+// same kernels the sealed run used, on the invented cohort or on a record you paste. Nothing you paste leaves your device.
+// With no run on file, a claim says "sealing now". EVERY body, system and figure here is invented.
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const getJSON = async (p) => { try { const r = await fetch(p, { cache: 'no-cache' }); return r.ok ? await r.json() : null; } catch { return null; } };
+const SEALING = '<span class="tag gd">sealing now</span>';
+const S = { run: null, gates: null, crystal: null, cohort: null };
+const bind = (key, text) => { for (const e of document.querySelectorAll(`[data-bind="${key}"]`)) e.textContent = text; };
+const tick = (ok) => (ok ? '✓' : '✗');
+const num = (x) => (Number.isFinite(x) ? Number(x).toLocaleString('en-GB') : 'not known');
+const pc = (x) => (x === null || x === undefined ? 'not reported' : `${x}%`);
+const POUNDS = (m) => CLAIMS.pounds(m);
+
+// the words for the codes, so nobody has to read a code
+const STATUS = {
+  MET: 'the measured saving reaches the promise', SHORT: 'the measured saving is below the promise', UNMEASURED: 'the promise has no measured figure behind it',
+  'COST-MISSING': 'the promise is net of running cost and the running cost is not on the record', INCOMPARABLE: 'promised and measured in different units: not converted',
+  'NO-PROMISE': 'no savings promise on the record', INVALID: 'the figures on the record cannot be used',
+};
+const GAP = {
+  'no-independent-evaluation': 'no evaluation by anyone but the operator', 'no-evaluation': 'no evaluation at all', 'no-appeal-statistics': 'no appeal figures', 'errors-not-reported': 'errors not reported for some period',
+  'savings-unmeasured': 'the promised saving was never measured', 'no-savings-promise': 'no savings promise on record', 'no-limitations-declared': 'no limitations declared', 'population-size-unknown': 'the size of the affected population is not stated', 'no-human-review': 'no human review of its decisions',
+};
+const FLAG = { 'errors-below-upheld': 'reported errors are fewer than the appeals that were overturned', 'no-appeals-lodged': 'not one appeal in the whole period', 'low-volume': 'few decisions: the rates are unsteady', 'self-measured': 'the saving was measured by the operator itself', 'cost-exceeds-saving': 'it costs more to run than it saved' };
+const FINDING = { 'promise-restated': 'the promise was changed after the fact', 'goalpost-moved': 'the promise was short, was lowered, and the same measurement now meets it', 'limitation-removed': 'a declared limitation was dropped with nothing new tested', 'evaluation-removed': 'an evaluation was removed', 'population-grew-unevaluated': 'the people affected grew by a fifth or more with nothing new tested', 'data-category-added': 'it now reads more kinds of personal data' };
+const KINDWORD = { 'failure-mode': 'the same failure', 'promise-short': 'the same unkept promise', 'promise-unmeasured': 'a promise never measured', 'errors-below-upheld': 'errors reported below what appeals overturned' };
+const KINDNAME = { edit: 'edit one word', 'edit-relink': 'edit one word and redo every hash', delete: 'delete a version', 'delete-relink': 'delete a version and redo every hash', insert: 'slip a version in', 'insert-relink': 'slip a version in and redo every hash', reorder: 'swap two versions', 'reorder-relink': 'swap two versions and redo every hash', truncate: 'cut the history back' };
+
+function cohort() { if (!S.cohort) S.cohort = SYNTH.makeCohort(RUN.SEED); return S.cohort; }
+const byId = (id) => cohort().records.find((r) => r.id === id);
+
+function render() {
+  const v = CLAIMS.verdicts(S.run), rc = CLAIMS.receipts(S.run), a4 = S.run && S.run.a4;
+  $('receipts').innerHTML = rc.length
+    ? rc.map((r, i) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="data/run.json">receipt ${i + 1}: the recorded run ↗</a></div>`).join('')
+    : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>`;
+  $('claimStack').innerHTML = v.map((x) => `<div class="srow ${x.pass === false ? 'red' : x.pass === null ? 'gold' : ''}"><div class="d">${x.id}</div><div class="nm"><b>${esc(x.name)}</b><span>${esc(x.result)}</span>${x.pass === true ? '<span class="tag cy">pass</span>' : x.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}${x.id === 'A4' && a4 && a4.caughtAlone < a4.tamperings ? `<span class="tag rd">a chain alone misses ${a4.tamperings - a4.caughtAlone} of ${a4.tamperings}: it needs the anchors</span>` : ''}<details class="bar"><summary>The pass mark, fixed before the run</summary><span>${esc(x.bar)}</span></details></div></div>`).join('');
+  const n = (p) => v.filter((x) => x.pass === p).length;
+  $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · judged here from the recorded run · point at a face` : 'Sealing now · the gold faces are its claims';
+  if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (v[i] ? (v[i].pass === true ? 1 : v[i].pass === false ? 3 : 2) : 0)));
+  const g = S.gates;
+  bind('gateKilled', g ? String(g.killed) : '0'); bind('gateTotal', g ? String(g.total) : '0'); bind('gateFiles', g ? String(Object.keys(g.files).length) : '0');
+  const a = S.run && S.run.a2 && S.run.a2.portfolio && S.run.a2.portfolio.GBP;
+  bind('promisedM', a ? POUNDS(a.promisedMeasuredMinor) : 'not measured'); bind('deliveredM', a ? POUNDS(a.netDeliveredMinor) : 'not measured'); bind('unmeasuredM', a ? POUNDS(a.promisedUnmeasuredMinor) : 'not measured');
+  bind('ratioPct', a && a.ratioBp !== null ? `${(a.ratioBp / 100).toFixed(1)}%` : 'not measured'); bind('unmeasuredN', a ? String(a.unmeasured) : 'not measured'); bind('measuredN', a ? String(a.measured) : 'not measured');
+  trace();
+}
+
+// ---- the traced run: the real run, written out as the pages that explain it ----
+function trace() {
+  const run = S.run;
+  if (!run) { $('traceBox').innerHTML = 'The traced run appears when the sealed run is on file. Sealing now.'; $('traceDiagram').innerHTML = 'Sealing now.'; return; }
+  const p = run.a5.patterns, fm = p.find((x) => x.kind === 'failure-mode' && x.key === 'missing-data-default-deny'), sv = p.find((x) => x.kind === 'promise-short'), ub = p.find((x) => x.kind === 'promise-unmeasured');
+  const f7 = run.a4.findingsDetail['SYN-07'] || [], sav = (id) => run.a2.rows.find((r) => r.id === id);
+  const who = (ids) => ids.map((i) => `<b>${esc(i)}</b>`).join(', ');
+  const lines = [];
+  lines.push(`<li><b>Step 1, the records.</b> ${run.a1.cleanValid} of ${run.a1.systems} invented systems are valid public records. Together they are silent on ${Object.values(run.a1.gapTally).reduce((a, b) => a + b, 0)} things a reader would want to know, such as ${run.a1.gapTally['no-independent-evaluation']} systems nobody but the operator has tested.</li>`);
+  lines.push(`<li><b>Step 2, the promises.</b> Of ${run.a2.systems} systems, ${run.a2.byStatus.MET} met their saving, ${run.a2.byStatus.SHORT} fell short, ${run.a2.byStatus.UNMEASURED + run.a2.byStatus['COST-MISSING']} were never measured, ${run.a2.byStatus.INCOMPARABLE} was in the wrong currency to compare and ${run.a2.byStatus['NO-PROMISE']} made no promise. The auditor produced no figure for the ${run.a2.withheld} it could not work out.</li>`);
+  if (sv) lines.push(`<li><b>Step 3, the shortfall.</b> ${who(sv.systems)} each promised a saving and each fell short, at ${sv.operators.length} different bodies. ${esc(sv.systems[0])} delivered ${sav(sv.systems[0]).ratioBp === null ? 'an unknown share' : `${(sav(sv.systems[0]).ratioBp / 100).toFixed(1)}%`} of what was promised.</li>`);
+  if (fm) lines.push(`<li><b>Step 4, the shared failure.</b> ${who(fm.systems)} each admit, in their own records, the same failure: <code>${esc(fm.key)}</code>. They are run by ${fm.operators.length} separate bodies in ${fm.domains.map(esc).join(', ')}. No single record shows it. Read together, they do.</li>`);
+  if (f7.length) lines.push(`<li><b>Step 5, the moved goalpost.</b> <b>SYN-07</b> has two versions. Between them: ${f7.map((f) => esc(FINDING[f.code] || f.code)).join('; and ')}. The history chain made it visible and ${run.a4.caughtWithAnchors} of ${run.a4.tamperings} attempts to rewrite it quietly were caught.</li>`);
+  if (ub) lines.push(`<li><b>Step 6, what was claimed and what was not.</b> ${run.a5.found} patterns were reported. ${run.a5.near.length} others were seen and <i>not</i> claimed: ${run.a5.near.map((x) => `<code>${esc(x.key)}</code> (${esc(x.why)})`).join('; ')}.</li>`);
+  $('traceBox').innerHTML = `<ol class="steps">${lines.join('')}</ol>`;
+  if (fm) {
+    const ops = fm.systems.map((id) => ({ id, rec: byId(id) }));
+    const W = 880, H = 250, cx = 700, cy = 125;
+    const rows = ops.map((o, i) => { const y = 40 + i * 80; return `<g><rect x="30" y="${y}" width="300" height="56" rx="10" fill="#06111b" stroke="#1a2c3f"/><text x="46" y="${y + 24}" fill="#c9d6e2">${esc(o.id)} · ${esc(o.rec.domain)}</text><text x="46" y="${y + 43}" fill="#7d93a8">${esc(o.rec.operator.body.replace(' (synthetic)', ''))}</text><path d="M330 ${y + 28} C 480 ${y + 28} 520 ${cy} ${cx - 90} ${cy}" stroke="#ff6b6b" fill="none" stroke-width="1.6"/></g>`; }).join('');
+    $('traceDiagram').innerHTML = `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="Three invented systems at three different bodies each name the same failure, missing data leading to an automatic refusal, and the auditor joins them."><g font-family="JetBrains Mono, monospace" font-size="12">${rows}<g><rect x="${cx - 90}" y="${cy - 36}" width="260" height="72" rx="10" fill="#06111b" stroke="#ff6b6b"/><text x="${cx - 74}" y="${cy - 8}" fill="#ff6b6b">same failure, ${fm.systems.length} systems</text><text x="${cx - 74}" y="${cy + 14}" fill="#c9d6e2">${esc(fm.key)}</text></g></g></svg>`;
+  } else $('traceDiagram').innerHTML = 'Sealing now.';
+}
+
+// ---- the register: one record, in words ----
+function card(rec) {
+  const v = RECORD.validateRecord(rec), sv = SAVINGS.checkSavings(rec), r = RATES.systemRates(rec), L = [];
+  if (!v.ok) { L.push('NOT A VALID RECORD. What is wrong:'); for (const p of v.problems) L.push(`  ✗ ${p.code} (${p.path || 'whole record'})`); }
+  const at = (x, k) => (x && x[k] !== undefined ? x[k] : null);
+  if (v.ok || rec && typeof rec === 'object') {
+    L.push(`${at(rec, 'id') ?? '(no id)'} · ${at(rec, 'name') ?? '(no name)'}`);
+    L.push(`Used for: ${at(rec, 'purpose') ?? 'not stated'}`);
+    const op = at(rec, 'operator') || {}; L.push(`Run by: ${op.body ?? 'not stated'}${op.department ? `, ${op.department}` : ''}${at(rec, 'supplier') ? ` · supplied by ${rec.supplier}` : ''}`);
+    const pop = at(rec, 'population') || {}; L.push(`Affects: ${pop.size == null ? 'a population of unstated size' : `${num(pop.size)} people`}${pop.description ? ` (${pop.description})` : ''}${Array.isArray(pop.groups) && pop.groups.length ? `; groups: ${pop.groups.join(', ')}` : ''}`);
+    L.push(`Data it reads: ${Array.isArray(rec.dataCategories) ? rec.dataCategories.join(', ') : 'not stated'}`);
+    L.push(`It admits it cannot: ${Array.isArray(rec.limitations) && rec.limitations.length ? rec.limitations.join(' · ') : 'nothing declared'}`);
+    const ev = Array.isArray(rec.evaluations) ? rec.evaluations : []; L.push(`Tested: ${ev.length ? ev.map((e) => `${e.metric} ${e.value} (${e.by}, ${e.date})`).join(' · ') : 'no evaluation on record'}`);
+    L.push(`Decisions: ${num(r.decisions)} over ${r.n} periods · errors reported ${pc(r.errorPct)} · appealed ${pc(r.appealPct)} · appeals upheld ${pc(r.upheldPct)}`);
+    for (const f of r.flags) L.push(`  ⚑ ${FLAG[f] || f}`);
+    const s = rec.savings && rec.savings.promise;
+    L.push(`Saving promised: ${s ? `${POUNDS(s.amountMinor)} (${s.basis}, ${s.period}), made ${s.madeOn}` : 'none on record'}`);
+    L.push(`Saving check: ${sv.status}${sv.ratioBp !== null ? ` · delivered ${(sv.ratioBp / 100).toFixed(1)}% of the promise${sv.gapMinor > 0 ? `, ${POUNDS(sv.gapMinor)} short` : ''}` : ''} — ${STATUS[sv.status] || sv.why}`);
+    for (const f of sv.flags) L.push(`  ⚑ ${FLAG[f] || f}`);
+    const fm = Array.isArray(rec.failureModes) ? rec.failureModes : []; if (fm.length) L.push(`Failures on record: ${fm.map((f) => `${f.tag} (${f.evidence})`).join(' · ')}`);
+    if (v.ok) { L.push(`Silent about: ${v.gaps.length ? v.gaps.map((g) => GAP[g.code] || g.code).join(' · ') : 'nothing a valid record must say'}`); L.push(`Parts of the record filled: ${v.filled} of ${v.total}`); }
+  }
+  return L.join('\n');
+}
+function showSystem() { const id = $('sysPick').value, rec = byId(id); const ch = cohort().chains[id]; $('sysOut').textContent = card(rec) + (ch ? `\nHistory: ${ch.length} versions, ${HISTORY.verify(ch, HISTORY.anchorsOf(ch)).ok ? 'chain intact against the published anchors' : 'CHAIN BROKEN'}${HISTORY.findings(ch).length ? `\n${HISTORY.findings(ch).map((f) => `  ⚑ version ${f.n}: ${FINDING[f.code] || f.code}`).join('\n')}` : ''}` : '\nHistory: one version on file'); }
+function listAll() {
+  const rows = cohort().records.map((r) => { const s = SAVINGS.checkSavings(r), x = RATES.systemRates(r); const cls = s.status === 'MET' ? 'cy' : s.status === 'SHORT' ? 'rd' : 'gd'; return `<tr><td>${esc(r.id)}</td><td>${esc(r.name.replace(' (synthetic)', ''))}</td><td>${esc(r.operator.body.replace(' (synthetic)', ''))}</td><td><span class="tag ${cls}">${esc(s.status)}</span>${s.ratioBp !== null ? ` ${(s.ratioBp / 100).toFixed(0)}%` : ''}</td><td>${esc(pc(x.errorPct))}</td><td>${esc(pc(x.appealPct))}</td></tr>`; }).join('');
+  $('regTable').innerHTML = `<table><tr><th>Id</th><th>System (invented)</th><th>Run by (invented)</th><th>Promise kept?</th><th>Errors</th><th>Appealed</th></tr>${rows}</table>`;
+}
+
+// ---- across systems ----
+function across() {
+  const d = PATTERNS.detect(cohort().records), L = [];
+  L.push(`${d.considered} systems read. A pattern needs the same thing in at least ${PATTERNS.DEFAULTS.minSystems} systems run by at least ${PATTERNS.DEFAULTS.minOperators} different bodies.`, '');
+  d.patterns.forEach((p, i) => {
+    L.push(`${i + 1}. ${KINDWORD[p.kind]}: ${p.key}`);
+    L.push(`   systems: ${p.systems.join(', ')}`); L.push(`   bodies: ${p.operators.map((o) => o.replace(' (synthetic)', '')).join(' · ')}`); L.push(`   fields: ${p.domains.join(', ')}`);
+    L.push(`   ${p.sharedSupplier ? `ONE supplier is behind every one of them: ${p.sharedSupplier}` : p.suppliers.length > 1 ? `${p.suppliers.length} different suppliers: the cause is not one vendor` : 'supplier not named on every record'}`);
+    L.push(`   people affected: ${num(p.populationKnown)} counted${p.populationUnknown ? `, ${p.populationUnknown} systems state no size` : ''}${p.groupsInCommon.length ? `; in every system: ${p.groupsInCommon.join(', ')}` : ''}${p.special ? '; touches special-category data' : ''}`, '');
+  });
+  L.push('Seen, and NOT claimed as a pattern:'); for (const n of d.near) L.push(`   ${n.key}: ${n.systems.join(', ')}: ${n.why}`);
+  $('acrossOut').textContent = L.join('\n');
+}
+
+// ---- rewrite a record's past ----
+function rewrite() {
+  const id = $('chainPick').value, kind = $('tamperKind').value, ch = cohort().chains[id], t = TAMPER.tamper(ch, kind, Number($('tamperPos').value) || 0);
+  if (!t) { $('tamperOut').textContent = `That cannot be done to ${id} at that place (the history has ${ch.length} versions, and adding a version at the end is not tampering). Try another place.`; return; }
+  const alone = HISTORY.verify(t, []), held = HISTORY.verify(t, HISTORY.anchorsOf(ch));
+  $('tamperOut').textContent = [`${id}: ${KINDNAME[kind]}, at version ${(Number($('tamperPos').value) || 0) + 1}.`, '', `Checked by the chain alone:      ${alone.ok ? '✓ passes. The rewrite is NOT seen.' : `✗ caught at version ${alone.brokenAt}: ${alone.why}`}`, `Checked against the anchors the auditor published: ${held.ok ? '✓ passes: not seen' : `✗ caught at version ${held.brokenAt}: ${held.why}`}`, '', alone.ok && !held.ok ? 'This is why the auditor publishes the hash of every version as it is accepted.' : held.ok ? 'This should never print.' : 'Even the chain alone saw this one.'].join('\n');
+}
+
+// ---- audit a record of your own ----
+const TEMPLATE = () => JSON.stringify(byId('SYN-04'), null, 1);
+function auditOwn() {
+  let rec;
+  try { rec = JSON.parse($('ownRec').value); } catch (e) { $('ownOut').textContent = 'That is not valid JSON, so it cannot be a record. Press "Load a sample record" to see the shape.'; return; }
+  const v = RECORD.validateRecord(rec);
+  $('ownOut').textContent = `${v.ok ? '✓ a valid record' : '✗ not a valid record'} · ${v.filled} of ${v.total} parts filled\n\n${card(rec)}`;
+}
+
+// ---- make every number again ----
+function remake() {
+  $('deriveOut').textContent = 'Making the whole run again from the seed in this tab (about 5 seconds)…';
+  setTimeout(() => {
+    try {
+      const t = Date.now(), run = RUN.makeRun(RUN.SEED, RUN.FUZZ), v = CLAIMS.verdicts(run), was = S.run;
+      const same = was && ['a1', 'a2', 'a3', 'a4', 'a5', 'a6'].every((k) => HASH.canon(was[k]) === HASH.canon(run[k])) && was.cohortHash === run.cohortHash;
+      $('deriveOut').textContent = `Made again in ${((Date.now() - t) / 1000).toFixed(1)} s, with no model and no network.\n${v.map((x) => `${x.id} ${x.pass ? '✓ pass' : '✗ FAIL'}  ${x.result}`).join('\n')}\n\nSame as the recorded run on file: ${was ? (same ? '✓ yes, every number' : '✗ NO') : 'no recorded run on file'}\nFingerprint of the invented cohort: ${run.cohortHash.slice(0, 16)}…`;
+    } catch (e) { $('deriveOut').textContent = 'The run could not be made here: ' + (e && e.message); }
+  }, 30);
+}
+function rejudge() {
+  const again = CLAIMS.verdicts(S.run);
+  $('rejudgeOut').innerHTML = S.run ? `<span class="pass">Judged again here.</span> ${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'pending'}`).join(', ')}` : 'There is no recorded run yet: every claim is pending.';
+}
+// ---- the buyer's own saving ----
+function calc() {
+  const n = (id) => { const v = $(id).value.trim(); return v === '' ? null : Math.round(Number(v) * 100); };
+  const promised = n('cPromised'), measured = n('cMeasured'), cost = n('cCost');
+  const rec = { savings: { promise: { amountMinor: promised, currency: 'GBP', period: 'annual', basis: $('cBasis').value, madeOn: '2020-01-01', source: 'typed here' }, actual: measured === null ? null : { amountMinor: measured, runningCostMinor: cost, measuredBy: 'operator', asOf: '2030-01-01', currency: 'GBP', period: 'annual' } } };
+  const s = SAVINGS.checkSavings(rec);
+  $('calcOut').textContent = `${s.status}: ${STATUS[s.status] || s.why}\n${s.ratioBp !== null ? `Delivered ${(s.ratioBp / 100).toFixed(1)}% of the promise. ${s.gapMinor > 0 ? `${POUNDS(s.gapMinor)} short a year.` : s.gapMinor < 0 ? `${POUNDS(-s.gapMinor)} ahead a year.` : 'Exactly on the promise.'}` : 'No percentage: the figures needed are not all there, and none is guessed.'}${s.flags.length ? '\n' + s.flags.map((f) => FLAG[f]).join('\n') : ''}`;
+}
+
+const ready = (async () => {
+  const published = await getJSON('data/published.json');
+  S.run = published && published.run ? await getJSON('data/run.json') : null;   // asked for only when it is on file
+  S.gates = await getJSON('data/gates.json');
+  const ids = cohort().records.map((r) => r.id);
+  $('sysPick').innerHTML = cohort().records.map((r) => `<option value="${esc(r.id)}">${esc(r.id)} · ${esc(r.name.replace(' (synthetic)', ''))}</option>`).join('');
+  $('chainPick').innerHTML = Object.keys(cohort().chains).map((id) => `<option value="${esc(id)}">${esc(id)} (${cohort().chains[id].length} versions)</option>`).join('');
+  $('tamperKind').innerHTML = TAMPER.KINDS.map((k) => `<option value="${k}">${esc(KINDNAME[k])}</option>`).join('');
+  render();
+  $('rejudge').addEventListener('click', rejudge);
+  $('showSys').addEventListener('click', showSystem); $('sysPick').addEventListener('change', showSystem); $('listAll').addEventListener('click', listAll);
+  $('findPatterns').addEventListener('click', across); $('doTamper').addEventListener('click', rewrite);
+  $('loadOwn').addEventListener('click', () => { $('ownRec').value = TEMPLATE(); $('ownOut').textContent = 'A sample record is loaded. Change a figure, blank a field, then press "Audit this record".'; });
+  $('auditOwn').addEventListener('click', auditOwn); $('remake').addEventListener('click', remake); $('calcGo').addEventListener('click', calc);
+  void ids;
+  S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
+  if (S.crystal) { render(); S.crystal.onHover((i) => { const v = CLAIMS.verdicts(S.run)[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
+  HOUSE.reveal(document); HOUSE.light(document);
+})();
+window.__build = { ready, S, render, rejudge, card, across, rewrite, auditOwn, calc, remake, listAll, showSystem };
+</script>
+</body>
+</html>

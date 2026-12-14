@@ -1,0 +1,386 @@
+{
+  "genome": "1",
+  "name": "ai-public-interest-auditor",
+  "kind": "repo",
+  "purpose": "An independent public record for every AI system that decides things about people in public services, and a check that its promised savings were real. Built from the house standard: its claims are registered before the run, its page re-derives every number, and a failed claim stays on the page.",
+  "lane": {
+    "id": "ai-public-interest-auditor-claims",
+    "accepts": "a recorded run of the sealed cohort: the six result blocks a1 to a6 (records, savings, rates, history, patterns, nothing-thrown)",
+    "refuses": "anything that is not a run of the invented cohort"
+  },
+  "interface": {
+    "in": "{\"v\":\"ai-public-interest-auditor-run/1\",\"seed\":20261213,\"synthetic\":true,\"note\":\"every body, system and figure in this run is invented; nothing is real government data\",\"cohortHash\":\"34e0a0ca3482a841ec0698dac5beecc530d4444f31548fcbd8ec875f05545260\",\"a1\":{\"systems\":18,\"cleanValid\":18,\"problemsOnClean\":0,\"defects\":25,\"defectsInvalid\":25,\"defectsNamed\":25,\"missedDefects\":[],\"gapTally\":{\"errors-not-reported\":1,\"no-evaluation\":1,\"no-human-review\":1,\"no-independent-evaluation\":7,\"no-savings-promise\":1,\"savings-unmeasured\":4},\"sectionsFilled\":138,\"sectionsTotal\":144},\"a2\":{\"systems\":18,\"statusRight\":18,\"ratioRight\":18,\"withheld\":7,\"invented\":0,\"selfMeasured\":5,\"costExceeds\":[\"SYN-17\"],\"unverifiable\":5,\"byStatus\":{\"NO-PROMISE\":1,\"INVALID\":0,\"UNMEASURED\":4,\"COST-MISSING\":1,\"INCOMPARABLE\":1,\"MET\":7,\"SHORT\":4}},\"a3\":{\"systems\":18,\"rateRight\":18,\"belowUpheld\":[\"SYN-02\",\"SYN-09\",\"SYN-18\"],\"belowUpheldTruth\":[\"SYN-02\",\"SYN-09\",\"SYN-18\"],\"unreported\":[\"SYN-12\"],\"unreportedHaveRate\":0,\"operators\":6,\"operatorsRight\":6,\"naiveDiffers\":5},\"a4\":{\"chains\":4,\"untouchedVerify\":4,\"tamperings\":57,\"caughtWithAnchors\":57,\"caughtAlone\":22,\"relinkedTotal\":26,\"relinkedAlone\":0,\"findings\":{\"SYN-01\":[],\"SYN-03\":[\"limitation-removed\",\"population-grew-unevaluated\"],\"SYN-05\":[\"data-category-added\"],\"SYN-07\":[\"promise-restated\",\"goalpost-moved\"]}},\"a5\":{\"planted\":5,\"found\":5,\"exact\":5,\"falsePatterns\":0,\"nearPlanted\":4,\"nearExact\":4,\"nearFound\":4,\"orderInvariant\":20,\"orders\":20,\"duplicatesOnce\":true,\"keptWhenUnrelatedAdded\":true,\"demoted\":5,\"looserFinds\":8},\"a6\":{\"calls\":39000,\"threw\":0,\"records\":18,\"syntheticLabelled\":18,\"missingFigures\":7,\"missingAsZero\":0,\"fabricated\":0}}",
+    "out": "verified when every claim passes on the run; unverified when any fails; refused when what is given is not a run"
+  },
+  "judge": {
+    "what": "a run is verified only when every pre-registered claim passes on it",
+    "run": "node genome/judge.mjs",
+    "cases": {
+      "good": {
+        "v": "ai-public-interest-auditor-run/1",
+        "seed": 20261213,
+        "synthetic": true,
+        "note": "every body, system and figure in this run is invented; nothing is real government data",
+        "cohortHash": "34e0a0ca3482a841ec0698dac5beecc530d4444f31548fcbd8ec875f05545260",
+        "a1": {
+          "systems": 18,
+          "cleanValid": 18,
+          "problemsOnClean": 0,
+          "defects": 25,
+          "defectsInvalid": 25,
+          "defectsNamed": 25,
+          "missedDefects": [],
+          "gapTally": {
+            "errors-not-reported": 1,
+            "no-evaluation": 1,
+            "no-human-review": 1,
+            "no-independent-evaluation": 7,
+            "no-savings-promise": 1,
+            "savings-unmeasured": 4
+          },
+          "sectionsFilled": 138,
+          "sectionsTotal": 144
+        },
+        "a2": {
+          "systems": 18,
+          "statusRight": 18,
+          "ratioRight": 18,
+          "withheld": 7,
+          "invented": 0,
+          "selfMeasured": 5,
+          "costExceeds": [
+            "SYN-17"
+          ],
+          "unverifiable": 5,
+          "byStatus": {
+            "NO-PROMISE": 1,
+            "INVALID": 0,
+            "UNMEASURED": 4,
+            "COST-MISSING": 1,
+            "INCOMPARABLE": 1,
+            "MET": 7,
+            "SHORT": 4
+          }
+        },
+        "a3": {
+          "systems": 18,
+          "rateRight": 18,
+          "belowUpheld": [
+            "SYN-02",
+            "SYN-09",
+            "SYN-18"
+          ],
+          "belowUpheldTruth": [
+            "SYN-02",
+            "SYN-09",
+            "SYN-18"
+          ],
+          "unreported": [
+            "SYN-12"
+          ],
+          "unreportedHaveRate": 0,
+          "operators": 6,
+          "operatorsRight": 6,
+          "naiveDiffers": 5
+        },
+        "a4": {
+          "chains": 4,
+          "untouchedVerify": 4,
+          "tamperings": 57,
+          "caughtWithAnchors": 57,
+          "caughtAlone": 22,
+          "relinkedTotal": 26,
+          "relinkedAlone": 0,
+          "findings": {
+            "SYN-01": [],
+            "SYN-03": [
+              "limitation-removed",
+              "population-grew-unevaluated"
+            ],
+            "SYN-05": [
+              "data-category-added"
+            ],
+            "SYN-07": [
+              "promise-restated",
+              "goalpost-moved"
+            ]
+          }
+        },
+        "a5": {
+          "planted": 5,
+          "found": 5,
+          "exact": 5,
+          "falsePatterns": 0,
+          "nearPlanted": 4,
+          "nearExact": 4,
+          "nearFound": 4,
+          "orderInvariant": 20,
+          "orders": 20,
+          "duplicatesOnce": true,
+          "keptWhenUnrelatedAdded": true,
+          "demoted": 5,
+          "looserFinds": 8
+        },
+        "a6": {
+          "calls": 39000,
+          "threw": 0,
+          "records": 18,
+          "syntheticLabelled": 18,
+          "missingFigures": 7,
+          "missingAsZero": 0,
+          "fabricated": 0
+        }
+      },
+      "bad": {
+        "v": "ai-public-interest-auditor-run/1",
+        "seed": 20261213,
+        "synthetic": true,
+        "note": "every body, system and figure in this run is invented; nothing is real government data",
+        "cohortHash": "34e0a0ca3482a841ec0698dac5beecc530d4444f31548fcbd8ec875f05545260",
+        "a1": {
+          "systems": 18,
+          "cleanValid": 18,
+          "problemsOnClean": 0,
+          "defects": 25,
+          "defectsInvalid": 25,
+          "defectsNamed": 25,
+          "missedDefects": [],
+          "gapTally": {
+            "errors-not-reported": 1,
+            "no-evaluation": 1,
+            "no-human-review": 1,
+            "no-independent-evaluation": 7,
+            "no-savings-promise": 1,
+            "savings-unmeasured": 4
+          },
+          "sectionsFilled": 138,
+          "sectionsTotal": 144
+        },
+        "a2": {
+          "systems": 18,
+          "statusRight": 18,
+          "ratioRight": 18,
+          "withheld": 7,
+          "invented": 0,
+          "selfMeasured": 5,
+          "costExceeds": [
+            "SYN-17"
+          ],
+          "unverifiable": 5,
+          "byStatus": {
+            "NO-PROMISE": 1,
+            "INVALID": 0,
+            "UNMEASURED": 4,
+            "COST-MISSING": 1,
+            "INCOMPARABLE": 1,
+            "MET": 7,
+            "SHORT": 4
+          }
+        },
+        "a3": {
+          "systems": 18,
+          "rateRight": 18,
+          "belowUpheld": [
+            "SYN-02",
+            "SYN-09",
+            "SYN-18"
+          ],
+          "belowUpheldTruth": [
+            "SYN-02",
+            "SYN-09",
+            "SYN-18"
+          ],
+          "unreported": [
+            "SYN-12"
+          ],
+          "unreportedHaveRate": 0,
+          "operators": 6,
+          "operatorsRight": 6,
+          "naiveDiffers": 5
+        },
+        "a4": {
+          "chains": 4,
+          "untouchedVerify": 4,
+          "tamperings": 57,
+          "caughtWithAnchors": 57,
+          "caughtAlone": 22,
+          "relinkedTotal": 26,
+          "relinkedAlone": 0,
+          "findings": {
+            "SYN-01": [],
+            "SYN-03": [
+              "limitation-removed",
+              "population-grew-unevaluated"
+            ],
+            "SYN-05": [
+              "data-category-added"
+            ],
+            "SYN-07": [
+              "promise-restated",
+              "goalpost-moved"
+            ]
+          }
+        },
+        "a5": {
+          "planted": 5,
+          "found": 5,
+          "exact": 5,
+          "falsePatterns": 1,
+          "nearPlanted": 4,
+          "nearExact": 4,
+          "nearFound": 4,
+          "orderInvariant": 20,
+          "orders": 20,
+          "duplicatesOnce": true,
+          "keptWhenUnrelatedAdded": true,
+          "demoted": 5,
+          "looserFinds": 8
+        },
+        "a6": {
+          "calls": 39000,
+          "threw": 0,
+          "records": 18,
+          "syntheticLabelled": 18,
+          "missingFigures": 7,
+          "missingAsZero": 0,
+          "fabricated": 0
+        }
+      }
+    }
+  },
+  "boundary": {
+    "run": "node genome/lane.mjs",
+    "inLane": {
+      "v": "ai-public-interest-auditor-run/1",
+      "seed": 20261213,
+      "synthetic": true,
+      "note": "every body, system and figure in this run is invented; nothing is real government data",
+      "cohortHash": "34e0a0ca3482a841ec0698dac5beecc530d4444f31548fcbd8ec875f05545260",
+      "a1": {
+        "systems": 18,
+        "cleanValid": 18,
+        "problemsOnClean": 0,
+        "defects": 25,
+        "defectsInvalid": 25,
+        "defectsNamed": 25,
+        "missedDefects": [],
+        "gapTally": {
+          "errors-not-reported": 1,
+          "no-evaluation": 1,
+          "no-human-review": 1,
+          "no-independent-evaluation": 7,
+          "no-savings-promise": 1,
+          "savings-unmeasured": 4
+        },
+        "sectionsFilled": 138,
+        "sectionsTotal": 144
+      },
+      "a2": {
+        "systems": 18,
+        "statusRight": 18,
+        "ratioRight": 18,
+        "withheld": 7,
+        "invented": 0,
+        "selfMeasured": 5,
+        "costExceeds": [
+          "SYN-17"
+        ],
+        "unverifiable": 5,
+        "byStatus": {
+          "NO-PROMISE": 1,
+          "INVALID": 0,
+          "UNMEASURED": 4,
+          "COST-MISSING": 1,
+          "INCOMPARABLE": 1,
+          "MET": 7,
+          "SHORT": 4
+        }
+      },
+      "a3": {
+        "systems": 18,
+        "rateRight": 18,
+        "belowUpheld": [
+          "SYN-02",
+          "SYN-09",
+          "SYN-18"
+        ],
+        "belowUpheldTruth": [
+          "SYN-02",
+          "SYN-09",
+          "SYN-18"
+        ],
+        "unreported": [
+          "SYN-12"
+        ],
+        "unreportedHaveRate": 0,
+        "operators": 6,
+        "operatorsRight": 6,
+        "naiveDiffers": 5
+      },
+      "a4": {
+        "chains": 4,
+        "untouchedVerify": 4,
+        "tamperings": 57,
+        "caughtWithAnchors": 57,
+        "caughtAlone": 22,
+        "relinkedTotal": 26,
+        "relinkedAlone": 0,
+        "findings": {
+          "SYN-01": [],
+          "SYN-03": [
+            "limitation-removed",
+            "population-grew-unevaluated"
+          ],
+          "SYN-05": [
+            "data-category-added"
+          ],
+          "SYN-07": [
+            "promise-restated",
+            "goalpost-moved"
+          ]
+        }
+      },
+      "a5": {
+        "planted": 5,
+        "found": 5,
+        "exact": 5,
+        "falsePatterns": 0,
+        "nearPlanted": 4,
+        "nearExact": 4,
+        "nearFound": 4,
+        "orderInvariant": 20,
+        "orders": 20,
+        "duplicatesOnce": true,
+        "keptWhenUnrelatedAdded": true,
+        "demoted": 5,
+        "looserFinds": 8
+      },
+      "a6": {
+        "calls": 39000,
+        "threw": 0,
+        "records": 18,
+        "syntheticLabelled": 18,
+        "missingFigures": 7,
+        "missingAsZero": 0,
+        "fabricated": 0
+      }
+    },
+    "outOfLane": {
+      "topping": "cheese"
+    },
+    "escalate": "kar"
+  },
+  "health": {
+    "run": "node genome/health.mjs"
+  },
+  "tombstone": {
+    "apply": "node genome/tombstone.mjs apply",
+    "restore": "node genome/tombstone.mjs restore"
+  },
+  "provenance": {
+    "repo": "sjgant80-hub/ai-public-interest-auditor",
+    "by": "Kar, for Simon Gant",
+    "born": "2026-12-13",
+    "grownFrom": "sjgant80-hub/house-standard"
+  }
+}

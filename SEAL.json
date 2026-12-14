@@ -1,0 +1,19 @@
+{
+ "v": "ai-public-interest-auditor-seal/1",
+ "note": "every file that can change a result, frozen before the sealed run",
+ "files": {
+  "src/claims.mjs": "0a8d00652b01b01ba1678f4acc066c415a92842f7151f03e6f328a6d10c23946",
+  "src/hash.mjs": "d264760b63717bf2b3ca33262ea66599dc14d7c42d863777bee071b54978b845",
+  "src/history.mjs": "a9ee87f08ddaca26fe8862e6a790d17b565ef1db390189b6500249f5df6906b8",
+  "src/patterns.mjs": "169e74bee498e4823ccfdaf852ce07e4e7bbd437413059820c3e360a80f7f2c6",
+  "src/rates.mjs": "ffc6dab10a973948141b4d8df3d8984aa567644911e63df1f8b3dbc7317221d4",
+  "src/record.mjs": "1ba252a03cadfc741c89930438f3fc6cb91fbe8a9e0b39304c9896144d654f97",
+  "src/run.mjs": "22f085d60da2a6497b2bf6bc46680ef6255a99e126f1bc0950855321bc09b277",
+  "src/savings.mjs": "cf3a8c87f0acedd2605106de9819e3ff7d2f849241f4a88dd36be0b30ef9eeaf",
+  "src/synth.mjs": "93de06e00432a2866b4da6f9efd93c9fa07ce694e85aedbf808f4c61ba07409b",
+  "src/tamper.mjs": "a48e3787ef602242cba70b530e71f330e4da0f513964f82f6d6a1759f3f84bfa",
+  "CLAIMS.md": "b6a9c12278376a9c4287a22534b9dcb26a7aa87b67480c38362883d98c700b30",
+  "scripts/run.mjs": "bf7b721e789a2cc4f65a2f68dd92d919c4abba6730a491d1bbcb4427de24933e",
+  "vendor/light/sha256.mjs": "cf60afffd36df071b277da214ed61a7b3f4923e443bfadb06656bb7da4756bc1"
+ }
+}
