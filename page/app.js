@@ -78,7 +78,7 @@ function card(rec) {
   const at = (x, k) => (x && x[k] !== undefined ? x[k] : null);
   if (v.ok || rec && typeof rec === 'object') {
     L.push(`${at(rec, 'id') ?? '(no id)'} · ${at(rec, 'name') ?? '(no name)'}`);
-    L.push(`Used for: ${at(rec, 'purpose') ?? 'not stated'}`);
+    L.push(`Used for: ${String(at(rec, 'purpose') ?? 'not stated').replace(/^Decides or ranks: /, 'decides or ranks ')}`);
     const op = at(rec, 'operator') || {}; L.push(`Run by: ${op.body ?? 'not stated'}${op.department ? `, ${op.department}` : ''}${at(rec, 'supplier') ? ` · supplied by ${rec.supplier}` : ''}`);
     const pop = at(rec, 'population') || {}; L.push(`Affects: ${pop.size == null ? 'a population of unstated size' : `${num(pop.size)} people`}${pop.description ? ` (${pop.description})` : ''}${Array.isArray(pop.groups) && pop.groups.length ? `; groups: ${pop.groups.join(', ')}` : ''}`);
     L.push(`Data it reads: ${Array.isArray(rec.dataCategories) ? rec.dataCategories.join(', ') : 'not stated'}`);
@@ -113,6 +113,14 @@ function across() {
   });
   L.push('Seen, and NOT claimed as a pattern:'); for (const n of d.near) L.push(`   ${n.key}: ${n.systems.join(', ')}: ${n.why}`);
   $('acrossOut').textContent = L.join('\n');
+}
+
+function report() {
+  const recs = cohort().records, d = PATTERNS.detect(recs), p = SAVINGS.portfolioSavings(recs);
+  const out = { note: 'EVERY system, body and figure in this report is invented (a seeded generator). No real government data.', seed: RUN.SEED, systems: recs.length, patterns: d.patterns, seenNotClaimed: d.near, savings: p, rows: recs.map((r) => ({ id: r.id, name: r.name, operator: r.operator.body, saving: SAVINGS.checkSavings(r).status, rates: (({ decisions, errorPct, appealPct, upheldPct, flags }) => ({ decisions, errorPct, appealPct, upheldPct, flags }))(RATES.systemRates(r)) })) };
+  const blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = 'cross-system-report-synthetic.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $('acrossOut').textContent += '\n\nDownloaded cross-system-report-synthetic.json (invented data, and says so inside).';
 }
 
 // ---- rewrite a record's past ----
@@ -152,6 +160,7 @@ function calc() {
   const n = (id) => { const v = $(id).value.trim(); return v === '' ? null : Math.round(Number(v) * 100); };
   const promised = n('cPromised'), measured = n('cMeasured'), cost = n('cCost');
   const rec = { savings: { promise: { amountMinor: promised, currency: 'GBP', period: 'annual', basis: $('cBasis').value, madeOn: '2020-01-01', source: 'typed here' }, actual: measured === null ? null : { amountMinor: measured, runningCostMinor: cost, measuredBy: 'operator', asOf: '2030-01-01', currency: 'GBP', period: 'annual' } } };
+  if (promised === null || promised <= 0) { $('calcOut').textContent = 'Type the saving that was promised first: a whole positive number of pounds.'; return; }
   const s = SAVINGS.checkSavings(rec);
   $('calcOut').textContent = `${s.status}: ${STATUS[s.status] || s.why}\n${s.ratioBp !== null ? `Delivered ${(s.ratioBp / 100).toFixed(1)}% of the promise. ${s.gapMinor > 0 ? `${POUNDS(s.gapMinor)} short a year.` : s.gapMinor < 0 ? `${POUNDS(-s.gapMinor)} ahead a year.` : 'Exactly on the promise.'}` : 'No percentage: the figures needed are not all there, and none is guessed.'}${s.flags.length ? '\n' + s.flags.map((f) => FLAG[f]).join('\n') : ''}`;
 }
@@ -167,12 +176,13 @@ const ready = (async () => {
   render();
   $('rejudge').addEventListener('click', rejudge);
   $('showSys').addEventListener('click', showSystem); $('sysPick').addEventListener('change', showSystem); $('listAll').addEventListener('click', listAll);
-  $('findPatterns').addEventListener('click', across); $('doTamper').addEventListener('click', rewrite);
+  $('findPatterns').addEventListener('click', across); $('dlReport').addEventListener('click', report); $('doTamper').addEventListener('click', rewrite);
   $('loadOwn').addEventListener('click', () => { $('ownRec').value = TEMPLATE(); $('ownOut').textContent = 'A sample record is loaded. Change a figure, blank a field, then press "Audit this record".'; });
   $('auditOwn').addEventListener('click', auditOwn); $('remake').addEventListener('click', remake); $('calcGo').addEventListener('click', calc);
   void ids;
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
   if (S.crystal) { render(); S.crystal.onHover((i) => { const v = CLAIMS.verdicts(S.run)[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
   HOUSE.reveal(document); HOUSE.light(document);
+  if (typeof navigator !== 'undefined' && navigator.serviceWorker && typeof location !== 'undefined' && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 window.__build = { ready, S, render, rejudge, card, across, rewrite, auditOwn, calc, remake, listAll, showSystem };

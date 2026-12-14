@@ -7,6 +7,7 @@
 <meta name="description" content="An independent public register for every AI system that decides things about people in public services, a check that its promised savings were real, and a reader that finds the same failure across departments. Every number is a sealed receipt you can re-make in your browser. All data on this page is invented.">
 <meta name="theme-color" content="#02070c">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 /*HOUSE_CSS*/
 details.honest .in h3{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin:22px 0 8px}
@@ -34,6 +35,10 @@ details.honest .in code,.out code,.steps code{font-family:var(--mono);font-size:
 .invented b{color:var(--gold)}
 .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:20px}
 .who .act p{font-size:14px}.who .act .num{color:var(--cyan)}
+#regTable{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.glass .btn{max-width:100%;white-space:normal;text-align:left}
+.stat .n{font-size:clamp(20px,8.4vw,40px);overflow-wrap:anywhere}
+@media(max-width:720px){details.honest .in table,.glass table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.calc{grid-template-columns:1fr}}
 details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--soft);margin:6px 0 12px}
 </style>
 </head>
@@ -111,7 +116,7 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <p class="out" id="sysOut" aria-live="polite">Pick a system and press "Open its record".</p>
     </div>
     <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Read across all of them</h3>
-      <div class="row"><button id="findPatterns" class="btn primary" type="button">Read across all 18</button></div>
+      <div class="row"><button id="findPatterns" class="btn primary" type="button">Read across all 18</button><button id="dlReport" class="btn ghost" type="button">Download the report (JSON)</button></div>
       <p class="out" id="acrossOut" aria-live="polite">Press the button. A pattern is the same thing in at least 3 systems run by at least 2 bodies.</p>
     </div>
     <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Rewrite a record's past</h3>
@@ -125,7 +130,7 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <p class="out" id="ownOut" aria-live="polite">Paste a record, or load the sample and spoil it.</p>
     </div>
     <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Make every number again</h3>
-      <div class="row"><button id="remake" class="btn primary" type="button">Make every number again, with no model</button></div>
+      <div class="row"><button id="remake" class="btn primary" type="button">Make every number again</button></div>
       <p class="out" id="deriveOut" aria-live="polite">The seed is the only input. It takes a few seconds.</p>
     </div>
     <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Judge the run on file</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
@@ -302,6 +307,10 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <p>The code is open and anyone can make the numbers again. That shows the code does what it says. It does not make the body that runs it independent. That depends on who appoints it, who funds it, whether it can demand a record, and who holds the published anchors. Those must not all be the operators being audited.</p>
       <h3>What it costs</h3>
       <p>This page sets no price. A price, a service level and a data-processing agreement are for the supplier to agree with the buyer in writing. What you pay today to audit one system at a time is yours to enter above, and to set against reading all of them at once.</p>
+      <h3>Cost and benefit, how to set it out</h3>
+      <p>No price is set here. To compare, put three of your own figures side by side: what you pay now to audit one system at a time, what reading every system at once would cost you to run, and the promised savings of your systems that nobody has measured. The calculator above works out the last of those. Anyone's figures but your own would be a guess.</p>
+      <h3>Maintenance and updates</h3>
+      <p>The code is MIT-licensed and each file is pinned by a hash, so an update is a visible change. The tests and the planted-bug gate run on every change. Who maintains a deployment, and how fast fixes arrive, is a support term for the supplier to agree with the buyer in writing. The first version of this code was changed once after its first sealed run failed, and that is on the record.</p>
       <h3>Deployment and support</h3>
       <p>One file for the page, plain Node for the checks, no database. A body can host it as a static site. The code is MIT-licensed, so a body can keep running it if the supplier stops. It is supplied by AI Native Solutions.</p>
       <h3>Risks, answered straight</h3>
@@ -321,8 +330,8 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
 <section class="pad" id="walk">
   <div class="wrap">
     <p class="kline reveal">Buyer walkthrough</p>
-    <h2 class="claim reveal">Simulated buyers read this page cold. <b>Two of three came back.</b></h2>
-    <p class="lede reveal">The readers are software personas, not real buyers. The third timed out on a machine shared with other builds. The page was also clicked through in a real browser, and every control was used.</p>
+    <h2 class="claim reveal">Simulated buyers read this page cold. <b>All three came back.</b></h2>
+    <p class="lede reveal">The readers are software personas, not real buyers. The regulator call timed out twice and returned on a third try. Every control was also clicked in a real browser.</p>
     <details class="honest reveal"><summary>What the readers asked, and what was changed</summary><div class="in">
       <h3>Department head (returned)</h3>
       <p>Asked: how it handles real data; whether it can find bias; how independence is kept; what detail the public records give; how it handles systems that change. Would need real-world testing, case studies, a clear process for public records, and assurance of independence.</p>
@@ -330,8 +339,9 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <h3>Data protection officer (returned)</h3>
       <p>Asked: how real data is handled; whether it can be adapted per body; how it integrates with existing systems; how the integrity of received data is ensured; whether there are case studies. Distrusted "0 false", because it comes from invented data.</p>
       <p><b>Changed:</b> added how records get in and what is adjustable, and that integrity after acceptance is the chain and anchors but honesty at the source is not checkable. "0 false" is now stated as true of the planted sector only. Retention, and publishing a body's name beside a failure, are now answered.</p>
-      <h3>Regulator (did not return)</h3>
-      <p>The call to the local model timed out twice. No regulator-persona findings are claimed. The regulator role is covered in the brochure and adoption text, and has not been tested by a reader.</p>
+      <h3>Regulator (returned, on the third try)</h3>
+      <p>Asked: how it handles real data; whether it can find bias; how independence is kept; what it costs; how it is updated and maintained. Distrusted the headline claims because they come from invented data. Would need real-world case studies, an explanation of independence, assurance on bias detection, a cost-benefit analysis, and a maintenance plan.</p>
+      <p><b>Changed:</b> added who maintains and updates it, what a cost-benefit comparison needs from the buyer, and said again that the claims are about an invented sector and prove nothing about any real system. Case studies do not exist yet, and the page says so.</p>
       <h3>The builder's own cold read, as a buyer, with every control clicked</h3>
       <p>Found and fixed: no stated record form; no right of reply; no retention or scale statement; no account of how a citizen would find a record (the register is the model, and publishing is the adopter's job). Still open, and said so: no right of reply is built, no outside review exists, small numbers are flagged and not suppressed.</p></div></details>
   </div>

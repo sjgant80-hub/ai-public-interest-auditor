@@ -1,8 +1,9 @@
 # Simulated buyer walkthrough
 
-**Limit, stated plainly: 2 of 3 simulated readers returned.** The readers are software personas run on a local model on the
-builder's machine, not real buyers. The machine was shared with other builds and the third call (the regulator) timed out
-twice, so no regulator-persona findings are claimed. No persona output here is invented or edited for effect.
+**All 3 simulated readers returned.** The readers are software personas run on a local model on the builder's machine, not
+real buyers. The regulator call timed out twice while the machine was shared with other builds and returned on a third, bounded
+try. No persona output here is invented or edited for effect. Three personas, one run each, from one model: this is a check
+for gaps, not evidence of how a real buyer would decide.
 
 Each reader was given the page text, with every folded section opened, and asked for: questions they still have, numbers or
 claims they do not trust, what they would need before saying yes, and a verdict.
@@ -21,8 +22,12 @@ Distrusted "0 false" because the data is invented. Verdict: promising, needs rea
 at the source (not checkable); "0 false" stated as true of the planted sector only; retention; publishing a body's name beside
 a failure.
 
-## Regulator (did not return)
-Not claimed.
+## Regulator (returned, third try)
+Questions: real data; bias detection; independence; cost; updates and maintenance. Distrusted the headline claims because the data is
+invented. Would need: case studies; an explanation of independence; assurance on bias detection; a cost-benefit analysis; a
+maintenance plan. Verdict: claims rest on invented data and do not show real-world effectiveness.
+**Changed on the page:** who maintains and updates it; what a cost-benefit comparison needs from the buyer; the claims are said again to
+concern an invented sector only; case studies do not exist yet.
 
 ## The builder's own cold read, with every control clicked in a real browser
 Found and fixed: no stated record form; no right of reply; no retention or scale statement; no account of how a citizen finds a
