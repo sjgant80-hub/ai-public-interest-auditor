@@ -287,6 +287,7 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
     <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
       <p><b>Invented data only.</b> Every system, body, supplier and figure is made up by a seeded generator. No real government data is used, and no real deployment has been audited. A real run waits for a public body to supply its own records.</p>
       <p><b>The Auditor checks consistency, not truth.</b> It can show that a record contradicts itself, a promise was restated, or an error count is below the appeals overturned. It cannot know that a figure an operator supplies is honest.</p>
+      <p><b>It does not test a system for bias or error itself.</b> It reads what the operator declares, what independent tests were filed, and what appeals overturned. It finds contradictions and recurrences in those. Testing a system's decisions is a separate job.</p>
       <p><b>A pattern is a recurrence, not a cause.</b> Three systems with the same failure is a lead worth a regulator's time. It does not say why, or who is to blame.</p>
       <p><b>The planted answers are the generator's.</b> The claims show the code finds what was planted and nothing else on this world. They do not show it finds everything in a real one, where failures are described in many ways.</p>
       <p><b>A chain alone is not enough.</b> A history rewritten and re-hashed passes on its own. The tamper figures hold only when someone other than the operator holds the published anchors.</p>
@@ -378,6 +379,25 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <li><b>Month 2. Run the checks</b> and publish the gaps. The first finding is usually silence: promises nobody measured.</li>
       <li><b>Month 3. Turn on the anchors.</b> Name a custodian other than the operator to hold the published hashes.</li>
       <li><b>Month 4 onward. Add a second domain,</b> and read across both. Recurrence needs several systems.</li></ol>
+      <h3>The record form: what an operator files</h3>
+      <table><tr><th>Heading</th><th>Must say</th><th>The record is invalid if</th></tr>
+      <tr><td>Identity</td><td>An id, a name, the field (benefits, housing, tax, immigration, health triage, other), and whether it is synthetic</td><td>any is missing, or the field is not on the list</td></tr>
+      <tr><td>Purpose and operator</td><td>What it is used for; the body and department that run it; the supplier</td><td>purpose, body or department is blank</td></tr>
+      <tr><td>Population</td><td>Who is affected, how many (or "not stated"), which groups</td><td>the size is not a whole number</td></tr>
+      <tr><td>Data</td><td>Categories of data read, from a list of 13; a stated basis for any special category</td><td>a category is unknown, or a special category has no basis</td></tr>
+      <tr><td>Limitations and review</td><td>What it admits it cannot do; whether a human reviews its decisions</td><td>review is not stated</td></tr>
+      <tr><td>Evaluations</td><td>Each test: metric, value, date, and whether the operator or an independent party ran it</td><td>a value or date is not real</td></tr>
+      <tr><td>Decisions, errors, appeals</td><td>Per period: decisions, errors (or "not reported"), appeals lodged, appeals upheld</td><td>more appeals than decisions, or more upheld than lodged</td></tr>
+      <tr><td>Failures</td><td>Failure modes, from a list of 11, with the evidence for each</td><td>a tag is not on the list</td></tr>
+      <tr><td>Savings</td><td>The promise (amount, unit, period, gross or net, date, source) and the measurement (amount, running cost, who measured, date)</td><td>the promise is not a whole positive amount</td></tr></table>
+      <p>A record that is valid but silent on something (no independent test, no appeal figures, a promise never measured) is still published, with the silence listed.</p>
+      <h3>What gets published, to whom, and the right of reply</h3>
+      <p>The Auditor produces records, checks and findings as plain data and as a page. Whether a body sees a finding before the public does, how long it has to answer, and where a reply is shown are decisions for the adopting body. No right of reply is built into this version, and an adopter should add one before publishing about a real system.</p>
+      <h3>How records get in, and how far it can be adapted</h3>
+      <p>A record is one JSON file per system, in the shape above. An operator exports it from its own register or fills it in by hand. No connectors to existing case systems are built: that is integration work for a pilot. The thresholds (how many systems and bodies make a pattern) and the lists of failure tags and data categories are settings an adopting body can change.</p>
+      <p>The Auditor checks a record is whole and its numbers are possible. It cannot check that the figures were honestly drawn from the operator's systems. Once a version is accepted, the chain and the published anchors protect it from quiet change.</p>
+      <h3>Where records live, and scale</h3>
+      <p>The Auditor stores nothing itself. Records live in the adopting body's own repository or file store, and the checks run over them wherever they are put. It was tested on 18 invented systems, runs them in under a second, and its work grows in step with the number of records. It has not been run on thousands.</p>
       <p>Who runs the auditor, what powers it has to demand a record, and how its findings are used are decisions for the body that adopts it. Those are not decided here.</p></div></details>
   </div>
 </section>
@@ -430,6 +450,8 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <li><b>Special-category data needs a stated basis.</b> A record that says the system reads health, biometric, criminal-record, immigration-status or protected-characteristic data and gives no basis is marked invalid.</li>
       <li><b>Small numbers.</b> A system with fewer than 100 decisions is flagged "low volume". A public body must decide for itself whether publishing small counts could identify anyone. This build does not suppress them.</li>
       <li><b>Where it runs.</b> In a browser tab or a plain Node program. It makes no network request with any record. A body can run it on its own machines, offline.</li>
+      <li><b>Retention.</b> The tool keeps nothing. Retention is whatever the adopting body sets for its own record store.</li>
+      <li><b>Publishing a body's name beside a failure</b> is a legal and policy decision for the adopter. The tool makes it possible, and does not make it automatic.</li>
       <li><b>No outside party has certified this.</b> A legal review and a data protection impact assessment are for the adopting body to commission.</li></ul>
       <h3>Independence, answered straight</h3>
       <p>The code is open and anyone can make the numbers again. That shows the code does what it says. It does not make the body that runs it independent. That depends on who appoints it, who funds it, whether it can demand a record, and who holds the published anchors. Those must not all be the operators being audited.</p>
@@ -442,7 +464,10 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <li><b>A coincidence can look like a pattern.</b> Yes. The bar is three systems and two bodies, and the Auditor says "recurrence", never "cause".</li>
       <li><b>A failure described in free words is missed.</b> Yes, until the list of tags grows. Eleven tags exist today.</li>
       <li><b>A fully rewritten history passes the chain alone.</b> Yes. It is caught only against anchors held by someone else.</li>
-      <li><b>Never run on real records.</b> True. Every figure here is invented.</li></ul>
+      <li><b>Never run on real records.</b> True. Every figure here is invented, and the savings figures on this page say nothing about any real system.</li>
+      <li><b>No right of reply is built.</b> True. See the adoption section.</li>
+      <li><b>No live customer, case study or outside reference yet.</b> True. The evidence is the sealed run, which you can make again, and a pilot on real records is the first real test.</li>
+      <li><b>It does not detect bias on its own.</b> True. It surfaces bias that a record declares or that appeals reveal, and flags where tests are missing or non-independent.</li></ul>
       <h3>The case for the board</h3>
       <p>A public body already pays for AI it cannot independently check. The Auditor costs little to try, on one domain, with records the body already holds. It either finds nothing, which is worth knowing, or it finds a promise nobody measured.</p></div></details>
   </div>
@@ -451,9 +476,19 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
 <section class="pad" id="walk">
   <div class="wrap">
     <p class="kline reveal">Buyer walkthrough</p>
-    <h2 class="claim reveal">Simulated buyers opened this page cold. <b>What they could not find, and what was fixed.</b></h2>
-    <p class="lede reveal">These readers are software personas, not real buyers. They read the page text and listed what stopped them. Every gap is dealt with below or left in the open.</p>
-    <div id="walkBox" class="reveal">Sealing now.</div>
+    <h2 class="claim reveal">Simulated buyers read this page cold. <b>Two of three came back.</b></h2>
+    <p class="lede reveal">The readers are software personas, not real buyers. The third timed out on a machine shared with other builds. The page was also clicked through in a real browser, and every control was used.</p>
+    <details class="honest reveal"><summary>What the readers asked, and what was changed</summary><div class="in">
+      <h3>Department head (returned)</h3>
+      <p>Asked: how it handles real data; whether it can find bias; how independence is kept; what detail the public records give; how it handles systems that change. Would need real-world testing, case studies, a clear process for public records, and assurance of independence.</p>
+      <p><b>Changed:</b> the record form is now set out heading by heading, and the independence answer sits in the brochure. The page now says plainly that it does not test a system for bias itself, that no case study exists yet, and that a pilot on real records is the first real test. Change over time is the history chain, shown on the page.</p>
+      <h3>Data protection officer (returned)</h3>
+      <p>Asked: how real data is handled; whether it can be adapted per body; how it integrates with existing systems; how the integrity of received data is ensured; whether there are case studies. Distrusted "0 false", because it comes from invented data.</p>
+      <p><b>Changed:</b> added how records get in and what is adjustable, and that integrity after acceptance is the chain and anchors but honesty at the source is not checkable. "0 false" is now stated as true of the planted sector only. Retention, and publishing a body's name beside a failure, are now answered.</p>
+      <h3>Regulator (did not return)</h3>
+      <p>The call to the local model timed out twice. No regulator-persona findings are claimed. The regulator role is covered in the brochure and adoption text, and has not been tested by a reader.</p>
+      <h3>The builder's own cold read, as a buyer, with every control clicked</h3>
+      <p>Found and fixed: no stated record form; no right of reply; no retention or scale statement; no account of how a citizen would find a record (the register is the model, and publishing is the adopter's job). Still open, and said so: no right of reply is built, no outside review exists, small numbers are flagged and not suppressed.</p></div></details>
   </div>
 </section>
 
