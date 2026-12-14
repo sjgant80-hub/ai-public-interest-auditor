@@ -231,7 +231,7 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
   <div class="wrap">
     <p class="kline reveal">The result</p>
     <h2 class="claim reveal">One sealed run on an invented public sector. <b>Every number is made again in your tab.</b></h2>
-    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="was">£34.6m</span><span class="arrow">→</span><span class="now">£27.9m</span></div><div class="lab">promised, then delivered, across the 11 of 18 invented systems that measured it</div><a class="src" href="data/run.json">receipt 1: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">5</span><span class="arrow">→</span><span class="now">£16.6m</span></div><div class="lab">systems that never measured it, then what they promised</div><a class="src" href="data/run.json">receipt 2: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">22</span><span class="arrow">→</span><span class="now">57</span></div><div class="lab">of 57 rewrites of a past caught: by a chain alone, then with published anchors</div><a class="src" href="data/run.json">receipt 3: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">0</span><span class="arrow">→</span><span class="now">5</span></div><div class="lab">patterns found reading all 18 systems together, none false</div><a class="src" href="data/run.json">receipt 4: the recorded run ↗</a></div></div>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="was">£34.6m</span><span class="arrow">→</span><span class="now">£27.9m</span></div><div class="lab">promised, then delivered, across the 11 of 18 invented systems that measured it</div><a class="src" href="data/run.json">receipt 1: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">5</span><span class="arrow">→</span><span class="now">£16.6m</span></div><div class="lab">systems that never measured it, then what they promised</div><a class="src" href="data/run.json">receipt 2: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">22</span><span class="arrow">→</span><span class="now">57</span></div><div class="lab">of 57 rewrites of a past caught: by a chain alone, then with published anchors</div><a class="src" href="data/run.json">receipt 3: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">0</span><span class="arrow">→</span><span class="now">5</span></div><div class="lab">patterns found reading all 18 together, none false on this planted sector</div><a class="src" href="data/run.json">receipt 4: the recorded run ↗</a></div></div>
   </div>
 </section>
 
@@ -271,7 +271,7 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <p class="out" id="sysOut" aria-live="polite">Pick a system and press "Open its record".</p>
     </div>
     <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Read across all of them</h3>
-      <div class="row"><button id="findPatterns" class="btn primary" type="button">Read across all 18</button><button id="dlReport" class="btn ghost" type="button">Download the report (JSON)</button></div>
+      <div class="row"><label for="minSys" class="lab">systems ≥</label><select id="minSys" aria-label="Fewest systems that make a pattern"><option>2</option><option selected>3</option><option>4</option><option>5</option></select><label for="minOps" class="lab">bodies ≥</label><select id="minOps" aria-label="Fewest bodies that make a pattern"><option>1</option><option selected>2</option><option>3</option></select><button id="findPatterns" class="btn primary" type="button">Read across all 18</button><button id="dlReport" class="btn ghost" type="button">Download the report (JSON)</button></div>
       <p class="out" id="acrossOut" aria-live="polite">Press the button. A pattern is the same thing in at least 3 systems run by at least 2 bodies.</p>
     </div>
     <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Rewrite a record's past</h3>
@@ -296,6 +296,7 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <p><b>A pattern is a recurrence, not a cause.</b> Three systems with the same failure is a lead worth a regulator's time. It does not say why, or who is to blame.</p>
       <p><b>The planted answers are the generator's.</b> The claims show the code finds what was planted and nothing else on this world. They do not show it finds everything in a real one, where failures are described in many ways.</p>
       <p><b>A chain alone is not enough.</b> A history rewritten and re-hashed passes on its own. The tamper figures hold only when someone other than the operator holds the published anchors.</p>
+      <p><b>It compares one figure with one figure.</b> A promised saving is set against a measured one, in the same unit and period. It does not model multi-year costs, capital spend or gains that are not cash. Those must be set out in the promise's own basis, or are outside what it does.</p>
       <p><b>Failure tags are a fixed list.</b> A failure written in free text is not read. The list has 11 entries and would grow with use.</p>
       <p><b>Independence is institutional.</b> The code is open and anyone can re-run it, but this page cannot make the body that runs it independent. That comes from who runs it, who funds it and what power it has to demand records.</p>
       <p><b>The code is the supplier's own.</b> The pass marks, the generator and the code that judges them were written by the same hands. No outside party has reviewed them yet, and no penetration test has been made.</p>
@@ -330,6 +331,7 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <tr><td>COST-MISSING</td><td>The promise was net of running cost and the cost is not on record.</td></tr>
       <tr><td>INCOMPARABLE</td><td>Promised in one unit, measured in another. The Auditor never converts.</td></tr>
       <tr><td>Appeal upheld</td><td>A person challenged a decision and the challenge succeeded: the decision was overturned.</td></tr>
+      <tr><td>Pass</td><td>The checker did what the claim says. For a planted fault, pass means it was caught and named, so a claim can pass while a fault is reported.</td></tr>
       <tr><td>Pooled rate</td><td>Total errors over total decisions across periods or systems. An average of rates would let a tiny system count as much as a huge one, so it is not used.</td></tr>
       <tr><td>Costs more than it saved</td><td>The promised saving was met, but running the system costs more than it saved. Both facts are shown.</td></tr>
       <tr><td>Planted</td><td>Put in on purpose by the generator, so the right answer is known and a wrong answer shows.</td></tr>
@@ -401,6 +403,14 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <p>A record that is valid but silent on something (no independent test, no appeal figures, a promise never measured) is still published, with the silence listed.</p>
       <h3>What gets published, to whom, and the right of reply</h3>
       <p>The Auditor produces records, checks and findings as plain data and as a page. Whether a body sees a finding before the public does, how long it has to answer, and where a reply is shown are decisions for the adopting body. No right of reply is built into this version, and an adopter should add one before publishing about a real system.</p>
+      <p>A workable order: the finding is drafted and shown to the operator; the operator has a set number of days to reply; the reply is attached to the finding; both are then published together. The findings are plain data, so a reply can be attached. That workflow is not built.</p>
+      <h3>The lists a record is checked against</h3>
+      <div id="taxonomy"><p><b>13 data categories</b> (5 are special and need a stated basis): <code>identity</code> · <code>contact</code> · <code>financial</code> · <code>employment</code> · <code>housing</code> · <code>health</code> · <code>immigration-status</code> · <code>criminal-record</code> · <code>biometric</code> · <code>family</code> · <code>education</code> · <code>location</code> · <code>protected-characteristics</code></p><p><b>11 failure tags:</b> <code>missing-data-default-deny</code> · <code>address-mismatch</code> · <code>name-matching-error</code> · <code>proxy-variable-bias</code> · <code>stale-data</code> · <code>language-barrier</code> · <code>no-human-review</code> · <code>appeal-backlog</code> · <code>threshold-cliff</code> · <code>automation-bias</code> · <code>explanation-missing</code></p><p><b>6 fields:</b> <code>benefits</code> · <code>housing</code> · <code>tax</code> · <code>immigration</code> · <code>health-triage</code> · <code>other</code></p></div>
+      <p>Each list lives in one place in the code. Adding a failure tag or a data category is a small, tested, reviewed change that the adopting body decides on. A failure that fits no tag is not read by the cross-reader, which is the price of a fixed list.</p>
+      <h3>Who holds the anchors</h3>
+      <p>An anchor is one short fingerprint per accepted version. They should be held by a body that is not an operator, kept in at least two places run by different bodies, and published. If every copy is lost, earlier versions can still be checked against each other but not against the published record, so keep them as carefully as accounts.</p>
+      <h3>Other standards</h3>
+      <p>The record form has not been mapped to any existing public-sector algorithm transparency standard. Its headings overlap in purpose with several, and a mapping is pilot work. It has not been done here.</p>
       <h3>How records get in, and how far it can be adapted</h3>
       <p>A record is one JSON file per system, in the shape above. An operator exports it from its own register or fills it in by hand. No connectors to existing case systems are built: that is integration work for a pilot. The thresholds (how many systems and bodies make a pattern) and the lists of failure tags and data categories are settings an adopting body can change.</p>
       <p>The Auditor checks a record is whole and its numbers are possible. It cannot check that the figures were honestly drawn from the operator's systems. Once a version is accepted, the chain and the published anchors protect it from quiet change.</p>
@@ -470,6 +480,7 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <h3>Maintenance and updates</h3>
       <p>The code is MIT-licensed and each file is pinned by a hash, so an update is a visible change. The tests and the planted-bug gate run on every change. Who maintains a deployment, and how fast fixes arrive, is a support term for the supplier to agree with the buyer in writing. The first version of this code was changed once after its first sealed run failed, and that is on the record.</p>
       <h3>Deployment and support</h3>
+      <p>The licence holder is Simon Gant, and the MIT licence carries no warranty. Support, liability and service levels would be set in a written contract with the supplier, AI Native Solutions. This page does not make that contract.</p>
       <p>One file for the page, plain Node for the checks, no database. A body can host it as a static site. The code is MIT-licensed, so a body can keep running it if the supplier stops. It is supplied by AI Native Solutions.</p>
       <h3>Risks, answered straight</h3>
       <ul><li><b>Operators may file false figures.</b> Yes. The Auditor shows contradictions and flags self-measured savings. It cannot see a consistent lie. Powers to demand evidence are the remedy.</li>
@@ -500,8 +511,8 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <h3>Regulator (returned, on the third try)</h3>
       <p>Asked: how it handles real data; whether it can find bias; how independence is kept; what it costs; how it is updated and maintained. Distrusted the headline claims because they come from invented data. Would need real-world case studies, an explanation of independence, assurance on bias detection, a cost-benefit analysis, and a maintenance plan.</p>
       <p><b>Changed:</b> added who maintains and updates it, what a cost-benefit comparison needs from the buyer, and said again that the claims are about an invented sector and prove nothing about any real system. Case studies do not exist yet, and the page says so.</p>
-      <h3>A second read, through a free cloud model (public text only)</h3>
-      <p>It returned its reasoning rather than clean verdicts, so none are taken from it. It pointed at four readability problems, all fixed: two receipts that were hard to read cold, claims that looked contradictory until it is said each tests two separate sets, odd status wording, and three missing glossary entries.</p>
+      <h3>A second read, through free cloud models (public text only)</h3>
+      <p>The regulator and data protection roles were read again, and an earlier attempt returned reasoning instead of answers. The regulator would refuse a pilot today: a single-developer prototype, invented data, no outside review, no right of reply, no suppression of small counts. It asked for the failure and data lists on the page, who holds the anchors, a standards crosswalk, multi-year costs, and who owns what. The data protection read asked for outside testing, a DPIA, anchor custody, a reply workflow, and scale evidence. Each answerable point is now on the page. Outside testing, a DPIA, a reply workflow and real-record scale are pilot work, and are said to be missing.</p>
       <h3>The builder's own cold read, as a buyer, with every control clicked</h3>
       <p>Found and fixed: no stated record form; no right of reply; no retention or scale statement; no account of how a citizen would find a record (the register is the model, and publishing is the adopter's job). Still open, and said so: no right of reply is built, no outside review exists, small numbers are flagged and not suppressed.</p></div></details>
   </div>
@@ -1772,7 +1783,7 @@ const byId = (id) => cohort().records.find((r) => r.id === id);
 function render() {
   const v = CLAIMS.verdicts(S.run), a4 = S.run && S.run.a4;
   // the receipts' numbers come from the sealed claims code; the words around them are written here to be read cold
-  const WORDS = [(r) => `promised, then delivered, across the ${r.m} of ${r.n} invented systems that measured it`, () => 'systems that never measured it, then what they promised', (r) => `of ${r.t} rewrites of a past caught: by a chain alone, then with published anchors`, (r) => `patterns found reading all ${r.n} systems together, none false`];
+  const WORDS = [(r) => `promised, then delivered, across the ${r.m} of ${r.n} invented systems that measured it`, () => 'systems that never measured it, then what they promised', (r) => `of ${r.t} rewrites of a past caught: by a chain alone, then with published anchors`, (r) => `patterns found reading all ${r.n} together, none false on this planted sector`];
   const rcRaw = CLAIMS.receipts(S.run), gbp = S.run && S.run.a2 && S.run.a2.portfolio && S.run.a2.portfolio.GBP, ctx = S.run ? { m: gbp ? gbp.measured : 0, n: S.run.a2.systems, t: a4.tamperings } : {};
   const rc = rcRaw.map((r, i) => ({ ...r, label: WORDS[i] ? WORDS[i](ctx) : r.label }));
   $('receipts').innerHTML = rc.length
@@ -1787,10 +1798,14 @@ function render() {
   const a = S.run && S.run.a2 && S.run.a2.portfolio && S.run.a2.portfolio.GBP;
   bind('promisedM', a ? POUNDS(a.promisedMeasuredMinor) : 'not measured'); bind('deliveredM', a ? POUNDS(a.netDeliveredMinor) : 'not measured'); bind('unmeasuredM', a ? POUNDS(a.promisedUnmeasuredMinor) : 'not measured');
   bind('ratioPct', a && a.ratioBp !== null ? `${(a.ratioBp / 100).toFixed(1)}%` : 'not measured'); bind('unmeasuredN', a ? String(a.unmeasured) : 'not measured'); bind('measuredN', a ? String(a.measured) : 'not measured');
-  trace();
+  trace(); taxonomy();
 }
 
 // ---- the traced run: the real run, written out as the pages that explain it ----
+function taxonomy() {
+  const list = (xs) => xs.map((x) => `<code>${esc(x)}</code>`).join(' · ');
+  $('taxonomy').innerHTML = `<p><b>${RECORD.DATA_CATEGORIES.length} data categories</b> (${RECORD.SPECIAL.length} are special and need a stated basis): ${list(RECORD.DATA_CATEGORIES)}</p><p><b>${RECORD.FAILURE_MODES.length} failure tags:</b> ${list(RECORD.FAILURE_MODES)}</p><p><b>${RECORD.DOMAINS.length} fields:</b> ${list(RECORD.DOMAINS)}</p>`;
+}
 function trace() {
   const run = S.run;
   if (!run) { $('traceBox').innerHTML = 'The traced run appears when the sealed run is on file. Sealing now.'; $('traceDiagram').innerHTML = 'Sealing now.'; return; }
@@ -1845,8 +1860,9 @@ function listAll() {
 
 // ---- across systems ----
 function across() {
-  const d = PATTERNS.detect(cohort().records), L = [];
-  L.push(`${d.considered} systems read. A pattern needs the same thing in at least ${PATTERNS.DEFAULTS.minSystems} systems run by at least ${PATTERNS.DEFAULTS.minOperators} different bodies.`, '');
+  const minSystems = Number($('minSys').value) || PATTERNS.DEFAULTS.minSystems, minOperators = Number($('minOps').value) || PATTERNS.DEFAULTS.minOperators;
+  const d = PATTERNS.detect(cohort().records, { minSystems, minOperators }), L = [];
+  L.push(`${d.considered} systems read. A pattern needs the same thing in at least ${minSystems} systems run by at least ${minOperators} different bodies.${minSystems === PATTERNS.DEFAULTS.minSystems && minOperators === PATTERNS.DEFAULTS.minOperators ? '' : ' (The sealed run used 3 and 2.)'}`, '');
   d.patterns.forEach((p, i) => {
     L.push(`${i + 1}. ${KINDWORD[p.kind]}: ${p.key}`);
     L.push(`   systems: ${p.systems.join(', ')}`); L.push(`   bodies: ${p.operators.map((o) => o.replace(' (synthetic)', '')).join(' · ')}`); L.push(`   fields: ${p.domains.join(', ')}`);

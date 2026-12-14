@@ -34,7 +34,7 @@ const byId = (id) => cohort().records.find((r) => r.id === id);
 function render() {
   const v = CLAIMS.verdicts(S.run), a4 = S.run && S.run.a4;
   // the receipts' numbers come from the sealed claims code; the words around them are written here to be read cold
-  const WORDS = [(r) => `promised, then delivered, across the ${r.m} of ${r.n} invented systems that measured it`, () => 'systems that never measured it, then what they promised', (r) => `of ${r.t} rewrites of a past caught: by a chain alone, then with published anchors`, (r) => `patterns found reading all ${r.n} systems together, none false`];
+  const WORDS = [(r) => `promised, then delivered, across the ${r.m} of ${r.n} invented systems that measured it`, () => 'systems that never measured it, then what they promised', (r) => `of ${r.t} rewrites of a past caught: by a chain alone, then with published anchors`, (r) => `patterns found reading all ${r.n} together, none false on this planted sector`];
   const rcRaw = CLAIMS.receipts(S.run), gbp = S.run && S.run.a2 && S.run.a2.portfolio && S.run.a2.portfolio.GBP, ctx = S.run ? { m: gbp ? gbp.measured : 0, n: S.run.a2.systems, t: a4.tamperings } : {};
   const rc = rcRaw.map((r, i) => ({ ...r, label: WORDS[i] ? WORDS[i](ctx) : r.label }));
   $('receipts').innerHTML = rc.length
@@ -49,10 +49,14 @@ function render() {
   const a = S.run && S.run.a2 && S.run.a2.portfolio && S.run.a2.portfolio.GBP;
   bind('promisedM', a ? POUNDS(a.promisedMeasuredMinor) : 'not measured'); bind('deliveredM', a ? POUNDS(a.netDeliveredMinor) : 'not measured'); bind('unmeasuredM', a ? POUNDS(a.promisedUnmeasuredMinor) : 'not measured');
   bind('ratioPct', a && a.ratioBp !== null ? `${(a.ratioBp / 100).toFixed(1)}%` : 'not measured'); bind('unmeasuredN', a ? String(a.unmeasured) : 'not measured'); bind('measuredN', a ? String(a.measured) : 'not measured');
-  trace();
+  trace(); taxonomy();
 }
 
 // ---- the traced run: the real run, written out as the pages that explain it ----
+function taxonomy() {
+  const list = (xs) => xs.map((x) => `<code>${esc(x)}</code>`).join(' · ');
+  $('taxonomy').innerHTML = `<p><b>${RECORD.DATA_CATEGORIES.length} data categories</b> (${RECORD.SPECIAL.length} are special and need a stated basis): ${list(RECORD.DATA_CATEGORIES)}</p><p><b>${RECORD.FAILURE_MODES.length} failure tags:</b> ${list(RECORD.FAILURE_MODES)}</p><p><b>${RECORD.DOMAINS.length} fields:</b> ${list(RECORD.DOMAINS)}</p>`;
+}
 function trace() {
   const run = S.run;
   if (!run) { $('traceBox').innerHTML = 'The traced run appears when the sealed run is on file. Sealing now.'; $('traceDiagram').innerHTML = 'Sealing now.'; return; }
@@ -107,8 +111,9 @@ function listAll() {
 
 // ---- across systems ----
 function across() {
-  const d = PATTERNS.detect(cohort().records), L = [];
-  L.push(`${d.considered} systems read. A pattern needs the same thing in at least ${PATTERNS.DEFAULTS.minSystems} systems run by at least ${PATTERNS.DEFAULTS.minOperators} different bodies.`, '');
+  const minSystems = Number($('minSys').value) || PATTERNS.DEFAULTS.minSystems, minOperators = Number($('minOps').value) || PATTERNS.DEFAULTS.minOperators;
+  const d = PATTERNS.detect(cohort().records, { minSystems, minOperators }), L = [];
+  L.push(`${d.considered} systems read. A pattern needs the same thing in at least ${minSystems} systems run by at least ${minOperators} different bodies.${minSystems === PATTERNS.DEFAULTS.minSystems && minOperators === PATTERNS.DEFAULTS.minOperators ? '' : ' (The sealed run used 3 and 2.)'}`, '');
   d.patterns.forEach((p, i) => {
     L.push(`${i + 1}. ${KINDWORD[p.kind]}: ${p.key}`);
     L.push(`   systems: ${p.systems.join(', ')}`); L.push(`   bodies: ${p.operators.map((o) => o.replace(' (synthetic)', '')).join(' · ')}`); L.push(`   fields: ${p.domains.join(', ')}`);

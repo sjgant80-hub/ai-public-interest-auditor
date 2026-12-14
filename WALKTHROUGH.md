@@ -29,12 +29,21 @@ maintenance plan. Verdict: claims rest on invented data and do not show real-wor
 **Changed on the page:** who maintains and updates it; what a cost-benefit comparison needs from the buyer; the claims are said again to
 concern an invented sector only; case studies do not exist yet.
 
-## A second read, through a free cloud model (public page text only)
-The same three roles were read again through the estate's free cloud rung, using only the public page text. The model returned much of its
-reasoning instead of a clean answer, so no verdicts are taken from it. It did point at four real readability problems, all fixed:
-the receipts "22 → 57" and "0 → 5" were hard to read cold; claims such as "18 of 18 clean records valid" next to "25 of 25 planted
-defects named" looked contradictory until it is said that each claim tests two separate sets; "0 failed and kept" was odd wording; and
-"costs more than it saved", "pooled rate" and "planted" were not in the glossary.
+## A second read, through free cloud models (public page text only)
+The regulator and data protection roles were read again through the estate's free cloud rung, using only the public page text. An earlier
+attempt returned the model's reasoning instead of answers and was discarded; the second returned clean answers. These are one run each.
+**Regulator: would refuse a pilot today** ("an unverified, single-developer prototype operating on synthetic data"). It asked for: the
+failure and data lists on the page; how the anchors are held; a crosswalk to existing transparency standards; multi-year and non-cash costs;
+cell suppression of small counts; a right-of-reply workflow; who owns and supports what; an outside security review; a single-department pilot.
+**Data protection: not yet safe to adopt** without outside testing, a DPIA, anchor custody, a publishing and reply policy, scale evidence
+and a retention policy.
+**Changed on the page:** the lists a record is checked against are shown (generated from the code); who holds the anchors and what happens if
+they are lost; that no standards crosswalk has been made; that multi-year and non-cash costs are not modelled; who owns and supports what; a
+workable reply order; a "pass" glossary line; the pattern bar is adjustable in the page; the receipts say "on this planted sector".
+**Not changed, because it is pilot work and not a wording problem:** outside security review, a DPIA, a built reply workflow, small-count
+suppression, scale tests on real records, an enterprise support contract. They are listed as missing, not hidden.
+Earlier, a reasoning-heavy read also pointed at four readability problems (hard-to-read receipts, claims that looked contradictory until
+it is said each tests two sets, odd status wording, missing glossary entries), all fixed.
 
 ## The builder's own cold read, with every control clicked in a real browser
 Found and fixed: no stated record form; no right of reply; no retention or scale statement; no account of how a citizen finds a

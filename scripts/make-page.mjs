@@ -16,7 +16,7 @@ export const KERNELS = [
   ['HISTORY', 'src/history.mjs'], ['TAMPER', 'src/tamper.mjs'], ['PATTERNS', 'src/patterns.mjs'], ['SYNTH', 'src/synth.mjs'], ['RUN', 'src/run.mjs'], ['CLAIMS', 'src/claims.mjs'],
 ];
 // what bake() writes into the page: these ids, and every data-bind
-export const BAKED = ['facet', 'receipts', 'claimStack', 'traceDiagram', 'traceBox'];
+export const BAKED = ['facet', 'receipts', 'claimStack', 'traceDiagram', 'traceBox', 'taxonomy'];
 const LF = (s) => s.split('\r\n').join('\n');
 const nsOf = (spec, from) => {
   const name = spec.split('/').pop();
