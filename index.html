@@ -341,7 +341,7 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
   <div class="wrap">
     <p class="kline reveal">Blueprint</p>
     <h2 class="claim reveal">Reuse what is proven. <b>Build only the public record and the cross-reader.</b></h2>
-    <p class="lede reveal">Ten small pieces, each with its own tests and a planted-bug gate. <span data-bind="gateKilled">454</span> of <span data-bind="gateTotal">454</span> planted bugs in <span data-bind="gateFiles">11</span> files were caught, none excused.</p>
+    <p class="lede reveal">Ten small pieces, each with its own tests and a planted-bug gate. <span data-bind="gateKilled">456</span> of <span data-bind="gateTotal">456</span> planted bugs in <span data-bind="gateFiles">11</span> files were caught, none excused.</p>
     <details class="honest reveal"><summary>The blueprint, organ by organ</summary><div class="in">
       <table><tr><th>Piece</th><th>What it does</th><th>Where it comes from</th></tr>
       <tr><td><code>record</code></td><td>The shape of a public record, and the check that it is one. Names every problem and every silence.</td><td>New. The record fields follow the claim and verdict grammar of the estate's own attestation tool.</td></tr>
@@ -828,7 +828,7 @@ const text = (x) => typeof x === 'string' && x.trim().length > 0;
 const nat = (x) => Number.isSafeInteger(x) && x >= 0;
 const money = (x) => nat(x) && x <= MAX_MINOR;
 const isDate = (s) => {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;   // a value that is not text can match here but never equals its own ISO text below
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;   // a symbol makes the test throw, so only text gets that far
   const d = new Date(`${s}T00:00:00Z`);
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
 };

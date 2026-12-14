@@ -28,6 +28,10 @@ clock (`node scripts/run.mjs --check` makes it again).
 
 **A6 · It never throws, says it is invented, and puts no blank down as zero.** At least 30,000 calls across 13 entry points with hostile and malformed input throw nothing (0); all 18 systems carry the synthetic label in the record and in the names; no missing figure becomes zero and none is invented.
 
+## The first seal, and what its run found
+
+The code and these bars were first sealed at commit `f4bbaae` and the first full run was made from that seal. **A6 failed in that run:** 102 throws in 39,000 hostile calls, every one in `append` given a symbol for a date. The cause was a change made while closing the mutation gate: a check on the date's type was removed as redundant, and a symbol makes the pattern test throw. The small fuzz in the tests (25 inputs) had not reached it; the full 3,000 did. The check was restored, a test for symbols and big integers was added and the gate for that file was run again (101 of 101). The code was then sealed a second time, before a second run. The bars did not move. This note is part of the sealed claims file so the first result is not lost.
+
 ## What is not claimed
 
 - That any real system is fair, lawful or well run. Nothing real was read.

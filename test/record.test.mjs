@@ -26,6 +26,7 @@ test('the small checks: text, nat, money, isDate', () => {
   assert.equal(money(0), true); assert.equal(money(1e12), true); assert.equal(money(1e12 + 1), false); assert.equal(money(-1), false); assert.equal(money(0.5), false);
   assert.equal(isDate('2026-06-30'), true); assert.equal(isDate('2024-02-29'), true); assert.equal(isDate('2025-02-29'), false); assert.equal(isDate('2026-02-30'), false);
   assert.equal(isDate('2026-13-01'), false); assert.equal(isDate('2026-6-30'), false); assert.equal(isDate('2026-06-30x'), false); assert.equal(isDate(' 2026-06-30'), false); assert.equal(isDate(20260630), false); assert.equal(isDate(null), false);
+  assert.equal(isDate(Symbol('2026-06-30')), false); assert.equal(isDate(10n), false);
   assert.equal(isDate(['2026-06-30']), false); assert.equal(isDate({ toString: () => '2026-06-30' }), false);
   assert.equal(isDate('2026-00-10'), false); assert.equal(isDate('2026-01-00'), false);
 });

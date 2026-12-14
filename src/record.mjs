@@ -21,7 +21,7 @@ export const text = (x) => typeof x === 'string' && x.trim().length > 0;
 export const nat = (x) => Number.isSafeInteger(x) && x >= 0;
 export const money = (x) => nat(x) && x <= MAX_MINOR;
 export const isDate = (s) => {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;   // a value that is not text can match here but never equals its own ISO text below
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;   // a symbol makes the test throw, so only text gets that far
   const d = new Date(`${s}T00:00:00Z`);
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
 };
