@@ -32,13 +32,17 @@ function cohort() { if (!S.cohort) S.cohort = SYNTH.makeCohort(RUN.SEED); return
 const byId = (id) => cohort().records.find((r) => r.id === id);
 
 function render() {
-  const v = CLAIMS.verdicts(S.run), rc = CLAIMS.receipts(S.run), a4 = S.run && S.run.a4;
+  const v = CLAIMS.verdicts(S.run), a4 = S.run && S.run.a4;
+  // the receipts' numbers come from the sealed claims code; the words around them are written here to be read cold
+  const WORDS = [(r) => `promised, then delivered, across the ${r.m} of ${r.n} invented systems that measured it`, () => 'systems that never measured it, then what they promised', (r) => `of ${r.t} rewrites of a past caught: by a chain alone, then with published anchors`, (r) => `patterns found reading all ${r.n} systems together, none false`];
+  const rcRaw = CLAIMS.receipts(S.run), gbp = S.run && S.run.a2 && S.run.a2.portfolio && S.run.a2.portfolio.GBP, ctx = S.run ? { m: gbp ? gbp.measured : 0, n: S.run.a2.systems, t: a4.tamperings } : {};
+  const rc = rcRaw.map((r, i) => ({ ...r, label: WORDS[i] ? WORDS[i](ctx) : r.label }));
   $('receipts').innerHTML = rc.length
     ? rc.map((r, i) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="data/run.json">receipt ${i + 1}: the recorded run ↗</a></div>`).join('')
     : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>`;
   $('claimStack').innerHTML = v.map((x) => `<div class="srow ${x.pass === false ? 'red' : x.pass === null ? 'gold' : ''}"><div class="d">${x.id}</div><div class="nm"><b>${esc(x.name)}</b><span>${esc(x.result)}</span>${x.pass === true ? '<span class="tag cy">pass</span>' : x.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}${x.id === 'A4' && a4 && a4.caughtAlone < a4.tamperings ? `<span class="tag rd">a chain alone misses ${a4.tamperings - a4.caughtAlone} of ${a4.tamperings}: it needs the anchors</span>` : ''}<details class="bar"><summary>The pass mark, fixed before the run</summary><span>${esc(x.bar)}</span></details></div></div>`).join('');
   const n = (p) => v.filter((x) => x.pass === p).length;
-  $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · judged here from the recorded run · point at a face` : 'Sealing now · the gold faces are its claims';
+  $('facet').innerHTML = S.run ? `${n(true)} of ${v.length} claims passed · ${n(false)} failed · judged in this tab from the recorded run · point at a face` : 'Sealing now · the gold faces are its claims';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (v[i] ? (v[i].pass === true ? 1 : v[i].pass === false ? 3 : 2) : 0)));
   const g = S.gates;
   bind('gateKilled', g ? String(g.killed) : '0'); bind('gateTotal', g ? String(g.total) : '0'); bind('gateFiles', g ? String(Object.keys(g.files).length) : '0');

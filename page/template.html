@@ -85,7 +85,7 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
     <p class="kline reveal">The claims, written down first</p>
     <h2 class="claim reveal">The pass marks were fixed <b>before the run.</b></h2>
     <div class="stack reveal" id="claimStack">Sealing now.</div>
-    <p class="lede reveal">The right answers were planted first, so a wrong answer shows. A failed claim would stay here, in red.</p>
+    <p class="lede reveal">Each claim tests the clean sector and copies made wrong on purpose, with the right answers planted first.</p>
     <p class="lede reveal"><span class="tag rd">the first run failed A6</span> It threw 102 times when given a symbol as a date. The cause was a change made to satisfy the test gate. It was fixed, tested, sealed again, and run again. <a class="src" href="data/run-first-seal.json">the first run ↗</a></p>
   </div>
 </section>
@@ -175,6 +175,9 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <tr><td>COST-MISSING</td><td>The promise was net of running cost and the cost is not on record.</td></tr>
       <tr><td>INCOMPARABLE</td><td>Promised in one unit, measured in another. The Auditor never converts.</td></tr>
       <tr><td>Appeal upheld</td><td>A person challenged a decision and the challenge succeeded: the decision was overturned.</td></tr>
+      <tr><td>Pooled rate</td><td>Total errors over total decisions across periods or systems. An average of rates would let a tiny system count as much as a huge one, so it is not used.</td></tr>
+      <tr><td>Costs more than it saved</td><td>The promised saving was met, but running the system costs more than it saved. Both facts are shown.</td></tr>
+      <tr><td>Planted</td><td>Put in on purpose by the generator, so the right answer is known and a wrong answer shows.</td></tr>
       <tr><td>Anchor</td><td>The hash of one version of a record, published by the auditor when it is accepted. Whoever holds the anchors can detect any later rewrite.</td></tr>
       <tr><td>Pattern</td><td>The same failure or unkept promise in at least 3 systems run by at least 2 bodies.</td></tr>
       <tr><td>Invented / synthetic</td><td>Made up by a seeded generator for testing. Not real.</td></tr></table></div></details>
@@ -342,6 +345,8 @@ details.honest .in .out{white-space:pre-wrap;font-family:var(--mono);font-size:1
       <h3>Regulator (returned, on the third try)</h3>
       <p>Asked: how it handles real data; whether it can find bias; how independence is kept; what it costs; how it is updated and maintained. Distrusted the headline claims because they come from invented data. Would need real-world case studies, an explanation of independence, assurance on bias detection, a cost-benefit analysis, and a maintenance plan.</p>
       <p><b>Changed:</b> added who maintains and updates it, what a cost-benefit comparison needs from the buyer, and said again that the claims are about an invented sector and prove nothing about any real system. Case studies do not exist yet, and the page says so.</p>
+      <h3>A second read, through a free cloud model (public text only)</h3>
+      <p>It returned its reasoning rather than clean verdicts, so none are taken from it. It pointed at four readability problems, all fixed: two receipts that were hard to read cold, claims that looked contradictory until it is said each tests two separate sets, odd status wording, and three missing glossary entries.</p>
       <h3>The builder's own cold read, as a buyer, with every control clicked</h3>
       <p>Found and fixed: no stated record form; no right of reply; no retention or scale statement; no account of how a citizen would find a record (the register is the model, and publishing is the adopter's job). Still open, and said so: no right of reply is built, no outside review exists, small numbers are flagged and not suppressed.</p></div></details>
   </div>

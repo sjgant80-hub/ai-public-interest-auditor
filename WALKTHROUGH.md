@@ -29,6 +29,13 @@ maintenance plan. Verdict: claims rest on invented data and do not show real-wor
 **Changed on the page:** who maintains and updates it; what a cost-benefit comparison needs from the buyer; the claims are said again to
 concern an invented sector only; case studies do not exist yet.
 
+## A second read, through a free cloud model (public page text only)
+The same three roles were read again through the estate's free cloud rung, using only the public page text. The model returned much of its
+reasoning instead of a clean answer, so no verdicts are taken from it. It did point at four real readability problems, all fixed:
+the receipts "22 → 57" and "0 → 5" were hard to read cold; claims such as "18 of 18 clean records valid" next to "25 of 25 planted
+defects named" looked contradictory until it is said that each claim tests two separate sets; "0 failed and kept" was odd wording; and
+"costs more than it saved", "pooled rate" and "planted" were not in the glossary.
+
 ## The builder's own cold read, with every control clicked in a real browser
 Found and fixed: no stated record form; no right of reply; no retention or scale statement; no account of how a citizen finds a
 record. Still open, and said on the page: no right of reply is built, no outside review exists, small numbers are flagged but
